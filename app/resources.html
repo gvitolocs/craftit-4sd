@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:,">
+<title>CRAFT-IT4SD · Resources · Pilot demo</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="resources-page">
+    <div class="pilot-bar" role="note"><strong>Pilot demo</strong><span class="pilot-long">A test version for review by CRAFT-IT4SD, not the final tool.</span><span class="pilot-short">Test version for review</span></div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="CRAFT-IT4SD — self-assessment tool">
+          <img src="assets/brand/logo-black.png" alt="CRAFT-IT4SD" />
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="index.html" class="nav-link">Self-assessment</a>
+          <a href="resources.html" class="nav-link is-current" aria-current="page">Resources</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="band hero-band res-hero" aria-label="Resources">
+      <svg class="hero-thread" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 70C140 20 260 110 400 64S640 14 780 66S930 96 1000 50"/></svg>
+      <span class="hero-shape" aria-hidden="true"></span>
+      <div class="wrap hero-inner">
+        <h1 class="hero-title">Resources</h1>
+        <p class="hero-count" id="hero-count" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <main class="wrap res-main">
+      <section class="filters" aria-label="Filter resources">
+        <label class="field field-search">
+          <span class="field-label">Search</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search name or description"
+            autocomplete="off"
+          />
+        </label>
+        <div class="chip-group" role="group" aria-label="Filter by area" id="strand-chips">
+          <span class="field-label chip-label">Area</span>
+          <button type="button" class="chip chip-all" data-strand="" aria-pressed="true">All</button>
+        </div>
+        <label class="field">
+          <span class="field-label">Stage</span>
+          <select id="filter-stage">
+            <option value="all">All stages</option>
+            <option value="early">Early</option>
+            <option value="developing">Developing</option>
+            <option value="advanced">Advanced</option>
+            <option value="none">No stage</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Impact</span>
+          <select id="filter-impact">
+            <option value="all">All impact levels</option>
+            <option value="participant">Participant</option>
+            <option value="system">System</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Type</span>
+          <select id="filter-type">
+            <option value="all">All types</option>
+          </select>
+        </label>
+        <label class="field field-hidden" aria-hidden="true">
+          <span class="field-label">Area (a11y)</span>
+          <select id="filter-strand"></select>
+        </label>
+        <button id="clear-filters" class="btn btn-text" type="button">Clear</button>
+      </section>
+
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+
+      <div id="resource-list" class="resource-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <img class="footer-logo" src="assets/brand/logo-black.png" alt="CRAFT-IT4SD" />
+        <p class="footer-tagline">Craft Revitalization Action for Future-proofing the Transition to Innovative Technologies for Sustainable Development.</p>
+        <div class="footer-rule" aria-hidden="true"></div>
+        <span class="footer-note">Pilot version · CRAFT-IT4SD self-assessment tool</span>
+        <div class="eu-funding">
+          <img src="assets/brand/eu-funded.webp" width="991" height="208" alt="Funded by the European Union" />
+          <p>Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/resources.js"></script>
+  </body>
+</html>

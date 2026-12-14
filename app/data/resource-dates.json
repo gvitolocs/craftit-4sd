@@ -1,0 +1,339 @@
+{
+  "generator": "tools/resource-corpus 0.2.0",
+  "dates": {
+    "r001": {
+      "date": "2025-05",
+      "source": "upload-path"
+    },
+    "r002": {
+      "date": "2025-07",
+      "source": "upload-path"
+    },
+    "r003": {
+      "date": "2026-06",
+      "source": "upload-path"
+    },
+    "r004": {
+      "date": "2025-03-25",
+      "source": "meta"
+    },
+    "r005": {
+      "date": "2025-05-23",
+      "source": "meta"
+    },
+    "r006": {
+      "date": "2025-08-20",
+      "source": "meta"
+    },
+    "r007": {
+      "date": "2025-09-16",
+      "source": "meta"
+    },
+    "r008": {
+      "date": "2025-11-10",
+      "source": "meta"
+    },
+    "r009": {
+      "date": "2025-08-27",
+      "source": "meta"
+    },
+    "r012": {
+      "date": "2025-12-16",
+      "source": "manual",
+      "evidence": "the document's file name: \"MDD4AT Milestone Report. 2025.12.16.pdf\""
+    },
+    "r014": {
+      "date": "2025-03",
+      "source": "upload-path"
+    },
+    "r015": {
+      "date": "2025-02",
+      "source": "upload-path"
+    },
+    "r016": {
+      "date": "2025-07",
+      "source": "upload-path"
+    },
+    "r017": {
+      "date": "2026-06",
+      "source": "upload-path"
+    },
+    "r019": {
+      "date": "2026-06-10",
+      "source": "meta"
+    },
+    "r020": {
+      "date": "2025-09-30",
+      "source": "meta"
+    },
+    "r021": {
+      "date": "2026-06-10",
+      "source": "meta"
+    },
+    "r022": {
+      "date": "2026-06-10",
+      "source": "meta"
+    },
+    "r023": {
+      "date": "2026-06-03",
+      "source": "meta"
+    },
+    "r024": {
+      "date": "2025-10-28",
+      "source": "meta"
+    },
+    "r025": {
+      "date": "2025-09-02",
+      "source": "meta"
+    },
+    "r026": {
+      "date": "2025-08-06",
+      "source": "meta"
+    },
+    "r027": {
+      "date": "2026-06-10",
+      "source": "meta"
+    },
+    "r028": {
+      "date": null,
+      "source": "none"
+    },
+    "r029": {
+      "date": "2026-02-25",
+      "source": "meta"
+    },
+    "r030": {
+      "date": "2026-06-10",
+      "source": "meta"
+    },
+    "r031": {
+      "date": "2025-12-09",
+      "source": "meta"
+    },
+    "r032": {
+      "date": "2025-04-16",
+      "source": "meta"
+    },
+    "r033": {
+      "date": "2025-06-25",
+      "source": "meta"
+    },
+    "r034": {
+      "date": "2025-08-27",
+      "source": "meta"
+    },
+    "r035": {
+      "date": "2025-10-14",
+      "source": "meta"
+    },
+    "r036": {
+      "date": "2026-02-03",
+      "source": "meta"
+    },
+    "r037": {
+      "date": "2025-02-17",
+      "source": "meta"
+    },
+    "r038": {
+      "date": "2025-07",
+      "source": "upload-path"
+    },
+    "r040": {
+      "date": "2025-03",
+      "source": "upload-path"
+    },
+    "r043": {
+      "date": "2025-04-09",
+      "source": "meta"
+    },
+    "r044": {
+      "date": "2025-03-24",
+      "source": "meta"
+    },
+    "r045": {
+      "date": "2026-05-25",
+      "source": "meta"
+    },
+    "r046": {
+      "date": "2026-06-10",
+      "source": "meta"
+    },
+    "r047": {
+      "date": "2025-04-09",
+      "source": "meta"
+    },
+    "r048": {
+      "date": "2025-12-18",
+      "source": "meta"
+    },
+    "r049": {
+      "date": "2025-11-05",
+      "source": "meta"
+    },
+    "r050": {
+      "date": "2025-09-09",
+      "source": "meta"
+    },
+    "r051": {
+      "date": "2025-07-29",
+      "source": "meta"
+    },
+    "r052": {
+      "date": "2025-05-05",
+      "source": "meta"
+    },
+    "r053": {
+      "date": "2025-11-12",
+      "source": "meta"
+    },
+    "r054": {
+      "date": "2025-07-15",
+      "source": "meta"
+    },
+    "r055": {
+      "date": null,
+      "source": "none"
+    },
+    "r056": {
+      "date": "2026-06-04",
+      "source": "manual",
+      "evidence": "YouTube datePublished 2026-06-04, channel CRAFT-IT4SD"
+    },
+    "r057": {
+      "date": "2025-12-09",
+      "source": "manual",
+      "evidence": "YouTube datePublished 2025-12-09, channel CRAFT-IT4SD"
+    },
+    "r058": {
+      "date": "2025-12-17",
+      "source": "meta"
+    },
+    "r059": {
+      "date": "2025-12-01",
+      "source": "meta"
+    },
+    "r060": {
+      "date": "2025-09-23",
+      "source": "meta"
+    },
+    "r061": {
+      "date": "2025-08-12",
+      "source": "meta"
+    },
+    "r062": {
+      "date": "2025-06-09",
+      "source": "meta"
+    },
+    "r063": {
+      "date": "2025-06-03",
+      "source": "meta"
+    },
+    "r064": {
+      "date": "2025-04-30",
+      "source": "meta"
+    },
+    "r065": {
+      "date": "2025-04-01",
+      "source": "meta"
+    },
+    "r067": {
+      "date": "2025-07",
+      "source": "upload-path"
+    },
+    "r068": {
+      "date": "2025-07",
+      "source": "upload-path"
+    },
+    "r075": {
+      "date": null,
+      "source": "none"
+    },
+    "r076": {
+      "date": null,
+      "source": "none"
+    },
+    "r077": {
+      "date": "2023-06-26",
+      "source": "jsonld"
+    },
+    "r078": {
+      "date": "2025-09-16",
+      "source": "jsonld"
+    },
+    "r079": {
+      "date": "2025",
+      "source": "manual",
+      "evidence": "cris.vtt.fi record: citation_publication_date 2025, \"Published - 2025\""
+    },
+    "r080": {
+      "date": "2026-01-12",
+      "source": "manual",
+      "evidence": "link.springer.com chapter page for DOI 10.1007/978-3-032-11085-5_44: time element \"12 January 2026\", citation_publication_date 2026"
+    },
+    "r081": {
+      "date": "2026",
+      "source": "manual",
+      "evidence": "reference-global.com chapter page for DOI 10.2478/9788368412086-030: \"Publication date: 2026\""
+    },
+    "r082": {
+      "date": "2026",
+      "source": "manual",
+      "evidence": "reference-global.com chapter page for DOI 10.2478/9788368412086-022: \"Publication date: 2026\""
+    },
+    "r083": {
+      "date": "2025-12-22",
+      "source": "manual",
+      "evidence": "the post's own permalink: reginnova.org/2025-12-22/…"
+    },
+    "r084": {
+      "date": "2024",
+      "source": "manual",
+      "evidence": "cris.vtt.fi record \"Sustainable circular business: Rethinking and disrupting linear value creation: White paper\": citation_publication_date 2024, \"Published - 2024\""
+    },
+    "r085": {
+      "date": "2026",
+      "source": "manual",
+      "evidence": "ucviden.dk record: \"Publication date 2026\", \"Published - 2026\"; presented 27 to 29 Jan 2026"
+    },
+    "r087": {
+      "date": null,
+      "source": "none"
+    },
+    "r088": {
+      "date": null,
+      "source": "none"
+    },
+    "r089": {
+      "date": null,
+      "source": "none"
+    },
+    "r090": {
+      "date": null,
+      "source": "none"
+    },
+    "r091": {
+      "date": null,
+      "source": "none"
+    },
+    "r092": {
+      "date": "2026-04-30",
+      "source": "jsonld"
+    },
+    "r093": {
+      "date": null,
+      "source": "none"
+    },
+    "r094": {
+      "date": null,
+      "source": "none"
+    },
+    "r095": {
+      "date": "2025-05-06",
+      "source": "jsonld"
+    },
+    "r096": {
+      "date": "2026-06",
+      "source": "upload-path"
+    }
+  }
+}

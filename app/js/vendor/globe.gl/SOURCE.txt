@@ -1,0 +1,1 @@
+globe.gl 2.46.2 (npm, tarball sha256 914349def3da1323fc732229c715b5be92a6fbd55346e193dc05483f72359c87), MIT. The min bundle includes three.js.

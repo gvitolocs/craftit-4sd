@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true">
+  <!-- small round table, flat top-down view -->
+  <circle cx="80" cy="80" r="70" fill="#8ec5ea" stroke="#0b1c2d" stroke-width="4"/>
+  <circle cx="80" cy="80" r="52" fill="none" stroke="#d9b13b" stroke-width="6"/>
+</svg>

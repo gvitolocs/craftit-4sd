@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "what": "Company size from business-desk answers by Bayes' rule: the sector's firm mix (prior) times the share of firms of each size at each answer level; read by app/js/size.js, used only to suggest resources.",
+  "generatedBy": "tools/size-evidence --emit-app",
+  "bands": ["micro", "small", "medium", "large"],
+  "prior": [0.891825, 0.085763, 0.019543, 0.002869],
+  "threshold": 0.6,
+  "questions": {
+    "learning.upskill.business": {
+      "none": [0.770846, 0.365, 0.175, 0.072],
+      "ad-hoc": [0.070347, 0.132, 0.102, 0.043],
+      "regular": [0.079404, 0.2515, 0.3615, 0.4425],
+      "embedded": [0.079404, 0.2515, 0.3615, 0.4425]
+    },
+    "digital.share.business": {
+      "none": [0.807254, 0.2993, 0.1052, 0.0202],
+      "ad-hoc": [0.149964, 0.4171, 0.3171, 0.1155],
+      "regular": [0.037785, 0.2382, 0.4222, 0.4576],
+      "embedded": [0.004996, 0.0454, 0.1555, 0.4067]
+    },
+    "legislation.respond.business": {
+      "none": [0.806776, 0.52, 0.336, 0.179],
+      "ad-hoc": [0.107736, 0.254, 0.307, 0.273],
+      "regular": [0.042744, 0.113, 0.1785, 0.274],
+      "embedded": [0.042744, 0.113, 0.1785, 0.274]
+    },
+    "heritage.pass.business": {
+      "none": [0.492552, 0.455, 0.389, 0.2765],
+      "ad-hoc": [0.492552, 0.455, 0.389, 0.2765],
+      "regular": [0.007448, 0.045, 0.111, 0.2235],
+      "embedded": [0.007448, 0.045, 0.111, 0.2235]
+    },
+    "ethics.fair.business": {
+      "none": [0.05, 0.1, 0.18, 0.3],
+      "ad-hoc": [0.45, 0.4, 0.32, 0.2],
+      "regular": [0.4, 0.38, 0.35, 0.3],
+      "embedded": [0.1, 0.12, 0.15, 0.2]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "catalonia",
+    "name": "Catalonia",
+    "city": "",
+    "country": "",
+    "lat": null,
+    "lon": null,
+    "lead": "MODACC",
+    "strands": ["business", "legislation", "digital", "learning"],
+    "description": "Pilot ecosystem in Catalonia, worked with by the Catalan fashion cluster MODACC. It maps sustainable business models among Catalonian organisations, builds SME capability on EU sustainability regulation through needs assessments, workshops and a technology fair, and publishes open-access guidance in Catalan and English.",
+    "sourceNote": "Ch. 3 p. 13; Ch. 4 pp. 33, 35-36, 38, 41; Ch. 5 pp. 46, 49-50; Ch. 6 p. 58",
+    "pageUrl": null
+  },
+  {
+    "id": "romania",
+    "name": "Romania",
+    "city": "",
+    "country": "Romania",
+    "lat": null,
+    "lon": null,
+    "lead": "TUIASI",
+    "strands": ["digital", "learning", "heritage"],
+    "description": "Romanian pilot led by TUIASI and co-led by REGINNOVA, working with Moldavian cultural heritage and motifs from traditional costumes, pottery, Easter eggs and Romanian artcraft. It combines 3D printing on flexible materials, Style3D ASSYST, AI and VR digitisation and an interactive digital fashion show, co-created with artisans, students, designers, engineers and TUIASI Fab Labs.",
+    "sourceNote": "Ch. 5 pp. 46-47, 49-50; Ch. 6 p. 63; Ch. 7 p. 68",
+    "pageUrl": null
+  },
+  {
+    "id": "oulu",
+    "name": "Oulu",
+    "city": "Oulu",
+    "country": "Finland",
+    "lat": null,
+    "lon": null,
+    "lead": "OAMK",
+    "strands": ["digital", "heritage", "ethics"],
+    "description": "Finnish pilot site in Oulu, worked with by OAMK. It tested the Open Connector platform with the Sun Wind dress, made of used coffee packaging woven after a traditional Finnish basket method, and staged the Girjai performances with Sami knowledge, joik and storytelling, alongside fish leather tanning and printed electronics workshops.",
+    "sourceNote": "Ch. 5 pp. 47-51; Ch. 7 pp. 70, 74; Ch. 9 p. 81",
+    "pageUrl": null
+  },
+  {
+    "id": "region-central-denmark",
+    "name": "Region Central Denmark",
+    "city": "",
+    "country": "Denmark",
+    "lat": null,
+    "lon": null,
+    "lead": "VIA University College",
+    "strands": ["business", "digital", "learning", "heritage"],
+    "description": "Danish pilot led by VIA University College in Region Central Denmark, running three iterations of effectual, sustainability-first experimentation with local micro-companies: casein biomaterials from historical recipes, material-driven design, NFC tags, generative AI workshops, biometric testing and body scanning, with workshops extended beyond its own students.",
+    "sourceNote": "Ch. 3 pp. 23, 25; Ch. 4 p. 35; Ch. 5 pp. 48, 50; Ch. 6 p. 58; Ch. 7 p. 69",
+    "pageUrl": null
+  }
+]

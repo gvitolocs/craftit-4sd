@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "note": "The picture story. Coordinates are percent of the wide picture (x from the left, y from the top), as in docs/design/STORY.md. A beat lists its details in order of preference and the camera takes the first one it can frame inside the free area. maxScale is what that photograph can carry: the originals are small, so nothing zooms past it. A plain scene never frames a detail at all: it only pushes in on the middle of the picture, and its marks sit on their spots in that plain frame. keepOff is a plain scene's people, one rectangle each as x, y, width and height in percent of the wide crop, measured on the photograph, and a label is kept off them. source is where the photograph comes from; a seen label says what its article says is special about the thing in the picture, and may be tied to one beat. Replacing a photograph means editing these numbers and nothing else.",
+  "scenes": {
+    "intro": {
+      "line": "Three garments. Nobody makes these alone.",
+      "source": {
+        "title": "Combining craft with digital technologies for sustainability in garment design and consumer approaches",
+        "by": "Danish pilot, VIA University College",
+        "url": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/"
+      },
+      "maxScale": 1.08,
+      "arrive": [{ "id": "middle-garment", "at": [44, 50], "scale": 1.08 }],
+      "closer": [],
+      "third": [],
+      "seen": []
+    },
+    "learning": {
+      "line": "It starts at a table: try, fail, try again.",
+      "source": {
+        "title": "Digital Carriers: putting NFC into action",
+        "by": "VIA University College",
+        "url": "https://craft-it4sd.eu/digital-carriers-putting-nfc-into-action-to-explore-and-unlock-value-creation-potentials/"
+      },
+      "plain": true,
+      "maxScale": 1.08,
+      "told": "front-table",
+      "keepOff": [
+        [0, 35, 4.5, 44],
+        [12.5, 48, 7.5, 17],
+        [16.5, 51, 14.5, 27],
+        [25.5, 47, 7, 19],
+        [30.5, 45, 6, 17],
+        [34.5, 48, 11, 30],
+        [47.5, 50, 5.5, 17],
+        [50.5, 49, 8.5, 25],
+        [60, 47, 11, 27]
+      ],
+      "arrive": [
+        { "id": "front-table", "at": [40, 88], "scale": 1.08 },
+        { "id": "cable", "at": [41, 40], "scale": 1.08 },
+        { "id": "wall-text", "at": [92, 9], "scale": 1.08 }
+      ],
+      "closer": [],
+      "third": [],
+      "seen": [
+        { "spot": "front-table", "beat": "arrive", "label": "NFC workshop at VIA University College, spring 2025" },
+        { "spot": "front-table", "beat": "closer", "label": "Everyone tries NFC tags with their own phone" },
+        { "spot": "wall-text", "label": "On the lab wall: experiment, fail, learn, repeat" }
+      ]
+    },
+    "business": {
+      "line": "Then it has to earn its place on the rail.",
+      "source": {
+        "title": "Traditional mask-inspired sustainable fashion collection",
+        "by": "TUIASI Academia Collection · photo: Romanian Creative Week 2026 and @antoniabudea",
+        "url": "https://craft-it4sd.eu/traditional-mask-inspired-sustainable-fashion-collection/"
+      },
+      "maxScale": 1.1,
+      "arrive": [{ "id": "fur", "at": [37, 73], "scale": 1.1 }],
+      "closer": [
+        { "id": "boots", "at": [46, 31], "scale": 1.1 },
+        { "id": "knit", "at": [19, 70], "scale": 1.1 }
+      ],
+      "third": [
+        { "id": "knit", "at": [19, 70], "scale": 1.1 },
+        { "id": "red", "at": [70, 33], "scale": 1.1 }
+      ],
+      "seen": [
+        { "spot": "fur", "label": "Felted by hand, from deadstock and reclaimed fabric" },
+        { "spot": "boots", "beat": "closer", "label": "Shown at Romanian Fashion Week, 23 May 2026" },
+        { "spot": "knit", "label": "Made with Reginnova and the company Katty Fashion" }
+      ]
+    },
+    "legislation": {
+      "line": "Every sample travels with its paperwork.",
+      "source": { "by": "CRAFT-IT4SD, from the project's home page", "url": null },
+      "maxScale": 1.25,
+      "arrive": [{ "id": "fsc-sheet", "at": [46, 21], "scale": 1.25 }],
+      "closer": [
+        { "id": "pla", "at": [4, 47], "scale": 1.25 },
+        { "id": "goals-wheel", "at": [9, 13], "scale": 1.25 },
+        { "id": "qr-code", "at": [74, 10], "scale": 1.25 }
+      ],
+      "third": [{ "id": "denim-seam", "at": [55, 80], "scale": 1.25 }],
+      "seen": [
+        { "spot": "fsc-sheet", "label": "A yarn that carries its forest certificate: FSC" },
+        { "spot": "pla", "label": "PLA: a yarn made from plants, not oil" },
+        { "spot": "goals-wheel", "label": "Each sample is set against the UN goals" }
+      ]
+    },
+    "digital": {
+      "line": "A file on a screen becomes a thing on the bed.",
+      "source": {
+        "title": "Can we train future artisans to bring sustainable solutions to creative communities?",
+        "by": "Romanian pilot, TUIASI",
+        "url": "https://craft-it4sd.eu/can-we-train-future-artisans-to-bring-sustainable-solutions-to-creative-communities/"
+      },
+      "maxScale": 1.1,
+      "arrive": [{ "id": "the-print", "at": [38, 80], "scale": 1.1 }],
+      "closer": [
+        { "id": "the-model", "at": [84, 42], "scale": 1.1 },
+        { "id": "print-head", "at": [30, 42], "scale": 1.1 }
+      ],
+      "third": [{ "id": "nozzle", "at": [28, 82], "scale": 1.1 }],
+      "join": ["the-model", "the-print"],
+      "seen": [
+        { "spot": "the-print", "label": "A part for the capsule collection, printed at TUIASI" },
+        { "spot": "the-model", "label": "Students drew the file themselves" },
+        { "spot": "print-head", "label": "Printed layer by layer, with almost no waste" }
+      ]
+    },
+    "heritage": {
+      "line": "Old knowledge, numbered so it is not lost.",
+      "source": {
+        "title": "Tales from the backstage of craft making",
+        "by": "VIA University College",
+        "url": "https://craft-it4sd.eu/tales-from-the-backstage-of-craft-making-making-invisible-work-visible-for-textile-craft-innovation/"
+      },
+      "maxScale": 1.25,
+      "arrive": [{ "id": "tag-10", "at": [31, 24], "scale": 1.25 }],
+      "closer": [
+        { "id": "tag-11", "at": [10, 26], "scale": 1.25 },
+        { "id": "tag-10", "at": [31, 24], "scale": 1.25 },
+        { "id": "tag-9", "at": [58, 17], "scale": 1.25 },
+        { "id": "tag-8", "at": [83, 16], "scale": 1.25 }
+      ],
+      "third": [{ "id": "grey-motif", "at": [62, 50], "scale": 1.25 }],
+      "pan": ["tag-11", "tag-10", "tag-9", "tag-8"],
+      "seen": [
+        { "spot": "tag-10", "beat": "arrive", "label": "Numbered samples from a week in VIA's weaving lab" },
+        { "spot": "tag-11", "beat": "closer", "label": "Five designers, watched at work backstage" },
+        { "spot": "tag-10", "beat": "closer", "label": "Five designers, watched at work backstage" },
+        { "spot": "tag-9", "beat": "closer", "label": "Five designers, watched at work backstage" },
+        { "spot": "tag-8", "beat": "closer", "label": "Five designers, watched at work backstage" },
+        { "spot": "grey-motif", "beat": "third", "label": "Every trial means tuning the loom again" }
+      ]
+    },
+    "ethics": {
+      "line": "And it only works if everyone gets a say.",
+      "source": {
+        "title": "Remembering Oulu: highlights from the CRAFT-IT4SD plenary meeting",
+        "by": "CRAFT-IT4SD · photo: Tommi Karjalainen, OAMK",
+        "url": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/"
+      },
+      "plain": true,
+      "maxScale": 1.08,
+      "told": "table",
+      "keepOff": [
+        [3.5, 80, 14, 14],
+        [6, 62, 10, 24],
+        [11.5, 49, 5.5, 32],
+        [17.5, 61, 8, 23],
+        [24.5, 62, 5, 12],
+        [30.5, 62, 8, 21],
+        [32.5, 54, 6, 17],
+        [36.5, 70, 13, 20],
+        [38, 76, 10, 24],
+        [51, 65, 12, 30],
+        [61.5, 58, 7, 18]
+      ],
+      "arrive": [
+        { "id": "chandelier", "at": [36, 18], "scale": 1.08 },
+        { "id": "flipchart", "at": [33, 59], "scale": 1.08 }
+      ],
+      "closer": [{ "id": "table", "at": [44, 70], "scale": 1.08 }],
+      "third": [
+        { "id": "screen", "at": [77, 38], "scale": 1.08 },
+        { "id": "flipchart", "at": [33, 59], "scale": 1.08 }
+      ],
+      "seen": [
+        { "spot": "chandelier", "beat": "arrive", "label": "The project's third plenary meeting, Oulu, 2025" },
+        { "spot": "table", "beat": "closer", "label": "Partners from across Europe, comparing tools and notes" },
+        { "spot": "screen", "label": "Two days on climate, skills and working together" }
+      ]
+    },
+    "results": {
+      "line": "Your ecosystem, read from what you told us.",
+      "source": {
+        "title": "Combining craft with digital technologies for sustainability in garment design and consumer approaches",
+        "by": "Danish pilot, VIA University College",
+        "url": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/"
+      },
+      "maxScale": 1.08,
+      "arrive": [{ "id": "three-garments", "at": [44, 50], "scale": 1.08 }],
+      "closer": [],
+      "third": [],
+      "seen": [],
+      "toldSpots": [[16, 45], [20, 70], [40, 35], [46, 65], [72, 40], [78, 70]]
+    }
+  }
+}

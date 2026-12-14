@@ -1,0 +1,404 @@
+{
+  "version": "craftit-journey-1",
+  "minAnswers": 14,
+  "maxAnswers": 16,
+  "maxBodyBytes": 4096,
+  "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+  "sizes": [
+    "micro",
+    "small",
+    "medium",
+    "large"
+  ],
+  "optionIds": [
+    "ad-hoc",
+    "ask-policy",
+    "ask-support",
+    "cluster-manager",
+    "craftsperson",
+    "cross-border",
+    "designer-artist",
+    "embedded",
+    "entrepreneur",
+    "incubator",
+    "local",
+    "national",
+    "none",
+    "policymaker",
+    "project-coordinator",
+    "regional",
+    "regional-agency",
+    "regular",
+    "researcher",
+    "several",
+    "sme",
+    "student",
+    "unsure"
+  ],
+  "scenarios": {
+    "seat": [
+      "craftsperson",
+      "designer-artist",
+      "sme",
+      "entrepreneur",
+      "student",
+      "cluster-manager",
+      "policymaker",
+      "regional-agency",
+      "researcher",
+      "project-coordinator",
+      "incubator",
+      "several"
+    ],
+    "scope": [
+      "local",
+      "regional",
+      "national",
+      "cross-border"
+    ],
+    "learning.share": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "learning.share.make": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "learning.share.learn": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "learning.share.support": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-support"
+    ],
+    "learning.upskill": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "learning.upskill.business": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "learning.upskill.policy": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-policy"
+    ],
+    "learning.upskill.research": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "learning.proof": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "business.circular": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "business.circular.make": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "business.circular.business": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "business.circular.policy": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-policy"
+    ],
+    "business.collab": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "business.collab.support": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-support"
+    ],
+    "business.proof": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "business.mover": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.hear": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-policy"
+    ],
+    "legislation.hear.make": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.hear.policy": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-policy"
+    ],
+    "legislation.respond": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.respond.business": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.respond.support": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.respond.research": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.proof": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "legislation.mover": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.access": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.access.make": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.access.learn": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.share": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.share.business": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.share.support": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "digital.datashare": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.source": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.source.make": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.source.research": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.source.policy": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-policy"
+    ],
+    "heritage.pass": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.pass.business": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.pass.support": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "heritage.proof": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "ethics.fair": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "ethics.fair.business": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "ethics.fair.research": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "ethics.inclusion": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "ethics.inclusion.policy": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure",
+      "ask-policy"
+    ],
+    "ethics.inclusion.support": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ],
+    "ethics.mover": [
+      "none",
+      "ad-hoc",
+      "regular",
+      "embedded",
+      "unsure"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "opener": {
+    "file": "media/playbook/photo-textile-print.webp",
+    "srcset": "media/playbook/photo-textile-print-800.webp 800w, media/playbook/photo-textile-print.webp 2000w",
+    "sizes": "100vw",
+    "width": 2000,
+    "height": 1964,
+    "alt": "Gloved hands pressing a tool against a green printing screen on a paint-stained workbench",
+    "credit": "CRAFT-IT4SD",
+    "sourceUrl": "https://craft-it4sd.eu/tales-from-the-backstage-of-craft-making-making-invisible-work-visible-for-textile-craft-innovation/"
+  },
+  "stop-1": {
+    "file": "media/playbook/photo-dress-forms.jpg",
+    "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
+    "credit": "CRAFT-IT4SD",
+    "sourceUrl": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/"
+  },
+  "stop-2": {
+    "file": "media/playbook/photo-nfc-workshop.jpg",
+    "alt": "Participants working at long tables in a bright maker space during a CRAFT-IT workshop",
+    "credit": "CRAFT-IT4SD",
+    "sourceUrl": "https://craft-it4sd.eu/digital-carriers-putting-nfc-into-action-to-explore-and-unlock-value-creation-potentials/"
+  },
+  "stop-3": {
+    "file": "media/playbook/photo-printer.jpg",
+    "alt": "Prusa 3D printer printing a white textile-like lattice next to a laptop with the 3D model",
+    "credit": "CRAFT-IT4SD",
+    "sourceUrl": "https://craft-it4sd.eu/can-we-train-future-artisans-to-bring-sustainable-solutions-to-creative-communities/"
+  },
+  "stop-4": {
+    "file": "media/playbook/photo-oulu-plenary.jpg",
+    "alt": "Project partners at tables in a meeting room in Oulu, listening to a speaker beside a flip chart",
+    "credit": "CRAFT-IT4SD · photo: Tommi Karjalainen, OAMK",
+    "sourceUrl": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/"
+  }
+}

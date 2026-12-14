@@ -1,0 +1,172 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { filmFor, setFilms, fallbackFilms, FilmStage, FILMS_URL } from '../js/journey/film-stage.js';
+import { Stage } from '../js/journey/stage.js';
+
+const LIMIT = 2500000;
+const stops = ['intro', 'learning', 'business', 'legislation', 'digital', 'heritage', 'ethics', 'results'];
+
+const json = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url)));
+const readFilms = async () => (await json('../media/videos/films.json')).films;
+
+/** A file the journey or the review page opens: in the film folder, present, non-empty, and inside the bundle budget. */
+async function checkMedia(file, label) {
+  assert.equal(typeof file === 'string' && file.startsWith('videos/'), true, `${label}: "${file}" is not a film path`);
+  const { size } = await stat(new URL(`../media/${file}`, import.meta.url));
+  assert.ok(size > 0 && size <= LIMIT, `${label}: ${file} is ${size} bytes`);
+}
+
+test('video journey has one intro and a film for each forward change', async () => {
+  const films = await readFilms();
+  setFilms(films);
+  const { stops: areas } = await json('../data/journey.json');
+  const sequence = ['intro', ...areas, 'results'];
+  assert.deepEqual(sequence, stops, 'the journey walks the eight held stops the keyframes were drawn for');
+
+  for (const [i, key] of sequence.entries()) {
+    const clip = filmFor(sequence[i - 1], key);
+    assert.ok(clip, `no film into ${key}`);
+    for (const file of [clip.mp4, clip.webm, clip.posterFirst].filter(Boolean)) await checkMedia(file, `into ${key}`);
+    assert.equal(filmFor(key, key), null);
+    if (i) assert.equal(filmFor(key, sequence[i - 1]), null);
+  }
+  assert.equal(filmFor(null, 'business'), null);
+
+  // The transitions come from the file, so the list is the journey and nothing else: one film per forward change,
+  // in the order the journey takes them, with no leftover of an older route.
+  const forward = sequence.slice(0, -1).map((from, i) => `${from}-${sequence[i + 1]}`);
+  assert.deepEqual(films.filter((film) => film.from).map((film) => `${film.from}-${film.to}`), forward);
+
+  // Both codecs of every film, because the review page opens this list as it stands and a film with one codec only is
+  // a film some browser cannot play. The name and the label belong to that page too.
+  for (const film of films) {
+    assert.ok(film.id && film.name, `${film.id || '?'} needs an id and a name for the review page`);
+    assert.match(film.version, /^v\d+$/, `${film.id} has no clean version label`);
+    assert.ok(film.mp4 && film.webm, `${film.id} needs both the mp4 and the webm`);
+    for (const file of [film.mp4, film.webm]) await checkMedia(file, film.id);
+  }
+
+  // The opening film is the one stop the module keeps to itself, because the page plays it before a list could
+  // have arrived. Two places say which file that is, so they are checked against each other.
+  const opening = films.filter((film) => !film.from);
+  assert.equal(opening.length, 1, 'one opening film');
+  const intro = opening[0];
+  assert.deepEqual(
+    [intro.mp4, intro.webm, intro.posterFirst],
+    ['videos/intro-v16.mp4', 'videos/intro-v16.webm', 'videos/frame-0.webp'],
+  );
+  const held = filmFor(null, 'intro');
+  assert.deepEqual([held.mp4, held.webm, held.posterFirst], [intro.mp4, intro.webm, intro.posterFirst]);
+  await checkMedia(intro.posterFirst, 'the opening film poster');
+});
+
+test('each forward film joins two of the cohesive keyframes, and both are the stills on screen', async () => {
+  const films = (await readFilms()).filter((film) => film.from);
+  assert.equal(films.length, 7, 'seven forward films');
+  assert.deepEqual(films.map((film) => film.version), ['v2', 'v2', 'v2', 'v3', 'v6', 'v2', 'v2']);
+
+  for (const film of films) {
+    // The clip opens on the still the reader is leaving and ends on the one they arrive at: that is the whole seam.
+    assert.equal(film.posterFirst, `videos/${film.from}.webp`, `${film.id} does not open on the stop it leaves`);
+    assert.equal(film.posterLast, `videos/${film.to}.webp`, `${film.id} does not end on the stop it hands to`);
+    for (const file of [film.posterFirst, film.posterLast]) await checkMedia(file, film.id);
+  }
+
+  // A poster that names a keyframe is only a promise until the keyframe is there to be shown behind the film.
+  for (const key of stops) await checkMedia(`videos/${key}.webp`, `the ${key} keyframe`);
+});
+
+test('the films kept in the module are the films in the file, so a first click cannot drop its clip', async () => {
+  const films = (await readFilms()).filter((film) => film.from);
+  assert.deepEqual(
+    fallbackFilms.map(({ id }) => id),
+    films.map(({ id }) => id),
+    'the same films, in the order the journey takes them',
+  );
+  for (const [kept, filed] of films.map((film, i) => [fallbackFilms[i], film])) {
+    for (const part of ['from', 'to', 'mp4', 'webm', 'posterFirst', 'posterLast']) {
+      assert.equal(kept[part], filed[part], `${filed.id}: the kept ${part} disagrees with films.json`);
+    }
+  }
+
+  // A module that has not heard back yet still answers the first forward click, and an emptied list still means a
+  // journey without films, so setFilms() stays the way to set the list from a test.
+  setFilms(null);
+  assert.equal(filmFor('intro', 'learning'), null, 'nothing usable means no films');
+  setFilms(films);
+
+  const fresh = await import('../js/journey/film-stage.js?not-loaded-yet=1');
+  const clip = fresh.filmFor('intro', 'learning');
+  assert.ok(clip, 'the first forward clip is there before films.json can have arrived');
+  assert.deepEqual(
+    [clip.mp4, clip.webm, clip.posterFirst, clip.posterLast],
+    ['videos/intro-learning-v2.mp4', 'videos/intro-learning-v2.webm', 'videos/intro.webp', 'videos/learning.webp'],
+  );
+  for (const file of [clip.mp4, clip.webm, clip.posterFirst, clip.posterLast]) await checkMedia(file, 'fallback');
+  assert.ok(fresh.filmFor(null, 'intro'), 'the opening film is kept too');
+  assert.equal(fresh.filmFor('learning', 'intro'), null);
+});
+
+test('the list is read from the folder the films themselves live in', async () => {
+  // This module sits in app/js/journey/, one deeper than the flat pages that reach media/ with a single ../. The wrong
+  // count of ../ is a fetch the browser answers with 404: no exception anywhere, just a journey quietly without films.
+  // This test reads the file the module names, so a path that misses the folder fails here instead of on a real device.
+  assert.equal(FILMS_URL.href, new URL('../media/videos/films.json', import.meta.url).href, FILMS_URL.href);
+  assert.deepEqual(JSON.parse(await readFile(FILMS_URL, 'utf8')).films, await readFilms());
+
+  const source = await readFile(new URL('../js/journey/film-stage.js', import.meta.url), 'utf8');
+  assert.match(source, /fetch\(FILMS_URL\)/, 'loadFilms() must fetch the URL this test pinned, not one it makes up');
+});
+
+test('the film stage holds every stop on its keyframe and leaves the plain stage on its photographs', async () => {
+  const manifest = await json('../media/manifest.json');
+  const stage = { manifest, order: Object.keys(manifest.strands) };
+
+  const source = await readFile(new URL('../js/journey/film-stage.js', import.meta.url), 'utf8');
+  assert.match(source, /RUN_LIMIT\s*=\s*10000/, 'a transition is never cut off before its last frame');
+  assert.equal(source.includes('8000'), false, 'the old eight second limit is gone');
+
+  assert.ok(Object.hasOwn(FilmStage.prototype, 'entryFor'), 'the keyframes are the film stage answer, not the stage one');
+  assert.ok(Object.hasOwn(FilmStage.prototype, 'preloadNext'), 'the next keyframe is warmed, not the photograph');
+  assert.equal(Object.getPrototypeOf(FilmStage.prototype), Stage.prototype);
+
+  for (const key of stops) {
+    const shown = FilmStage.prototype.entryFor.call(stage, key);
+    assert.equal(shown.wide, `videos/${key}.webp`, `the ${key} stop does not show its keyframe`);
+    assert.equal(shown.portrait, null, `the ${key} stop shows one image at every width`);
+    const drawn = Stage.prototype.entryFor.call(stage, key);
+    assert.ok(drawn?.alt, `the ${key} photograph has an alt to carry over`);
+    assert.equal(shown.alt, drawn.alt, `the ${key} stop lost the alt of the photograph it replaces`);
+    assert.equal(shown.sourceUrl, drawn.sourceUrl, `the ${key} stop lost the credit of the photograph it replaces`);
+  }
+
+  // The tool page is the same code as before: the same keys on the same manifest answer with the manifest photographs,
+  // and nothing that page runs has ever heard of the film folder.
+  assert.equal(Stage.prototype.entryFor.call(stage, 'learning'), manifest.strands.learning);
+  assert.equal(Stage.prototype.entryFor.call(stage, 'results'), manifest.results);
+  assert.equal(
+    FilmStage.prototype.entryFor.call(stage, 'nowhere'),
+    undefined,
+    'a key that is not a held stop stays the plain stage answer',
+  );
+
+  const [stageSource, appSource] = await Promise.all([
+    readFile(new URL('../js/journey/stage.js', import.meta.url), 'utf8'),
+    readFile(new URL('../js/app.js', import.meta.url), 'utf8'),
+  ]);
+  assert.equal(stageSource.includes('videos/'), false, 'only the film stage knows the keyframes');
+  assert.match(appSource, /videoEdition[\s\S]{0,140}FilmStage\s*:\s*Stage/, 'the plain stage still serves the tool');
+});
+
+test('a webm source names its container, never one codec', async () => {
+  const [mediaSource, videosSource] = await Promise.all([
+    readFile(new URL('../js/media.js', import.meta.url), 'utf8'),
+    readFile(new URL('../js/videos.js', import.meta.url), 'utf8'),
+  ]);
+  // The opening film is AV1 and the transition clips VP9: one declared codec would be a source some browser skips.
+  for (const [name, source] of [['media.js', mediaSource], ['videos.js', videosSource]]) {
+    assert.equal(source.includes('av01'), false, `${name} still declares an AV1 codec`);
+    assert.match(source, /['"]video\/webm['"]/, `${name} does not name the webm container alone`);
+  }
+});

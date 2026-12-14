@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/playbook-a",
+      "destination": "/playbook",
+      "permanent": true
+    },
+    {
+      "source": "/playbook-b",
+      "destination": "/playbook",
+      "permanent": true
+    },
+    {
+      "source": "/playbook-c",
+      "destination": "/playbook",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/self-assessment-video",
+      "destination": "/self-assessment-tool"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

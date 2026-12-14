@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- loose thread off the wound spool -->
+  <path d="M170 154 C 192 160 212 152 214 132 C 216 112 200 100 184 106 C 170 112 168 130 182 136 C 192 140 202 132 198 122" fill="none" stroke="#d9b13b" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- wound body -->
+  <rect x="70" y="62" width="100" height="104" fill="#d9b13b"/>
+  <defs>
+    <clipPath id="cwt-wind">
+      <rect x="70" y="62" width="100" height="104"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cwt-wind)" fill="none" stroke="#7d6209" stroke-width="7">
+    <path d="M58 88 L182 52"/>
+    <path d="M58 106 L182 70"/>
+    <path d="M58 124 L182 88"/>
+    <path d="M58 142 L182 106"/>
+    <path d="M58 160 L182 124"/>
+    <path d="M58 178 L182 142"/>
+    <path d="M58 196 L182 160"/>
+  </g>
+
+  <!-- spool flanges -->
+  <rect x="52" y="42" width="136" height="20" rx="7" fill="#0b1c2d"/>
+  <rect x="52" y="166" width="136" height="20" rx="7" fill="#0b1c2d"/>
+</svg>

@@ -1,0 +1,1019 @@
+/* /map-b (CF-C074): the shell of version B, the globe. The look is craft-it4sd.eu: N27 uppercase headlines,
+   flat colour only (no gradient, no shadow, no blur, no rounded corner — the round replication patch is
+   the one exception), slanted section edges, hand-cut paper shapes. The site palette is mirrored here by hand as
+   tokens, because css/style.css and css/map.css are edited by other changes at the same time; the only other sheet
+   this page loads is css/slide.css, which brings no palette of its own.
+
+   The page is land and sea: paper (#ededed) for the ground and the list, ink (#1d1d1b) for the hero and the card, and
+   the water's blue (#8faac8) for the globe's box — the ball paints nothing, so that background is the sea. */
+
+@font-face {
+  font-family: N27;
+  src: url("../assets/brand/n27.woff2") format("woff2"), url("../assets/brand/n27.woff") format("woff");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+:root {
+  /* the site palette, flat; the strand colours arrive from the data as --strand-color */
+  --blue: #4f94d1;
+  --coral: #fc364d;
+  --yellow: #fac93d;
+  --ink: #1d1d1b;
+  --paper: #ededed;
+
+  --strand: var(--blue); /* stands in until JS sets --strand-color on a chip, a patch or a link */
+  --rule: rgba(29, 29, 27, 0.22);
+  --rule-light: rgba(237, 237, 237, 0.36);
+
+  --gutter: clamp(16px, 3.6vw, 64px);
+  --slant: clamp(26px, 4vw, 64px); /* how far a section edge is cut */
+  --inner: 1360px;
+  --pilot-h: 34px;
+  --tap: 44px;
+  --name-gap: -4px; /* measured to the edge of the 44 px patch and so run negative, leaving about 8 px of paper between
+                       the 20 px dot and the words under it — 9 px over the 18 px dot a phone's ball wears: NAME.gap in
+                       js/map-b/globe.js, kept in step */
+
+  font-family: N27, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pilot bar                                                          */
+/* ------------------------------------------------------------------ */
+.pilot-bar {
+  min-height: var(--pilot-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 5px var(--gutter);
+  background: var(--blue);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.pilot-bar strong {
+  padding: 2px 8px 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
+/* Top bar                                                            */
+/* ------------------------------------------------------------------ */
+.mb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 6px var(--gutter);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+.mb-logo img {
+  height: 30px;
+  width: auto;
+}
+.mb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.mb-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+.mb-nav a:hover {
+  border-bottom-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: an ink band, cut at the bottom by the paper stage            */
+/* ------------------------------------------------------------------ */
+.mb-hero {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  /* The title is the band's first word now, so it carries the air the kicker used to stand in: enough above it that
+     the ink band does not read as a strip cut off the header, and not so much that the two lines float in it. */
+  padding: clamp(20px, 2.6vw, 36px) var(--gutter) calc(var(--slant) + 6px);
+  background: var(--ink);
+  color: var(--paper);
+}
+/* The page's name for a screen reader, out of the picture and out of the layout: js/slide.js cuts the title at its
+   <br> and moves every child node into a masked line, so this sits absolutely and takes no room in any of them. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.headline {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(44px, 7vw, 108px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+/* The headline's second line, in the blue of the ball. It is a span and not a block: the shared slide cuts the title
+   at the <br> of the markup and masks each line, so the break belongs to the <br> and not to a block of its own. */
+.headline-line {
+  color: var(--blue);
+}
+
+/* Hand-cut paper shapes: decoration only, kept to the right of the words and out of the pointer's way. main.js may
+   move them for parallax, so they sit clear of every line of text. */
+.paper-shape {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.paper-shape:nth-of-type(1) {
+  top: 6px;
+  right: 4%;
+  width: clamp(74px, 11vw, 176px);
+  rotate: -8deg;
+}
+.paper-shape:nth-of-type(2) {
+  bottom: calc(var(--slant) + 6px); /* above the band the stage cuts into the hero */
+  right: 24%;
+  width: clamp(58px, 8vw, 126px);
+  rotate: 14deg;
+}
+.paper-shape:nth-of-type(3) {
+  top: 34%;
+  right: 17%;
+  width: clamp(40px, 5vw, 84px);
+  rotate: -18deg;
+}
+
+/* ------------------------------------------------------------------ */
+/* Stage: paper laid over the ink hero, slanted at the top            */
+/* ------------------------------------------------------------------ */
+.mb-stage {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--slant));
+  padding: calc(var(--slant) + 10px) var(--gutter) clamp(28px, 4vw, 56px);
+  background: var(--paper);
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+}
+
+/* Chips: black rectangles with paper words; a pressed chip wears its strand colour. */
+#chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: var(--inner);
+  margin: 0 auto;
+}
+.chip {
+  position: relative;
+  min-height: var(--tap);
+  padding: 6px 16px 6px 36px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-align: left;
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -7px;
+  background: var(--strand-color, var(--strand));
+}
+.chip:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.chip[aria-pressed="true"] {
+  background: var(--strand-color, var(--strand));
+  color: var(--ink);
+}
+.chip[aria-pressed="true"]::before {
+  background: var(--ink);
+  outline: 2px solid var(--paper);
+}
+
+.mb-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 30px);
+  align-items: start;
+  max-width: var(--inner);
+  margin: 22px auto 0;
+}
+.mb-globe {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ------------------------------------------------------------------ */
+/* The ball of blue: the sea is the box's own colour, nothing else    */
+/* ------------------------------------------------------------------ */
+/* The ball paints no colour at all (js/map-b/globe.js), so the water is this background showing through — and the still
+   picture's box wears the same blue, since both balls are built here. The picture never takes more than three fifths of
+   the screen, so the list under it stays within reach. A finger pans the page and a drag that runs across leans the
+   ball, so the box and the canvas both ask for pan-y back: globe.gl parks touch with touch-action: none, and no script
+   ever takes the vertical move away from the page. */
+#globe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 60svh;
+  background: #8faac8;
+  color: var(--paper);
+  touch-action: pan-y;
+}
+#globe canvas {
+  display: block;
+  touch-action: pan-y;
+}
+#globe svg.still-globe {
+  display: block;
+  width: 100%;
+  height: 100%; /* the box is the picture: it takes the 60svh cap with it, and the viewBox letterboxes inside */
+}
+/* A ball that takes a hand says so with the cursor, and keeps its own words out of a drag's way. */
+.mb-globe--drags {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mb-globe--drags #globe canvas {
+  cursor: grab;
+}
+/* A sewn patch: a 30 px paper patch with an ink marker and a dashed stitch, in a 44 px hit area — the smallest a thumb
+   reads as a target. Square for a pilot, round for a replication ecosystem. globe.gl centres the button itself, so
+   nothing here adds a transform. Over the threads, which run inside the canvas under this layer. */
+.patch {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  color: var(--ink);
+  z-index: 2;
+}
+.patch:focus-visible {
+  outline-color: var(--paper);
+}
+.patch-marker {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  outline: 1px dashed var(--ink);
+  outline-offset: -3px;
+}
+.patch--replication .patch-marker {
+  border-radius: 50%;
+}
+.patch:hover .patch-marker,
+.patch[aria-pressed="true"] .patch-marker {
+  background: var(--blue);
+}
+/* A dot answers a hand before it is chosen: it grows a sixth, and comes back down when the hand leaves. The scale is
+   the marker's own, never the button's — the button's box is where the patch is, and a patch may not move (CF-R326). */
+.patch-marker {
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.patch:hover .patch-marker,
+.patch:focus-visible .patch-marker {
+  scale: 1.06;
+}
+.patch[aria-pressed="true"] {
+  z-index: 3;
+}
+.patch[aria-pressed="true"] .patch-marker {
+  scale: 1.15;
+  outline-style: solid;
+  outline-color: var(--paper);
+}
+/* The words a place wears under its patch (CF-R355, under the dot and clickable since CF-R361): the city over its
+   country, two centred rows, N27 bold in ink and outlined in paper so they read over a thread, over the water and over
+   the land alike. The outline is cut rather than blurred — eight flat offsets of the paper, which is what the words sit
+   on — and the padding is its own room, so the box js/map-b/globe.js measures is the box that is drawn. The font size is
+   written on the element by that file, at the size a phone's width and a desk's width ask for, and so is
+   `--name-shift`: the px the name was slid sideways to clear the words or the dot beside it, the same shift the measured
+   box stands by. A name hangs off the button and the button rides the ball, so the words move with the picture they were
+   planned for, live or still, and with the nudge written between the patches — nothing here is done to the button
+   itself, which the renderer positions and which may not carry a scale or a transform of its own. A name takes its own
+   clicks: it is a child of the patch's button, so the hand is on the words, the hover, the press and the card answer a
+   touch on them exactly as they answer one on the dot, and a drag begun on them is a drag begun on the patch — which is
+   to say not a drag at all. `data-name-side` is the room the plan found for it; a name with no room has no attribute and
+   stays out of the picture. `transform-origin` is the edge the name hangs from, so the beat it grows in with opens out
+   of its patch and never across the ball. */
+.mb-name {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+  /* A tight box on purpose: the words hang 3 px under a 30 px dot in a picture where the places stand a few pixels
+     apart, so the height js/map-b/globe.js measures is the room the next marker is cleared by (CF-R365). The line is
+     shorter than the letters in it and nothing here clips — no overflow of its own — so an accent stands whole above
+     the box it is laid in (Ș in IAȘI, Ö in MALMÖ), as the paper outline does. */
+  padding: 1px 3px;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto; /* the words are the patch's own: a tap on them chooses the place */
+  cursor: pointer;
+  text-shadow:
+    2px 0 var(--paper),
+    -2px 0 var(--paper),
+    0 2px var(--paper),
+    0 -2px var(--paper),
+    1.5px 1.5px var(--paper),
+    -1.5px 1.5px var(--paper),
+    1.5px -1.5px var(--paper),
+    -1.5px -1.5px var(--paper);
+}
+/* The city row is painted above the country's row (CF-R367), so its outline stands over the comma beneath it. */
+.mb-name > :first-child {
+  position: relative;
+  z-index: 1;
+}
+/* Every name stands centred under its dot, `--name-shift` aside from the middle of it. */
+.patch[data-name-side] .mb-name {
+  display: flex;
+  top: calc(100% + var(--name-gap));
+  left: calc(50% + var(--name-shift, 0px));
+  translate: -50% 0;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+/* The room a name needs is read off the screen before a single patch is drawn (js/map-b/globe.js), so the words are laid
+   out once in a host of their own, measured and thrown away. Out of sight, out of the pointer's way and out of the
+   slide, but never out of the layout: a node that is not laid out has no width to read. */
+.mb-name-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mb-name-measure .mb-name {
+  position: static;
+  display: inline-flex;
+  pointer-events: none;
+  cursor: default;
+}
+/* One thin ink ring, spread and faded by js/map-b/globe.js and js/map-b/still.js as a place comes onto the ball, is
+   chosen, or has a thread reach it (CF-R326). It is born with the moment it marks and removed when that moment is over,
+   out of the button's flow so it never shifts the patch or the dot. */
+.patch-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0; /* out of the way until the moment it marks, which the animation is handed on the element's own clock */
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* A chip or a place having picked the threads out, the patches none of them reach step back — dimmed, not gone, and
+   still taking the click that chooses it. Both balls fade them: the turned one and the still picture (CF-R326). */
+.patch--faded {
+  opacity: 0.45;
+  transition: opacity 240ms ease;
+}
+.patch--faded:hover,
+.patch--faded:focus-visible,
+.patch--faded[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.globe-note {
+  padding: 14px 16px;
+  background: var(--paper);
+  border-left: 6px solid var(--blue);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.globe-note[hidden] {
+  display: none;
+}
+/* The note's way out to the simple map. Every link on the page is stripped of its underline, so this one draws its own:
+   it sits in the middle of a sentence, where colour alone would never say that a click follows. */
+.globe-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.globe-note a:hover {
+  background: var(--blue);
+}
+
+/* ------------------------------------------------------------------ */
+/* Side column: the list, then the card                               */
+/* ------------------------------------------------------------------ */
+.mb-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+#eco-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.eco-group-title {
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.eco-group ul {
+  margin: 0;
+}
+.eco-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 12px 9px 6px;
+  border-left: 6px solid transparent;
+  border-bottom: 2px solid var(--rule);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.eco-row:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--ink);
+}
+.eco-row[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-left-color: var(--blue);
+  border-bottom-color: var(--ink);
+}
+.eco-marker {
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.eco-marker--replication {
+  border-radius: 50%;
+}
+.eco-row-name {
+  font-weight: 700;
+}
+.eco-row-org {
+  grid-column: 2;
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0.78;
+}
+.eco-row:hover .eco-row-org,
+.eco-row[aria-pressed="true"] .eco-row-org {
+  opacity: 1;
+}
+
+/* The card is a black rectangle with paper words; its links are the cut-paper buttons inside it. */
+#eco-card {
+  padding: clamp(18px, 2vw, 26px);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#eco-card:empty {
+  display: none;
+}
+#eco-card :focus-visible {
+  outline-color: var(--paper);
+}
+/* The head and the body are the sheet's two rooms (CF-C099) and nothing at all everywhere else: outside the sheet the
+   card is the flat column of blocks it has always been, and these two boxes are laid out as though they were not
+   there, so every rule below still reads the card's own children. */
+.eco-card-head,
+.eco-card-body {
+  display: contents;
+}
+.eco-card-hint {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.eco-card-title {
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.eco-card-org {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.eco-card-strands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.eco-card-strands li {
+  position: relative;
+  padding: 6px 12px 6px 30px;
+  border: 2px solid var(--rule-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.eco-card-strands li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -6px;
+  background: var(--strand-color, var(--strand));
+}
+.eco-card-desc {
+  margin-top: 14px;
+}
+.eco-card-fact,
+.eco-card-fact--share,
+.eco-card-fact--wants {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid var(--rule-light);
+}
+.eco-card-fact h4,
+.eco-card-fact--share h4,
+.eco-card-fact--wants h4 {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.eco-card-fact p,
+.eco-card-fact--share p,
+.eco-card-fact--wants p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.eco-card-links {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+.eco-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  background: var(--paper);
+  border-left: 6px solid var(--strand-color, var(--strand));
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+.eco-link:hover {
+  background: var(--strand-color, var(--strand));
+}
+.eco-card-note {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.eco-card-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eco-card-close:hover {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Legend and foot                                                    */
+/* ------------------------------------------------------------------ */
+.mb-legend {
+  padding: clamp(26px, 3.4vw, 48px) var(--gutter) calc(var(--slant) + 34px);
+}
+.mb-legend-title {
+  max-width: var(--inner);
+  margin: 0 auto 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+#legend {
+  display: grid;
+  gap: 10px;
+  max-width: var(--inner);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#legend li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  max-width: 74ch;
+}
+.legend-key {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.legend-key--replication {
+  border-radius: 50%;
+}
+.legend-key--thread {
+  height: 0;
+  border: 0;
+  /* a thread on the ball is a dash that runs (CF-R313), so the key is dashed too, in the strand blue */
+  border-top: 3px dashed var(--blue);
+}
+.legend-key--all {
+  height: 18px; /* the look of a chip that is switched off */
+  background: var(--ink);
+}
+
+.mb-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: calc(-1 * var(--slant));
+  padding: calc(var(--slant) + 22px) var(--gutter) 30px;
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+  font-size: 13px;
+}
+.mb-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+.mb-foot a:hover {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+}
+.mb-foot :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* ------------------------------------------------------------------ */
+/* Two columns, the ball as big as the window lets                    */
+/* ------------------------------------------------------------------ */
+@media (min-width: 1000px) {
+  .mb-cols {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+  #globe {
+    aspect-ratio: auto;
+    height: min(78vh, 760px);
+    max-height: none;
+  }
+  /* The ball stays in view while the list scrolls, pinned only while its note is hidden so a column taller than the
+     window is never pinned out of reach. The card is left in the flow: pinned to the foot of the screen it is pulled up
+     over the rows standing above it, and one taller than the window could never be read down to its foot. */
+  .mb-globe:has(> .globe-note[hidden]) {
+    position: sticky;
+    top: 14px;
+  }
+}
+
+/* A phone: one column — the ball, then the list, then the card, nothing over anything. */
+@media (max-width: 760px) {
+  :root {
+    --pilot-h: 30px;
+  }
+  .pilot-bar {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  /* One shape is kept, tucked into the corner the words never reach. */
+  .paper-shape:nth-of-type(1) {
+    top: -14px;
+    right: -14px;
+    width: 56px;
+  }
+  .paper-shape:nth-of-type(2),
+  .paper-shape:nth-of-type(3) {
+    display: none;
+  }
+  .mb-cols {
+    margin-top: 18px;
+  }
+  .eco-row {
+    font-size: 14px;
+  }
+}
+
+/* The windows the sheet opens in (CF-C099) — the query js/map-b/main.js and the sheet below are drawn on, so the three
+   never disagree: the stage stops cutting its own edge and the hero cuts it instead, so a card opened as a sheet sits on
+   the screen and not inside the stage. A clip-path on the stage would make it the containing block of the sheet, which
+   has to sit on the screen and not on the stage, and would cut the sheet to the stage's own polygon; the stage's
+   stacking context of its own (z-index: 1) would then hold the sheet under the foot that overlaps it. A phone held
+   sideways is wider than SHEET_PX and so wants the second half of the query as much as a phone held upright does. The
+   hero cuts its bottom edge instead and the body's paper shows through the cut: the same diagonal, with the stage a
+   plain rectangle below it. */
+@media (max-width: 760px), ((pointer: coarse) and (max-height: 520px)) {
+  .mb-hero {
+    padding-bottom: calc(var(--slant) + 14px); /* deep enough that the cut never reaches the last line of words */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+  }
+  .mb-stage {
+    margin-top: 0;
+    padding-top: 14px;
+    clip-path: none;
+    z-index: auto; /* no context of its own: the sheet's z-index reaches the page, over the foot */
+  }
+}
+
+/* A phone's width: the chips run as one row that scrolls sideways and the dots on the ball are smaller, so the nine
+   places still read apart. From 641 px up none of this applies. */
+@media (max-width: 640px) {
+  /* The six strands do not fit a phone's width, so the chips run as one row that takes the sideways swipe itself and
+     the page underneath stays put. It reaches the edges of the stage, the way the resources page does. */
+  #chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* The row is a scroll box now, so it clips what it holds: the padding is the room a chip's focus ring needs. */
+    margin-inline: calc(var(--gutter) * -1);
+    padding-block: 6px;
+    padding-inline: var(--gutter);
+  }
+  #chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-width: 44px;
+    white-space: nowrap; /* one line each, so the row is one 44 px line and never four */
+  }
+
+  /* The ball is smaller here and the same nine places crowd the same pixels, so the dot shrinks again and the ring is
+     born at its size. The 44 px button behind them is untouched, so no patch moves off the spot it stands in. */
+  .patch-marker {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    outline-offset: -2.5px;
+  }
+  .patch-ring {
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+  }
+}
+
+/* With a place chosen the card leaves the column and comes up from the bottom of the screen as a sheet of its own
+   (CF-C099): half the window at most, so the ball above it stays in view, its name and its Close pinned across the top
+   and the profile running under them with a scroll of its own. The same sheet on a phone held sideways, where the
+   window is wider than 760 px and no taller than a thumb's reach. With nothing chosen the card stays in the column, so
+   the page is never covered. */
+@media (max-width: 760px), ((pointer: coarse) and (max-height: 520px)) {
+  #eco-card.eco-card--sheet {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'head close'
+      'body body';
+    column-gap: 16px; /* the air between the name and the Close that shares its line (CF-C099 asked for 16) */
+    max-height: 50vh;
+    max-height: 50dvh;
+    overflow: hidden; /* the sheet itself never scrolls: its one scroll is the body below */
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+  /* The name, whole or wrapped beside the Close rather than pushing it off the line. */
+  #eco-card.eco-card--sheet .eco-card-head {
+    display: block; /* a room of the sheet now, and not the nothing it is everywhere else */
+    grid-area: head;
+    min-width: 0;
+    /* Pinned, so a thumb's drag here is the sheet's own and nothing else: not a pan the page or the ball underneath can
+       pick up (CF-R404). touch-action is intersected down from an ancestor, which is why it stands on the two pinned
+       rooms and not on the sheet — the sheet's own none would cancel the pan-y the profile below is owed. */
+    touch-action: none;
+    overscroll-behavior: contain;
+  }
+  #eco-card.eco-card--sheet .eco-card-close {
+    grid-area: close;
+    align-self: start; /* the top of the line, whatever height the name took */
+    margin: 0; /* the room above it belongs to the sheet now, and the column gap keeps it clear of the name */
+    touch-action: none; /* the same as the name beside it: a drag on the Close is not a drag on the page (CF-R404) */
+    overscroll-behavior: contain;
+  }
+  /* The profile: the one scroll the sheet has, kept to itself so a swipe here neither leans the ball nor carries the
+     page behind it away. */
+  #eco-card.eco-card--sheet .eco-card-body {
+    display: block; /* the sheet's one scroll, and a box that can hold it */
+    grid-area: body;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+}
+
+/* A window too short for half of it to be worth much: the sheet gives a little more of the ground and keeps the ball
+   above it clearly in view. */
+@media (max-height: 500px) {
+  #eco-card.eco-card--sheet {
+    max-height: 52dvh;
+  }
+}
+
+@media (max-width: 420px) {
+  /* the chips are tighter still — a smaller word and less padding — so more of the row shows beside the pressed one */
+  .chip {
+    padding: 6px 12px 6px 30px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .chip::before {
+    left: 11px;
+  }
+  .mb-nav a {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+/* Nothing moves when motion is asked off: the page is the same complete, still picture. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  /* Motion off the ball is one still picture: a chosen place only fades its threads, so nothing a pick grows is left
+     grown and no ring is ever spread (CF-R326). */
+  .patch-ring {
+    display: none;
+  }
+  .patch:hover .patch-marker,
+  .patch:focus-visible .patch-marker,
+  .patch[aria-pressed="true"] .patch-marker {
+    scale: 1;
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "learning",
+    "name": "Developing Learning Communities and Materials",
+    "short": "Learning communities",
+    "description": "Collaboration and knowledge exchange among artisans, designers, SMEs, researchers and institutions.",
+    "prompt": "How advanced is the ecosystem in enabling collaborative learning and skill development?",
+    "emph": ["learning"],
+    "color": "#FA9C4A",
+    "shape": "coral",
+    "inQuestionnaire": true
+  },
+  {
+    "id": "business",
+    "name": "Fostering Sustainability in Business (Modeling)",
+    "short": "Business models",
+    "description": "Circular business approaches such as repair, reuse and refurbishment that support responsible consumption.",
+    "prompt": "How advanced is the ecosystem in integrating business and sustainability?",
+    "emph": ["sustainability"],
+    "color": "#FC364D",
+    "shape": "asterisk",
+    "inQuestionnaire": true
+  },
+  {
+    "id": "legislation",
+    "name": "Adopting and Leveraging Regulation",
+    "short": "Legislation",
+    "description": "Using EU legislation and policy frameworks as catalysts for innovation and sustainable value chains.",
+    "prompt": "How advanced is the ecosystem in adopting or even leveraging regulation?",
+    "emph": ["regulation"],
+    "color": "#4F94D1",
+    "shape": "paper",
+    "inQuestionnaire": true
+  },
+  {
+    "id": "digital",
+    "name": "Leveraging Digital Technologies and Data",
+    "short": "Digital platforms",
+    "description": "Digital tools, open platforms, data and immersive technologies for more sustainable creative processes.",
+    "prompt": "How advanced is the ecosystem in adopting and using digital technologies and data?",
+    "emph": ["technologies"],
+    "color": "#00B252",
+    "shape": "burst",
+    "inQuestionnaire": true
+  },
+  {
+    "id": "heritage",
+    "name": "Promoting Heritage and Heritage-driven Innovation",
+    "short": "Heritage",
+    "description": "Combining cultural heritage, craft knowledge and digital technologies for sustainable innovation.",
+    "prompt": "How advanced is the ecosystem in mobilizing craft and cultural heritage for innovation?",
+    "emph": ["heritage"],
+    "color": "#FAC93D",
+    "shape": "dots",
+    "inQuestionnaire": true
+  },
+  {
+    "id": "ethics",
+    "name": "Ensuring Ethical, Inclusive, and Fair Collaboration",
+    "short": "Ethics",
+    "description": "Fair, inclusive and ethical collaboration across the ecosystem.",
+    "prompt": "How advanced is the ecosystem in ensuring fair, inclusive, and respectful conduct?",
+    "emph": ["conduct"],
+    "color": "#FAADBF",
+    "shape": "asterisk",
+    "inQuestionnaire": true
+  }
+]

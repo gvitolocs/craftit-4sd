@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- folded bundle -->
+  <rect x="46" y="56" width="148" height="128" rx="14" fill="#8ec5ea" stroke="#23699f" stroke-width="4"/>
+
+  <!-- neckline -->
+  <path d="M94 56 C 100 76 140 76 146 56" fill="#eaf5fc" stroke="#23699f" stroke-width="4"/>
+
+  <!-- sleeve fold and hem fold -->
+  <path d="M88 142 L88 104" fill="none" stroke="#23699f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M48 142 L192 142" fill="none" stroke="#23699f" stroke-width="3"/>
+
+  <!-- stitched hem -->
+  <path d="M48 156 L192 156" fill="none" stroke="#d9b13b" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"/>
+</svg>

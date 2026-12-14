@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 140" aria-hidden="true">
+  <!-- closed notebook, flat view, no ribbon -->
+  <rect x="20" y="16" width="78" height="112" rx="3" fill="#eaf5fc" stroke="#0b1c2d" stroke-width="3"/>
+  <rect x="12" y="10" width="78" height="120" rx="5" fill="#d9b13b" stroke="#0b1c2d" stroke-width="3"/>
+  <rect x="23" y="18" width="4" height="104" fill="#0b1c2d"/>
+</svg>

@@ -1,0 +1,3704 @@
+{
+  "version": "craftit-journey-1",
+  "provisional": true,
+  "note": "Pilot version. The questions are a working draft for review by CRAFT-IT4SD.",
+  "seat": "seat",
+  "scope": "scope",
+  "stops": [
+    "learning",
+    "business",
+    "legislation",
+    "digital",
+    "heritage",
+    "ethics"
+  ],
+  "maxStrength": 3,
+  "maxFollowups": 2,
+  "desks": {
+    "make": {
+      "label": "Making: craftspeople, designers and artists",
+      "impact": "participant"
+    },
+    "business": {
+      "label": "Business: SMEs, companies and entrepreneurs",
+      "impact": "participant"
+    },
+    "learn": {
+      "label": "Learning: students",
+      "impact": "participant"
+    },
+    "support": {
+      "label": "Support: clusters, hubs, incubators and project coordinators",
+      "impact": "system"
+    },
+    "policy": {
+      "label": "Policy: policymakers and regional development agencies",
+      "impact": "system"
+    },
+    "research": {
+      "label": "Research: researchers and research institutes",
+      "impact": "system"
+    }
+  },
+  "areaWords": {
+    "local": "your local area",
+    "regional": "your region",
+    "national": "your country",
+    "cross-border": "the countries you work in",
+    "default": "your ecosystem"
+  },
+  "weights": {
+    "default": 1,
+    "scenarios": {}
+  },
+  "slots": [
+    {
+      "id": "seat",
+      "stop": null,
+      "ask": [
+        "seat"
+      ]
+    },
+    {
+      "id": "scope",
+      "stop": null,
+      "ask": [
+        "scope"
+      ]
+    },
+    {
+      "id": "learning.a",
+      "stop": "learning",
+      "ask": [
+        "learning.share.make",
+        "learning.share.learn",
+        "learning.share.support",
+        "learning.share"
+      ]
+    },
+    {
+      "id": "learning.b",
+      "stop": "learning",
+      "ask": [
+        "learning.upskill.business",
+        "learning.upskill.policy",
+        "learning.upskill.research",
+        "learning.upskill"
+      ]
+    },
+    {
+      "id": "business.a",
+      "stop": "business",
+      "ask": [
+        "business.circular.make",
+        "business.circular.business",
+        "business.circular.policy",
+        "business.circular"
+      ]
+    },
+    {
+      "id": "business.b",
+      "stop": "business",
+      "ask": [
+        "business.collab.support",
+        "business.collab"
+      ]
+    },
+    {
+      "id": "legislation.a",
+      "stop": "legislation",
+      "ask": [
+        "legislation.hear.make",
+        "legislation.hear.policy",
+        "legislation.hear"
+      ]
+    },
+    {
+      "id": "legislation.b",
+      "stop": "legislation",
+      "ask": [
+        "legislation.respond.business",
+        "legislation.respond.support",
+        "legislation.respond.research",
+        "legislation.respond"
+      ]
+    },
+    {
+      "id": "digital.a",
+      "stop": "digital",
+      "ask": [
+        "digital.access.make",
+        "digital.access.learn",
+        "digital.access"
+      ]
+    },
+    {
+      "id": "digital.b",
+      "stop": "digital",
+      "ask": [
+        "digital.share.business",
+        "digital.share.support",
+        "digital.share"
+      ]
+    },
+    {
+      "id": "heritage.a",
+      "stop": "heritage",
+      "ask": [
+        "heritage.source.make",
+        "heritage.source.research",
+        "heritage.source.policy",
+        "heritage.source"
+      ]
+    },
+    {
+      "id": "heritage.b",
+      "stop": "heritage",
+      "ask": [
+        "heritage.pass.business",
+        "heritage.pass.support",
+        "heritage.pass"
+      ]
+    },
+    {
+      "id": "ethics.a",
+      "stop": "ethics",
+      "ask": [
+        "ethics.fair.business",
+        "ethics.fair.research",
+        "ethics.fair"
+      ]
+    },
+    {
+      "id": "ethics.b",
+      "stop": "ethics",
+      "ask": [
+        "ethics.inclusion.policy",
+        "ethics.inclusion.support",
+        "ethics.inclusion"
+      ]
+    }
+  ],
+  "followupRules": [
+    {
+      "ask": "learning.proof",
+      "after": "learning.b",
+      "minStrength": 3,
+      "why": "A strong answer on upskilling: one question to make it concrete."
+    },
+    {
+      "ask": "business.proof",
+      "after": "business.a",
+      "minStrength": 3,
+      "why": "A strong answer on repair and reuse: what could be shown."
+    },
+    {
+      "ask": "business.mover",
+      "after": "business.a",
+      "maxStrength": 1,
+      "desks": [
+        "support",
+        "policy",
+        "research"
+      ],
+      "why": "A weak answer from a system desk: who could move it."
+    },
+    {
+      "ask": "legislation.mover",
+      "after": "legislation.a",
+      "maxStrength": 1,
+      "desks": [
+        "support",
+        "policy",
+        "research"
+      ],
+      "why": "A weak answer from a system desk: who could move it."
+    },
+    {
+      "ask": "legislation.proof",
+      "after": "legislation.b",
+      "minStrength": 3,
+      "why": "A strong answer on rules as opportunity: name a case."
+    },
+    {
+      "ask": "digital.datashare",
+      "after": "digital.b",
+      "when": {
+        "answer": {
+          "scope": [
+            "cross-border"
+          ]
+        }
+      },
+      "why": "A cross-border ecosystem: one question on sharing data across borders."
+    },
+    {
+      "ask": "heritage.proof",
+      "after": "heritage.a",
+      "minStrength": 3,
+      "why": "A strong answer on heritage as a source: name a product."
+    },
+    {
+      "ask": "ethics.mover",
+      "after": "ethics.b",
+      "maxStrength": 1,
+      "desks": [
+        "support",
+        "policy",
+        "research"
+      ],
+      "why": "A weak answer from a system desk: who could move it."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "seat",
+      "strand": null,
+      "slot": "seat",
+      "kind": "context",
+      "topic": "Your seat",
+      "covers": [
+        "seat"
+      ],
+      "prompt": "Where do you sit in the ecosystem?",
+      "detail": "Choose the seat you can answer from today.",
+      "options": [
+        {
+          "id": "craftsperson",
+          "label": "Make by hand",
+          "desk": "make",
+          "impact": "participant",
+          "group": "Working in the ecosystem",
+          "sub": "Materials, techniques, customers",
+          "fact": "My seat: make by hand."
+        },
+        {
+          "id": "designer-artist",
+          "label": "Design or create",
+          "desk": "make",
+          "impact": "participant",
+          "group": "Working in the ecosystem",
+          "sub": "Ideas, samples, new pieces",
+          "fact": "My seat: design or create."
+        },
+        {
+          "id": "sme",
+          "label": "Run a company",
+          "desk": "business",
+          "impact": "participant",
+          "group": "Working in the ecosystem",
+          "sub": "Offers, people, day-to-day decisions",
+          "fact": "My seat: run a company."
+        },
+        {
+          "id": "entrepreneur",
+          "label": "Build a business",
+          "desk": "business",
+          "impact": "participant",
+          "group": "Working in the ecosystem",
+          "sub": "New offers, partners, customers",
+          "fact": "My seat: build a business."
+        },
+        {
+          "id": "student",
+          "label": "Study and learn",
+          "desk": "learn",
+          "impact": "participant",
+          "group": "Working in the ecosystem",
+          "sub": "Courses, projects, first steps",
+          "fact": "My seat: study and learn."
+        },
+        {
+          "id": "cluster-manager",
+          "label": "Connect businesses",
+          "desk": "support",
+          "impact": "system",
+          "group": "Supporting or shaping the ecosystem",
+          "sub": "Members, shared needs, joint work",
+          "fact": "My seat: connect businesses."
+        },
+        {
+          "id": "policymaker",
+          "label": "Shape policy",
+          "desk": "policy",
+          "impact": "system",
+          "group": "Supporting or shaping the ecosystem",
+          "sub": "Public choices, rules, support",
+          "fact": "My seat: shape policy."
+        },
+        {
+          "id": "regional-agency",
+          "label": "Develop a region",
+          "desk": "policy",
+          "impact": "system",
+          "group": "Supporting or shaping the ecosystem",
+          "sub": "Local priorities, funding, networks",
+          "fact": "My seat: develop a region."
+        },
+        {
+          "id": "researcher",
+          "label": "Research and test",
+          "desk": "research",
+          "impact": "system",
+          "group": "Supporting or shaping the ecosystem",
+          "sub": "Evidence, trials, new knowledge",
+          "fact": "My seat: research and test."
+        },
+        {
+          "id": "project-coordinator",
+          "label": "Coordinate projects",
+          "desk": "support",
+          "impact": "system",
+          "group": "Supporting or shaping the ecosystem",
+          "sub": "Partners, delivery, shared learning",
+          "fact": "My seat: coordinate projects."
+        },
+        {
+          "id": "incubator",
+          "label": "Run a hub",
+          "desk": "support",
+          "impact": "system",
+          "group": "Supporting or shaping the ecosystem",
+          "sub": "Space, support, new connections",
+          "fact": "My seat: run a hub."
+        },
+        {
+          "id": "several",
+          "label": "Work across roles",
+          "desk": "support",
+          "impact": "both",
+          "group": null,
+          "sub": "A view from more than one seat",
+          "fact": "My seat: work across roles."
+        }
+      ],
+      "emph": [
+        "ecosystem"
+      ]
+    },
+    {
+      "id": "scope",
+      "strand": null,
+      "slot": "scope",
+      "kind": "context",
+      "topic": "Your network",
+      "covers": [
+        "scope"
+      ],
+      "prompt": "When you picture the people you work with, how far does that network reach?",
+      "detail": "Keep this same network in mind through all six stops.",
+      "options": [
+        {
+          "id": "local",
+          "label": "Around my town or city",
+          "sub": "People I can usually meet nearby",
+          "fact": "I am thinking about around my town or city."
+        },
+        {
+          "id": "regional",
+          "label": "Across my region",
+          "sub": "A wider network with a shared regional context",
+          "fact": "I am thinking about across my region."
+        },
+        {
+          "id": "national",
+          "label": "Across my country",
+          "sub": "Partners working at a national scale",
+          "fact": "I am thinking about across my country."
+        },
+        {
+          "id": "cross-border",
+          "label": "Across borders",
+          "sub": "Partners in more than one country",
+          "fact": "I am thinking about across borders."
+        }
+      ],
+      "emph": [
+        "network"
+      ]
+    },
+    {
+      "id": "learning.share",
+      "strand": "learning",
+      "slot": "learning.a",
+      "kind": "core",
+      "topic": "Sharing know-how",
+      "covers": [
+        "learning.a"
+      ],
+      "prompt": "A maker in {area} gets a natural dye to hold its colour. Another maker wants to try it next week. What reaches them?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Nothing leaves the first maker",
+          "strength": 0,
+          "fact": "Nothing leaves the first maker.",
+          "au": {
+            "learning-1": 1,
+            "learning-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A friend gets the recipe in a message",
+          "strength": 1,
+          "fact": "A friend gets the recipe in a message.",
+          "au": {
+            "learning-1": 2,
+            "learning-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A maker group shares the recipe and arranges a demonstration",
+          "strength": 2,
+          "fact": "A maker group shares the recipe and arranges a demonstration.",
+          "au": {
+            "learning-1": 3,
+            "learning-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A tested guide and a named teacher let the next maker repeat it",
+          "strength": 3,
+          "fact": "A tested guide and a named teacher let the next maker repeat it.",
+          "au": {
+            "learning-1": 5,
+            "learning-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the last technique that travelled between makers.",
+      "emph": [
+        "natural dye"
+      ]
+    },
+    {
+      "id": "learning.share.make",
+      "strand": "learning",
+      "slot": "learning.a",
+      "kind": "desk",
+      "topic": "Sharing know-how",
+      "desks": [
+        "make"
+      ],
+      "covers": [
+        "learning.a"
+      ],
+      "prompt": "You get a natural dye to hold its colour in a piece you make. A maker in your network asks how you did it. What do you send?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I keep the recipe in my notebook; nothing goes out",
+          "strength": 0,
+          "fact": "I keep the recipe in my notebook; nothing goes out.",
+          "au": {
+            "learning-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I send a few tips to someone I know",
+          "strength": 1,
+          "fact": "I send a few tips to someone I know.",
+          "au": {
+            "learning-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I bring my samples and recipe to a maker group",
+          "strength": 2,
+          "fact": "I bring my samples and recipe to a maker group.",
+          "au": {
+            "learning-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I share a tested guide and teach others to repeat the process",
+          "strength": 3,
+          "fact": "I share a tested guide and teach others to repeat the process.",
+          "au": {
+            "learning-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of a technique you have actually shared.",
+      "emph": [
+        "natural dye"
+      ]
+    },
+    {
+      "id": "learning.share.learn",
+      "strand": "learning",
+      "slot": "learning.a",
+      "kind": "desk",
+      "topic": "Learning in practice",
+      "desks": [
+        "learn"
+      ],
+      "covers": [
+        "learning.a"
+      ],
+      "prompt": "Your class is trying casein as a material. A maker in {area} knows how it behaves. How do you end up working together?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We work from the brief; no maker joins us",
+          "strength": 0,
+          "fact": "We work from the brief; no maker joins us.",
+          "au": {
+            "learning-4": 1,
+            "learning-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A maker visits once to show their work",
+          "strength": 1,
+          "fact": "A maker visits once to show their work.",
+          "au": {
+            "learning-4": 2,
+            "learning-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We test samples with a maker during the project",
+          "strength": 2,
+          "fact": "We test samples with a maker during the project.",
+          "au": {
+            "learning-4": 3,
+            "learning-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Makers help set our briefs, test with us and review what we learn each year",
+          "strength": 3,
+          "fact": "Makers help set our briefs, test with us and review what we learn each year.",
+          "au": {
+            "learning-4": 5,
+            "learning-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of a course, living lab or project you have taken part in.",
+      "emph": [
+        "casein"
+      ]
+    },
+    {
+      "id": "learning.share.support",
+      "strand": "learning",
+      "slot": "learning.a",
+      "kind": "desk",
+      "topic": "Sharing know-how",
+      "desks": [
+        "support"
+      ],
+      "covers": [
+        "learning.a"
+      ],
+      "prompt": "Your repair event ends at five. A participant asks how to keep learning with the people they met. What can you offer?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The event is over; we have no next step",
+          "strength": 0,
+          "fact": "The event is over; we have no next step.",
+          "au": {
+            "learning-1": 1,
+            "learning-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We suggest they swap numbers",
+          "strength": 1,
+          "fact": "We suggest they swap numbers.",
+          "au": {
+            "learning-1": 2,
+            "learning-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We share the notes and bring the group together again",
+          "strength": 2,
+          "fact": "We share the notes and bring the group together again.",
+          "au": {
+            "learning-1": 3,
+            "learning-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A named host keeps the group learning and uses its findings in the next programme",
+          "strength": 3,
+          "fact": "A named host keeps the group learning and uses its findings in the next programme.",
+          "au": {
+            "learning-1": 5,
+            "learning-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-support",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "support"
+        }
+      ],
+      "detail": "Think of what happens after people leave the room.",
+      "emph": [
+        "repair event"
+      ]
+    },
+    {
+      "id": "learning.upskill",
+      "strand": "learning",
+      "slot": "learning.b",
+      "kind": "core",
+      "topic": "Upskilling",
+      "covers": [
+        "learning.b"
+      ],
+      "prompt": "A maker in {area} needs to learn repair before taking a new order. Where can they turn this month?",
+      "options": [
+        {
+          "id": "none",
+          "label": "They cannot find anyone who teaches it",
+          "strength": 0,
+          "fact": "They cannot find anyone who teaches it.",
+          "au": {
+            "learning-3": 1,
+            "learning-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "They find a one-off session by chance",
+          "strength": 1,
+          "fact": "They find a one-off session by chance.",
+          "au": {
+            "learning-3": 2,
+            "learning-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A provider runs the course again and has a contact",
+          "strength": 2,
+          "fact": "A provider runs the course again and has a contact.",
+          "au": {
+            "learning-3": 3,
+            "learning-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Providers and makers plan a continuing route around the skills the sector needs",
+          "strength": 3,
+          "fact": "Providers and makers plan a continuing route around the skills the sector needs.",
+          "au": {
+            "learning-3": 5,
+            "learning-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "A route someone could use, rather than a course you hope will appear.",
+      "emph": [
+        "repair"
+      ]
+    },
+    {
+      "id": "learning.upskill.business",
+      "strand": "learning",
+      "slot": "learning.b",
+      "kind": "desk",
+      "topic": "Upskilling",
+      "desks": [
+        "business"
+      ],
+      "covers": [
+        "learning.b"
+      ],
+      "prompt": "A customer asks your business to repair an old piece. Nobody you work with has the skill yet. What happens next?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I turn the repair away and carry on",
+          "strength": 0,
+          "fact": "I turn the repair away and carry on.",
+          "au": {
+            "learning-3": 1,
+            "learning-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "One colleague watches videos in their own time",
+          "strength": 1,
+          "fact": "One colleague watches videos in their own time.",
+          "au": {
+            "learning-3": 2,
+            "learning-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I book training with a school or an experienced maker",
+          "strength": 2,
+          "fact": "I book training with a school or an experienced maker.",
+          "au": {
+            "learning-3": 3,
+            "learning-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I plan training with sector partners before these gaps hold up an order",
+          "strength": 3,
+          "fact": "I plan training with sector partners before these gaps hold up an order.",
+          "au": {
+            "learning-3": 5,
+            "learning-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Answer from the training decisions you see.",
+      "emph": [
+        "repair"
+      ]
+    },
+    {
+      "id": "learning.upskill.policy",
+      "strand": "learning",
+      "slot": "learning.b",
+      "kind": "desk",
+      "topic": "Upskilling",
+      "desks": [
+        "policy"
+      ],
+      "covers": [
+        "learning.b"
+      ],
+      "prompt": "You review the next skills budget. Makers ask for training in repair and digital design. Where does their request land?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The sector has no place in the plan",
+          "strength": 0,
+          "fact": "The sector has no place in the plan.",
+          "au": {
+            "learning-2": 1,
+            "learning-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "Craft appears in the introduction, with no action attached",
+          "strength": 1,
+          "fact": "Craft appears in the introduction, with no action attached.",
+          "au": {
+            "learning-2": 2,
+            "learning-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Named craft skills have training actions and some funding",
+          "strength": 2,
+          "fact": "Named craft skills have training actions and some funding.",
+          "au": {
+            "learning-2": 3,
+            "learning-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Makers shape the funded programme and help review what it delivers",
+          "strength": 3,
+          "fact": "Makers shape the funded programme and help review what it delivers.",
+          "au": {
+            "learning-2": 5,
+            "learning-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-policy",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "policy"
+        }
+      ],
+      "detail": "Think of the plans and funding decisions you can see.",
+      "emph": [
+        "skills budget"
+      ]
+    },
+    {
+      "id": "learning.upskill.research",
+      "strand": "learning",
+      "slot": "learning.b",
+      "kind": "desk",
+      "topic": "Research to practice",
+      "desks": [
+        "research"
+      ],
+      "covers": [
+        "learning.b"
+      ],
+      "prompt": "Your team finishes a trial with casein. A workshop wants to use the findings on Monday. What can they work from?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The findings stay in an academic paper",
+          "strength": 0,
+          "fact": "The findings stay in an academic paper.",
+          "au": {
+            "learning-1": 1,
+            "learning-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We give a talk if invited",
+          "strength": 1,
+          "fact": "We give a talk if invited.",
+          "au": {
+            "learning-1": 2,
+            "learning-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We publish a practical guide and run a training session",
+          "strength": 2,
+          "fact": "We publish a practical guide and run a training session.",
+          "au": {
+            "learning-1": 3,
+            "learning-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Makers shape the trials; findings return to their work and to teaching",
+          "strength": 3,
+          "fact": "Makers shape the trials; findings return to their work and to teaching.",
+          "au": {
+            "learning-1": 5,
+            "learning-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the route from your results to someone's practice.",
+      "emph": [
+        "casein"
+      ]
+    },
+    {
+      "id": "learning.proof",
+      "strand": "learning",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Learning offer you can name",
+      "covers": [
+        "learning.proof"
+      ],
+      "why": "One closer look at where someone can join.",
+      "prompt": "A newcomer says, 'That training sounds useful. Can you send me somewhere I can actually join?' What do you send?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I cannot send a useful lead",
+          "strength": 0,
+          "fact": "I cannot send a useful lead.",
+          "au": {
+            "learning-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "The name of someone who might know",
+          "strength": 1,
+          "fact": "The name of someone who might know.",
+          "au": {
+            "learning-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A course page with a contact and a way to join",
+          "strength": 2,
+          "fact": "A course page with a contact and a way to join.",
+          "au": {
+            "learning-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A running programme, its learning materials and people who have completed it",
+          "strength": 3,
+          "fact": "A running programme, its learning materials and people who have completed it.",
+          "au": {
+            "learning-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "A name, a contact or something they can open.",
+      "emph": [
+        "training"
+      ]
+    },
+    {
+      "id": "business.circular",
+      "strand": "business",
+      "slot": "business.a",
+      "kind": "core",
+      "topic": "Repair and reuse",
+      "covers": [
+        "business.a"
+      ],
+      "prompt": "A jacket made in {area} comes back with a torn lining. Its owner wants to keep it. What offer can they find?",
+      "options": [
+        {
+          "id": "none",
+          "label": "A replacement is the only offer",
+          "strength": 0,
+          "fact": "A replacement is the only offer.",
+          "au": {
+            "business-3": 1,
+            "business-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "One maker might mend it as a favour",
+          "strength": 1,
+          "fact": "One maker might mend it as a favour.",
+          "au": {
+            "business-3": 2,
+            "business-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Several businesses sell repair, with some shared services",
+          "strength": 2,
+          "fact": "Several businesses sell repair, with some shared services.",
+          "au": {
+            "business-3": 3,
+            "business-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Repair and take-back are priced into offers and planned when pieces are designed",
+          "strength": 3,
+          "fact": "Repair and take-back are priced into offers and planned when pieces are designed.",
+          "au": {
+            "business-3": 5,
+            "business-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think about services a customer can buy today.",
+      "emph": [
+        "torn lining"
+      ]
+    },
+    {
+      "id": "business.circular.make",
+      "strand": "business",
+      "slot": "business.a",
+      "kind": "desk",
+      "topic": "Repair and reuse",
+      "desks": [
+        "make"
+      ],
+      "covers": [
+        "business.a"
+      ],
+      "prompt": "A customer brings back your jacket with a torn lining. They want another five years from it. What do you offer?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I suggest replacing it; I have no repair offer",
+          "strength": 0,
+          "fact": "I suggest replacing it; I have no repair offer.",
+          "au": {
+            "business-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I mend it if I can fit it around other work",
+          "strength": 1,
+          "fact": "I mend it if I can fit it around other work.",
+          "au": {
+            "business-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I quote from my regular repair or remaking service",
+          "strength": 2,
+          "fact": "I quote from my regular repair or remaking service.",
+          "au": {
+            "business-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "The original design and price already allow for repair, remaking or return",
+          "strength": 3,
+          "fact": "The original design and price already allow for repair, remaking or return.",
+          "au": {
+            "business-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of how the job would be handled and priced.",
+      "emph": [
+        "torn lining"
+      ]
+    },
+    {
+      "id": "business.circular.business",
+      "strand": "business",
+      "slot": "business.a",
+      "kind": "desk",
+      "topic": "Repair and reuse",
+      "desks": [
+        "business"
+      ],
+      "covers": [
+        "business.a"
+      ],
+      "prompt": "You work out a business model canvas for a repair offer. What can you put in the revenue box today?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Nothing; income comes only from selling new pieces",
+          "strength": 0,
+          "fact": "Nothing; income comes only from selling new pieces.",
+          "au": {
+            "business-1": 1,
+            "business-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A small trial, with no continuing offer yet",
+          "strength": 1,
+          "fact": "A small trial, with no continuing offer yet.",
+          "au": {
+            "business-1": 2,
+            "business-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Repair, rental or resale brings in income I can point to",
+          "strength": 2,
+          "fact": "Repair, rental or resale brings in income I can point to.",
+          "au": {
+            "business-1": 3,
+            "business-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Keeping pieces in use is central; I track the income and resources it saves",
+          "strength": 3,
+          "fact": "Keeping pieces in use is central; I track the income and resources it saves.",
+          "au": {
+            "business-1": 5,
+            "business-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of income from keeping pieces in use.",
+      "emph": [
+        "business model canvas"
+      ]
+    },
+    {
+      "id": "business.circular.policy",
+      "strand": "business",
+      "slot": "business.a",
+      "kind": "desk",
+      "topic": "What public support rewards",
+      "desks": [
+        "policy"
+      ],
+      "covers": [
+        "business.a"
+      ],
+      "prompt": "You review a grant for a fashion business offering repair and reuse. What in the funding decision rewards that offer?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Only growth and jobs count in the decision",
+          "strength": 0,
+          "fact": "Only growth and jobs count in the decision.",
+          "au": {
+            "business-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "Sustainability gets a mention but no check",
+          "strength": 1,
+          "fact": "Sustainability gets a mention but no check.",
+          "au": {
+            "business-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Some funding lines reward repair, reuse or using fewer resources",
+          "strength": 2,
+          "fact": "Some funding lines reward repair, reuse or using fewer resources.",
+          "au": {
+            "business-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "These criteria guide funding decisions, and recipients report what happened",
+          "strength": 3,
+          "fact": "These criteria guide funding decisions, and recipients report what happened.",
+          "au": {
+            "business-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-policy",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "policy"
+        }
+      ],
+      "detail": "Think of criteria that are used and checked.",
+      "emph": [
+        "repair and reuse"
+      ]
+    },
+    {
+      "id": "business.collab",
+      "strand": "business",
+      "slot": "business.b",
+      "kind": "core",
+      "topic": "Working together on sustainability",
+      "covers": [
+        "business.b"
+      ],
+      "prompt": "One business in {area} has useful offcuts. Another needs material for repairs next week. How do they find each other?",
+      "options": [
+        {
+          "id": "none",
+          "label": "They do not; neither knows the other exists",
+          "strength": 0,
+          "fact": "They do not; neither knows the other exists.",
+          "au": {
+            "business-4": 1,
+            "business-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A personal introduction might happen by chance",
+          "strength": 1,
+          "fact": "A personal introduction might happen by chance.",
+          "au": {
+            "business-4": 2,
+            "business-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A trade group or regular meeting puts them in touch",
+          "strength": 2,
+          "fact": "A trade group or regular meeting puts them in touch.",
+          "au": {
+            "business-4": 3,
+            "business-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A named broker makes these links repeatedly and shares what worked",
+          "strength": 3,
+          "fact": "A named broker makes these links repeatedly and shares what worked.",
+          "au": {
+            "business-4": 5,
+            "business-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the last useful link between businesses.",
+      "emph": [
+        "offcuts"
+      ]
+    },
+    {
+      "id": "business.collab.support",
+      "strand": "business",
+      "slot": "business.b",
+      "kind": "desk",
+      "topic": "Measuring impact",
+      "desks": [
+        "support"
+      ],
+      "covers": [
+        "business.b"
+      ],
+      "prompt": "A partner brings a new repair offer to your organisation and asks, 'Does this really cut our impact?' What can you do?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We have no way to help them find out",
+          "strength": 0,
+          "fact": "We have no way to help them find out.",
+          "au": {
+            "business-5": 1,
+            "business-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We send a consultant's name or a tool link",
+          "strength": 1,
+          "fact": "We send a consultant's name or a tool link.",
+          "au": {
+            "business-5": 2,
+            "business-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We run guidance on measuring impacts across a product's life",
+          "strength": 2,
+          "fact": "We run guidance on measuring impacts across a product's life.",
+          "au": {
+            "business-5": 3,
+            "business-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "We help measure with a shared method and compare results across partners",
+          "strength": 3,
+          "fact": "We help measure with a shared method and compare results across partners.",
+          "au": {
+            "business-5": 5,
+            "business-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-support",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "support"
+        }
+      ],
+      "detail": "Think of the help your organisation can deliver.",
+      "emph": [
+        "impact"
+      ]
+    },
+    {
+      "id": "business.proof",
+      "strand": "business",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Repair and reuse you can show",
+      "covers": [
+        "business.proof"
+      ],
+      "why": "One closer look at repair and reuse.",
+      "prompt": "A visitor asks to see repair or take-back working beyond an idea on paper. What can you put in front of them?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I cannot point to a working example",
+          "strength": 0,
+          "fact": "I cannot point to a working example.",
+          "au": {
+            "business-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I can describe a maker who tried it",
+          "strength": 1,
+          "fact": "I can describe a maker who tried it.",
+          "au": {
+            "business-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I can name services they can visit or use",
+          "strength": 2,
+          "fact": "I can name services they can visit or use.",
+          "au": {
+            "business-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I can show services and records of pieces repaired, resold or taken back",
+          "strength": 3,
+          "fact": "I can show services and records of pieces repaired, resold or taken back.",
+          "au": {
+            "business-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Something operating now, with evidence if it exists.",
+      "emph": [
+        "repair or take-back"
+      ]
+    },
+    {
+      "id": "business.mover",
+      "strand": "business",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Who could move repair and reuse",
+      "covers": [
+        "business.mover"
+      ],
+      "why": "One closer look at repair and reuse.",
+      "prompt": "A repair idea stalls between businesses in {area}. Someone needs to convene them and pay for the next step. Who acts?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Nobody has the role or the means",
+          "strength": 0,
+          "fact": "Nobody has the role or the means.",
+          "au": {
+            "business-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We know who might help, but it is not on their agenda",
+          "strength": 1,
+          "fact": "We know who might help, but it is not on their agenda.",
+          "au": {
+            "business-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We have started bringing people together",
+          "strength": 2,
+          "fact": "We have started bringing people together.",
+          "au": {
+            "business-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A named lead has a plan, people and a budget to carry it through",
+          "strength": 3,
+          "fact": "A named lead has a plan, people and a budget to carry it through.",
+          "au": {
+            "business-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the mandate and resources behind the name.",
+      "emph": [
+        "repair idea"
+      ]
+    },
+    {
+      "id": "legislation.hear",
+      "strand": "legislation",
+      "slot": "legislation.a",
+      "kind": "core",
+      "topic": "Hearing about new rules",
+      "covers": [
+        "legislation.a"
+      ],
+      "prompt": "A maker in {area} hears about Digital Product Passports and asks, 'What might this mean for my pieces?' Who helps?",
+      "options": [
+        {
+          "id": "none",
+          "label": "They are left to work it out when a customer asks",
+          "strength": 0,
+          "fact": "They are left to work it out when a customer asks.",
+          "au": {
+            "legislation-2": 1,
+            "legislation-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "They search news stories on their own",
+          "strength": 1,
+          "fact": "They search news stories on their own.",
+          "au": {
+            "legislation-2": 2,
+            "legislation-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "An association or authority runs a briefing they can join",
+          "strength": 2,
+          "fact": "An association or authority runs a briefing they can join.",
+          "au": {
+            "legislation-2": 3,
+            "legislation-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Someone tracks developments and explains relevant changes before decisions are due",
+          "strength": 3,
+          "fact": "Someone tracks developments and explains relevant changes before decisions are due.",
+          "au": {
+            "legislation-2": 5,
+            "legislation-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-policy",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "policy"
+        }
+      ],
+      "detail": "Think of guidance on emerging rules, without assuming a product deadline.",
+      "emph": [
+        "Digital Product Passports"
+      ]
+    },
+    {
+      "id": "legislation.hear.make",
+      "strand": "legislation",
+      "slot": "legislation.a",
+      "kind": "desk",
+      "topic": "Hearing about new rules",
+      "desks": [
+        "make"
+      ],
+      "covers": [
+        "legislation.a"
+      ],
+      "prompt": "A customer asks whether your pieces will need a Digital Product Passport. Where does your answer come from?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I have not heard enough to answer",
+          "strength": 0,
+          "fact": "I have not heard enough to answer.",
+          "au": {
+            "legislation-2": 1,
+            "legislation-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I know the term from the news, but not what it means for my work",
+          "strength": 1,
+          "fact": "I know the term from the news, but not what it means for my work.",
+          "au": {
+            "legislation-2": 2,
+            "legislation-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I follow relevant guidance and know what still needs clarifying",
+          "strength": 2,
+          "fact": "I follow relevant guidance and know what still needs clarifying.",
+          "au": {
+            "legislation-2": 3,
+            "legislation-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I follow the changes and use that guidance in design and product information",
+          "strength": 3,
+          "fact": "I follow the changes and use that guidance in design and product information.",
+          "au": {
+            "legislation-2": 5,
+            "legislation-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of how you follow emerging product rules.",
+      "emph": [
+        "Digital Product Passport"
+      ]
+    },
+    {
+      "id": "legislation.hear.policy",
+      "strand": "legislation",
+      "slot": "legislation.a",
+      "kind": "desk",
+      "topic": "Hearing the sector",
+      "desks": [
+        "policy"
+      ],
+      "covers": [
+        "legislation.a"
+      ],
+      "prompt": "You prepare guidance on product sustainability rules. A micro-business says the paperwork misses how it works. What happens?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We have no route for hearing from these businesses",
+          "strength": 0,
+          "fact": "We have no route for hearing from these businesses.",
+          "au": {
+            "legislation-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A general business association may pass the comment on",
+          "strength": 1,
+          "fact": "A general business association may pass the comment on.",
+          "au": {
+            "legislation-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We consult craft and micro-businesses on some guidance",
+          "strength": 2,
+          "fact": "We consult craft and micro-businesses on some guidance.",
+          "au": {
+            "legislation-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "We involve them early and change guidance or support in response",
+          "strength": 3,
+          "fact": "We involve them early and change guidance or support in response.",
+          "au": {
+            "legislation-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-policy",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "policy"
+        }
+      ],
+      "detail": "Think of the feedback that reaches your desk.",
+      "emph": [
+        "product sustainability rules"
+      ]
+    },
+    {
+      "id": "legislation.respond",
+      "strand": "legislation",
+      "slot": "legislation.b",
+      "kind": "core",
+      "topic": "Responding to rules",
+      "covers": [
+        "legislation.b"
+      ],
+      "prompt": "A business in {area} starts gathering material and origin data for emerging product rules. Who turns that into useful work?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Each business starts from scratch when pressed",
+          "strength": 0,
+          "fact": "Each business starts from scratch when pressed.",
+          "au": {
+            "legislation-3": 1,
+            "legislation-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A few get individual advice",
+          "strength": 1,
+          "fact": "A few get individual advice.",
+          "au": {
+            "legislation-3": 2,
+            "legislation-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Businesses use shared guidance, templates or training sessions",
+          "strength": 2,
+          "fact": "Businesses use shared guidance, templates or training sessions.",
+          "au": {
+            "legislation-3": 3,
+            "legislation-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "The shared work also creates better product stories or new services",
+          "strength": 3,
+          "fact": "The shared work also creates better product stories or new services.",
+          "au": {
+            "legislation-3": 5,
+            "legislation-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of what happens once a new rule is announced.",
+      "emph": [
+        "material and origin data"
+      ]
+    },
+    {
+      "id": "legislation.respond.business",
+      "strand": "legislation",
+      "slot": "legislation.b",
+      "kind": "desk",
+      "topic": "Rules as opportunity",
+      "desks": [
+        "business"
+      ],
+      "covers": [
+        "legislation.b"
+      ],
+      "prompt": "You review your material records after hearing about emerging product rules. What comes out of that?",
+      "options": [
+        {
+          "id": "none",
+          "label": "A list of costs, with no change to the offer",
+          "strength": 0,
+          "fact": "A list of costs, with no change to the offer.",
+          "au": {
+            "legislation-5": 1,
+            "legislation-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "An idea for better product information, still waiting to be tried",
+          "strength": 1,
+          "fact": "An idea for better product information, still waiting to be tried.",
+          "au": {
+            "legislation-5": 2,
+            "legislation-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A new product or service I can trace to that work",
+          "strength": 2,
+          "fact": "A new product or service I can trace to that work.",
+          "au": {
+            "legislation-5": 3,
+            "legislation-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I keep looking for opportunities this way and have repeated the process",
+          "strength": 3,
+          "fact": "I keep looking for opportunities this way and have repeated the process.",
+          "au": {
+            "legislation-5": 5,
+            "legislation-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of a change you have seen, rather than a future legal obligation.",
+      "emph": [
+        "product rules"
+      ]
+    },
+    {
+      "id": "legislation.respond.support",
+      "strand": "legislation",
+      "slot": "legislation.b",
+      "kind": "desk",
+      "topic": "Rules as opportunity",
+      "desks": [
+        "support"
+      ],
+      "covers": [
+        "legislation.b"
+      ],
+      "prompt": "A participant leaves your product passport briefing and asks, 'Who can help us try this?' What can your organisation offer?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We have no next step for them",
+          "strength": 0,
+          "fact": "We have no next step for them.",
+          "au": {
+            "legislation-5": 1,
+            "legislation-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We forward any guidance that arrives",
+          "strength": 1,
+          "fact": "We forward any guidance that arrives.",
+          "au": {
+            "legislation-5": 2,
+            "legislation-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We arrange practical training sessions or introductions to technology providers",
+          "strength": 2,
+          "fact": "We arrange practical training sessions or introductions to technology providers.",
+          "au": {
+            "legislation-5": 3,
+            "legislation-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A continuing programme helps partners test ideas and shares their working examples",
+          "strength": 3,
+          "fact": "A continuing programme helps partners test ideas and shares their working examples.",
+          "au": {
+            "legislation-5": 5,
+            "legislation-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of support beyond passing on the announcement.",
+      "emph": [
+        "product passport briefing"
+      ]
+    },
+    {
+      "id": "legislation.respond.research",
+      "strand": "legislation",
+      "slot": "legislation.b",
+      "kind": "desk",
+      "topic": "Research on rules",
+      "desks": [
+        "research"
+      ],
+      "covers": [
+        "legislation.b"
+      ],
+      "prompt": "An authority asks your team how emerging product rules might work in a small textile workshop. What happens next?",
+      "options": [
+        {
+          "id": "none",
+          "label": "It stays outside our research",
+          "strength": 0,
+          "fact": "It stays outside our research.",
+          "au": {
+            "legislation-4": 1,
+            "legislation-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We answer an occasional request",
+          "strength": 1,
+          "fact": "We answer an occasional request.",
+          "au": {
+            "legislation-4": 2,
+            "legislation-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We test the questions with businesses in a project",
+          "strength": 2,
+          "fact": "We test the questions with businesses in a project.",
+          "au": {
+            "legislation-4": 3,
+            "legislation-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "We work together repeatedly and feed findings into guidance and policy",
+          "strength": 3,
+          "fact": "We work together repeatedly and feed findings into guidance and policy.",
+          "au": {
+            "legislation-4": 5,
+            "legislation-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of work you do with practitioners and authorities.",
+      "emph": [
+        "product rules"
+      ]
+    },
+    {
+      "id": "legislation.proof",
+      "strand": "legislation",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Rule-driven innovation you can name",
+      "covers": [
+        "legislation.proof"
+      ],
+      "why": "One closer look at a rule that led to a new offer.",
+      "prompt": "A colleague asks for a business that made a new offer after working on a rule change. What example can you share?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I cannot think of one",
+          "strength": 0,
+          "fact": "I cannot think of one.",
+          "au": {
+            "legislation-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I have heard a story but cannot name the business",
+          "strength": 1,
+          "fact": "I have heard a story but cannot name the business.",
+          "au": {
+            "legislation-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I can name a business and explain its new offer",
+          "strength": 2,
+          "fact": "I can name a business and explain its new offer.",
+          "au": {
+            "legislation-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I can share a documented case that other businesses use to learn",
+          "strength": 3,
+          "fact": "I can share a documented case that other businesses use to learn.",
+          "au": {
+            "legislation-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "A business case, rather than a claim about what the rules require.",
+      "emph": [
+        "rule change"
+      ]
+    },
+    {
+      "id": "legislation.mover",
+      "strand": "legislation",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Who could move rule guidance",
+      "covers": [
+        "legislation.mover"
+      ],
+      "why": "One closer look at how people hear about it.",
+      "prompt": "Makers in {area} say guidance on new rules reaches them too late. Who can change how they hear about it?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Nobody owns that job",
+          "strength": 0,
+          "fact": "Nobody owns that job.",
+          "au": {
+            "legislation-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We can name a possible lead, but they have no action planned",
+          "strength": 1,
+          "fact": "We can name a possible lead, but they have no action planned.",
+          "au": {
+            "legislation-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We are starting a briefing service",
+          "strength": 2,
+          "fact": "We are starting a briefing service.",
+          "au": {
+            "legislation-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A named lead has the people, plan and resources to keep guidance coming",
+          "strength": 3,
+          "fact": "A named lead has the people, plan and resources to keep guidance coming.",
+          "au": {
+            "legislation-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of a lead who can do more than forward an email.",
+      "emph": [
+        "guidance on new rules"
+      ]
+    },
+    {
+      "id": "digital.access",
+      "strand": "digital",
+      "slot": "digital.a",
+      "kind": "core",
+      "topic": "Access to digital tools",
+      "covers": [
+        "digital.a"
+      ],
+      "prompt": "A maker in {area} wants to try a 3D-printed component before buying equipment. Where can they test it with help?",
+      "options": [
+        {
+          "id": "none",
+          "label": "There is nowhere they can try it",
+          "strength": 0,
+          "fact": "There is nowhere they can try it.",
+          "au": {
+            "digital-2": 1,
+            "digital-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "They need a personal favour to get through the door",
+          "strength": 1,
+          "fact": "They need a personal favour to get through the door.",
+          "au": {
+            "digital-2": 2,
+            "digital-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A lab or makerspace offers access and help",
+          "strength": 2,
+          "fact": "A lab or makerspace offers access and help.",
+          "au": {
+            "digital-2": 3,
+            "digital-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A known route combines supported access, training and a small first project",
+          "strength": 3,
+          "fact": "A known route combines supported access, training and a small first project.",
+          "au": {
+            "digital-2": 5,
+            "digital-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of access a newcomer could arrange.",
+      "emph": [
+        "3D-printed component"
+      ]
+    },
+    {
+      "id": "digital.access.make",
+      "strand": "digital",
+      "slot": "digital.a",
+      "kind": "desk",
+      "topic": "Digital in practice",
+      "desks": [
+        "make"
+      ],
+      "covers": [
+        "digital.a"
+      ],
+      "prompt": "You want to add a 3D-printed component to a new piece and tell its story online. How would digital tools enter the job?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I would keep the job outside digital tools",
+          "strength": 0,
+          "fact": "I would keep the job outside digital tools.",
+          "au": {
+            "digital-3": 1,
+            "digital-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I would use them to post and sell the finished piece",
+          "strength": 1,
+          "fact": "I would use them to post and sell the finished piece.",
+          "au": {
+            "digital-3": 2,
+            "digital-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I use them for design trials or to record how a piece is made",
+          "strength": 2,
+          "fact": "I use them for design trials or to record how a piece is made.",
+          "au": {
+            "digital-3": 3,
+            "digital-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I link design, making and the product story through a planned digital workflow",
+          "strength": 3,
+          "fact": "I link design, making and the product story through a planned digital workflow.",
+          "au": {
+            "digital-3": 5,
+            "digital-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of your own making and documentation.",
+      "emph": [
+        "3D-printed component"
+      ]
+    },
+    {
+      "id": "digital.access.learn",
+      "strand": "digital",
+      "slot": "digital.a",
+      "kind": "desk",
+      "topic": "Digital in practice",
+      "desks": [
+        "learn"
+      ],
+      "covers": [
+        "digital.a"
+      ],
+      "prompt": "Your course asks you to combine a craft technique with a 3D-printed component. What support is there when you start?",
+      "options": [
+        {
+          "id": "none",
+          "label": "There is no route to the tools in my course",
+          "strength": 0,
+          "fact": "There is no route to the tools in my course.",
+          "au": {
+            "digital-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A separate digital class covers them, away from our craft work",
+          "strength": 1,
+          "fact": "A separate digital class covers them, away from our craft work.",
+          "au": {
+            "digital-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Some projects bring the tools and craft teaching together",
+          "strength": 2,
+          "fact": "Some projects bring the tools and craft teaching together.",
+          "au": {
+            "digital-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Tools, lab access and craft teaching are connected throughout the course",
+          "strength": 3,
+          "fact": "Tools, lab access and craft teaching are connected throughout the course.",
+          "au": {
+            "digital-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the tools and teaching you can actually use.",
+      "emph": [
+        "3D-printed component"
+      ]
+    },
+    {
+      "id": "digital.share",
+      "strand": "digital",
+      "slot": "digital.b",
+      "kind": "core",
+      "topic": "Sharing information",
+      "covers": [
+        "digital.b"
+      ],
+      "prompt": "Two partners in {area} need the same material recipe for a joint piece. Where do they find the current version?",
+      "options": [
+        {
+          "id": "none",
+          "label": "They phone or email someone for each detail",
+          "strength": 0,
+          "fact": "They phone or email someone for each detail.",
+          "au": {
+            "digital-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A few partners keep it in a shared folder",
+          "strength": 1,
+          "fact": "A few partners keep it in a shared folder.",
+          "au": {
+            "digital-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A common platform holds the version that partners use",
+          "strength": 2,
+          "fact": "A common platform holds the version that partners use.",
+          "au": {
+            "digital-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Agreed open data lets other partners reuse it to build something new",
+          "strength": 3,
+          "fact": "Agreed open data lets other partners reuse it to build something new.",
+          "au": {
+            "digital-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the information partners use together.",
+      "emph": [
+        "material recipe"
+      ]
+    },
+    {
+      "id": "digital.share.business",
+      "strand": "digital",
+      "slot": "digital.b",
+      "kind": "desk",
+      "topic": "Digital innovation",
+      "desks": [
+        "business"
+      ],
+      "covers": [
+        "digital.b"
+      ],
+      "prompt": "A buyer scans a tag on a piece you sell and asks about its materials. What has work like this changed for your business?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We have not tried an offer like this",
+          "strength": 0,
+          "fact": "We have not tried an offer like this.",
+          "au": {
+            "digital-5": 1,
+            "digital-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We have a small experiment nobody can buy yet",
+          "strength": 1,
+          "fact": "We have a small experiment nobody can buy yet.",
+          "au": {
+            "digital-5": 2,
+            "digital-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A product page, tag or digital service is in use",
+          "strength": 2,
+          "fact": "A product page, tag or digital service is in use.",
+          "au": {
+            "digital-5": 3,
+            "digital-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "It has changed how we earn income, and we can explain the change",
+          "strength": 3,
+          "fact": "It has changed how we earn income, and we can explain the change.",
+          "au": {
+            "digital-5": 5,
+            "digital-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of digital product stories, tags or services you have tried.",
+      "emph": [
+        "materials"
+      ]
+    },
+    {
+      "id": "digital.share.support",
+      "strand": "digital",
+      "slot": "digital.b",
+      "kind": "desk",
+      "topic": "Sharing information",
+      "desks": [
+        "support"
+      ],
+      "covers": [
+        "digital.b"
+      ],
+      "prompt": "A newcomer asks your organisation where to find partners and shared project information. What do you open for them?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We have no shared place to send them",
+          "strength": 0,
+          "fact": "We have no shared place to send them.",
+          "au": {
+            "digital-4": 1,
+            "digital-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A mailing list or social media group",
+          "strength": 1,
+          "fact": "A mailing list or social media group.",
+          "au": {
+            "digital-4": 2,
+            "digital-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A platform that partners use to find each other and share work",
+          "strength": 2,
+          "fact": "A platform that partners use to find each other and share work.",
+          "au": {
+            "digital-4": 3,
+            "digital-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A platform run with partners, with open data others can build services on",
+          "strength": 3,
+          "fact": "A platform run with partners, with open data others can build services on.",
+          "au": {
+            "digital-4": 5,
+            "digital-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the platform your partners use today.",
+      "emph": [
+        "shared project information"
+      ]
+    },
+    {
+      "id": "digital.datashare",
+      "strand": "digital",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Data across borders",
+      "covers": [
+        "digital.datashare"
+      ],
+      "why": "Your partners work across borders.",
+      "prompt": "A partner abroad wants to reuse your material data in a joint project. What can you send without rebuilding it by hand?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Nothing reusable; it would be copied out by hand",
+          "strength": 0,
+          "fact": "Nothing reusable; it would be copied out by hand.",
+          "au": {
+            "digital-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A file prepared when they ask",
+          "strength": 1,
+          "fact": "A file prepared when they ask.",
+          "au": {
+            "digital-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Data in a format agreed with some partners",
+          "strength": 2,
+          "fact": "Data in a format agreed with some partners.",
+          "au": {
+            "digital-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Data in agreed open formats, with clear ownership and reuse terms",
+          "strength": 3,
+          "fact": "Data in agreed open formats, with clear ownership and reuse terms.",
+          "au": {
+            "digital-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of file formats and permission to reuse the data.",
+      "emph": [
+        "material data"
+      ]
+    },
+    {
+      "id": "heritage.source",
+      "strand": "heritage",
+      "slot": "heritage.a",
+      "kind": "core",
+      "topic": "Heritage as a source",
+      "covers": [
+        "heritage.a"
+      ],
+      "prompt": "A designer in {area} finds an old fish-skin tanning technique. What happens when they bring it into a new collection?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The skill is disappearing; nobody can help them use it",
+          "strength": 0,
+          "fact": "The skill is disappearing; nobody can help them use it.",
+          "au": {
+            "heritage-1": 1,
+            "heritage-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "It is shown as tradition, with little new work growing from it",
+          "strength": 1,
+          "fact": "It is shown as tradition, with little new work growing from it.",
+          "au": {
+            "heritage-1": 2,
+            "heritage-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A few makers combine it with new materials or tools",
+          "strength": 2,
+          "fact": "A few makers combine it with new materials or tools.",
+          "au": {
+            "heritage-1": 3,
+            "heritage-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Many use it as a starting point for new products and services",
+          "strength": 3,
+          "fact": "Many use it as a starting point for new products and services.",
+          "au": {
+            "heritage-1": 5,
+            "heritage-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of a living practice, rather than a motif alone.",
+      "emph": [
+        "fish-skin tanning"
+      ]
+    },
+    {
+      "id": "heritage.source.make",
+      "strand": "heritage",
+      "slot": "heritage.a",
+      "kind": "desk",
+      "topic": "Heritage as a source",
+      "desks": [
+        "make"
+      ],
+      "covers": [
+        "heritage.a"
+      ],
+      "prompt": "You start a new piece with an old dye recipe or a traditional weave in mind. What role does that knowledge play?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I leave that knowledge outside my work",
+          "strength": 0,
+          "fact": "I leave that knowledge outside my work.",
+          "au": {
+            "heritage-1": 1,
+            "heritage-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I borrow a motif now and then for decoration",
+          "strength": 1,
+          "fact": "I borrow a motif now and then for decoration.",
+          "au": {
+            "heritage-1": 2,
+            "heritage-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I combine the technique with a new material or tool",
+          "strength": 2,
+          "fact": "I combine the technique with a new material or tool.",
+          "au": {
+            "heritage-1": 3,
+            "heritage-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Reworking that knowledge shapes my practice and the new pieces I make",
+          "strength": 3,
+          "fact": "Reworking that knowledge shapes my practice and the new pieces I make.",
+          "au": {
+            "heritage-1": 5,
+            "heritage-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of your own design decisions.",
+      "emph": [
+        "dye recipe"
+      ]
+    },
+    {
+      "id": "heritage.source.research",
+      "strand": "heritage",
+      "slot": "heritage.a",
+      "kind": "desk",
+      "topic": "Documented knowledge",
+      "desks": [
+        "research"
+      ],
+      "covers": [
+        "heritage.a"
+      ],
+      "prompt": "A maker asks your team for a fish-skin tanning recipe held in an archive. What can they actually use?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The knowledge has barely been recorded",
+          "strength": 0,
+          "fact": "The knowledge has barely been recorded.",
+          "au": {
+            "heritage-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A record exists, but it is hard for makers to reach",
+          "strength": 1,
+          "fact": "A record exists, but it is hard for makers to reach.",
+          "au": {
+            "heritage-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Some records are open and usable by practitioners",
+          "strength": 2,
+          "fact": "Some records are open and usable by practitioners.",
+          "au": {
+            "heritage-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Knowledge holders help document it, and makers use the open records in new work",
+          "strength": 3,
+          "fact": "Knowledge holders help document it, and makers use the open records in new work.",
+          "au": {
+            "heritage-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of access and the knowledge holders' role.",
+      "emph": [
+        "fish-skin tanning recipe"
+      ]
+    },
+    {
+      "id": "heritage.source.policy",
+      "strand": "heritage",
+      "slot": "heritage.a",
+      "kind": "desk",
+      "topic": "Heritage in policy",
+      "desks": [
+        "policy"
+      ],
+      "covers": [
+        "heritage.a"
+      ],
+      "prompt": "A heritage community proposes a new craft product with designers in {area}. Which part of your support can take it forward?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Only preservation support; new products fall outside it",
+          "strength": 0,
+          "fact": "Only preservation support; new products fall outside it.",
+          "au": {
+            "heritage-1": 1,
+            "heritage-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A strategy mentions the idea, with no funding route",
+          "strength": 1,
+          "fact": "A strategy mentions the idea, with no funding route.",
+          "au": {
+            "heritage-1": 2,
+            "heritage-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A programme funds some work of this kind",
+          "strength": 2,
+          "fact": "A programme funds some work of this kind.",
+          "au": {
+            "heritage-1": 3,
+            "heritage-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Culture and business teams fund it as a shared priority",
+          "strength": 3,
+          "fact": "Culture and business teams fund it as a shared priority.",
+          "au": {
+            "heritage-1": 5,
+            "heritage-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-policy",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "policy"
+        }
+      ],
+      "detail": "Think of decisions across culture and business support.",
+      "emph": [
+        "heritage community"
+      ]
+    },
+    {
+      "id": "heritage.pass",
+      "strand": "heritage",
+      "slot": "heritage.b",
+      "kind": "core",
+      "topic": "Passing on knowledge",
+      "covers": [
+        "heritage.b"
+      ],
+      "prompt": "A young designer asks an older maker to teach a weave that few people still know. How does the learning happen?",
+      "options": [
+        {
+          "id": "none",
+          "label": "No meeting happens, and the skill risks disappearing",
+          "strength": 0,
+          "fact": "No meeting happens, and the skill risks disappearing.",
+          "au": {
+            "heritage-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "A friend might introduce them",
+          "strength": 1,
+          "fact": "A friend might introduce them.",
+          "au": {
+            "heritage-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "A training session or apprenticeship gives them time together",
+          "strength": 2,
+          "fact": "A training session or apprenticeship gives them time together.",
+          "au": {
+            "heritage-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Teaching is organised and recorded, with knowledge holders credited and paid",
+          "strength": 3,
+          "fact": "Teaching is organised and recorded, with knowledge holders credited and paid.",
+          "au": {
+            "heritage-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of who organises it and recognises the teacher.",
+      "emph": [
+        "weave"
+      ]
+    },
+    {
+      "id": "heritage.pass.business",
+      "strand": "heritage",
+      "slot": "heritage.b",
+      "kind": "desk",
+      "topic": "Value from heritage",
+      "desks": [
+        "business"
+      ],
+      "covers": [
+        "heritage.b"
+      ],
+      "prompt": "Your new collection uses a weaving tradition. When it sells, what comes back to the people who keep that skill alive?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We do not work with heritage knowledge",
+          "strength": 0,
+          "fact": "We do not work with heritage knowledge.",
+          "au": {
+            "heritage-5": 1,
+            "heritage-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "The story helps us sell; the community gets little back",
+          "strength": 1,
+          "fact": "The story helps us sell; the community gets little back.",
+          "au": {
+            "heritage-5": 2,
+            "heritage-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Local makers earn from work we place with them",
+          "strength": 2,
+          "fact": "Local makers earn from work we place with them.",
+          "au": {
+            "heritage-5": 3,
+            "heritage-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "The community shares lasting value through an agreed partnership",
+          "strength": 3,
+          "fact": "The community shares lasting value through an agreed partnership.",
+          "au": {
+            "heritage-5": 5,
+            "heritage-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of value beyond the collection's story.",
+      "emph": [
+        "weaving tradition"
+      ]
+    },
+    {
+      "id": "heritage.pass.support",
+      "strand": "heritage",
+      "slot": "heritage.b",
+      "kind": "desk",
+      "topic": "Connecting knowledge holders",
+      "desks": [
+        "support"
+      ],
+      "covers": [
+        "heritage.b"
+      ],
+      "prompt": "A knowledge holder wants to try an old recipe with a designer and a digital lab. How does your organisation help?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We do not make these connections",
+          "strength": 0,
+          "fact": "We do not make these connections.",
+          "au": {
+            "heritage-3": 1,
+            "heritage-4": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We make an occasional introduction",
+          "strength": 1,
+          "fact": "We make an occasional introduction.",
+          "au": {
+            "heritage-3": 2,
+            "heritage-4": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We bring them together in some projects",
+          "strength": 2,
+          "fact": "We bring them together in some projects.",
+          "au": {
+            "heritage-3": 3,
+            "heritage-4": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A continuing programme includes knowledge holders as partners in the work",
+          "strength": 3,
+          "fact": "A continuing programme includes knowledge holders as partners in the work.",
+          "au": {
+            "heritage-3": 5,
+            "heritage-4": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the links you can keep working after an introduction.",
+      "emph": [
+        "knowledge holder"
+      ]
+    },
+    {
+      "id": "heritage.proof",
+      "strand": "heritage",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Renewed traditions you can name",
+      "covers": [
+        "heritage.proof"
+      ],
+      "why": "One closer look at what you can point them to.",
+      "prompt": "A visitor wants to buy something that gives an old craft technique a new use. What can you point them to?",
+      "options": [
+        {
+          "id": "none",
+          "label": "I cannot point to one",
+          "strength": 0,
+          "fact": "I cannot point to one.",
+          "au": {
+            "heritage-2": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "I know of a small trial, but it is hard to find",
+          "strength": 1,
+          "fact": "I know of a small trial, but it is hard to find.",
+          "au": {
+            "heritage-2": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "I can name several products or services they can find today",
+          "strength": 2,
+          "fact": "I can name several products or services they can find today.",
+          "au": {
+            "heritage-2": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "I can name several that also sell well beyond where they are made",
+          "strength": 3,
+          "fact": "I can name several that also sell well beyond where they are made.",
+          "au": {
+            "heritage-2": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of products or services available today.",
+      "emph": [
+        "old craft technique"
+      ]
+    },
+    {
+      "id": "ethics.fair",
+      "strand": "ethics",
+      "slot": "ethics.a",
+      "kind": "core",
+      "topic": "Fair use of community knowledge",
+      "covers": [
+        "ethics.a"
+      ],
+      "prompt": "A company wants a community's weaving pattern for its next collection. Before the design goes ahead, what gets agreed?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The company uses it without asking",
+          "strength": 0,
+          "fact": "The company uses it without asking.",
+          "au": {
+            "ethics-4": 1,
+            "ethics-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "Someone asks informally, with nothing written down",
+          "strength": 1,
+          "fact": "Someone asks informally, with nothing written down.",
+          "au": {
+            "ethics-4": 2,
+            "ethics-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "The community agrees to its use and is credited",
+          "strength": 2,
+          "fact": "The community agrees to its use and is credited.",
+          "au": {
+            "ethics-4": 3,
+            "ethics-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "The community agrees consent, credit and a fair share of the benefit",
+          "strength": 3,
+          "fact": "The community agrees consent, credit and a fair share of the benefit.",
+          "au": {
+            "ethics-4": 5,
+            "ethics-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of consent, credit and who gains from the work.",
+      "emph": [
+        "weaving pattern"
+      ]
+    },
+    {
+      "id": "ethics.fair.business",
+      "strand": "ethics",
+      "slot": "ethics.a",
+      "kind": "desk",
+      "topic": "Fair terms",
+      "desks": [
+        "business"
+      ],
+      "covers": [
+        "ethics.a"
+      ],
+      "prompt": "A small maker quotes for your next collection. The deadline is tight and their price is higher than expected. What happens?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We set the price and terms they must accept",
+          "strength": 0,
+          "fact": "We set the price and terms they must accept.",
+          "au": {
+            "ethics-2": 1,
+            "ethics-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We bargain for this order, with no shared approach",
+          "strength": 1,
+          "fact": "We bargain for this order, with no shared approach.",
+          "au": {
+            "ethics-2": 2,
+            "ethics-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We agree the price openly and pay on the agreed date",
+          "strength": 2,
+          "fact": "We agree the price openly and pay on the agreed date.",
+          "au": {
+            "ethics-2": 3,
+            "ethics-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "Written fair terms guide the order; we review them with the maker",
+          "strength": 3,
+          "fact": "Written fair terms guide the order; we review them with the maker.",
+          "au": {
+            "ethics-2": 5,
+            "ethics-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of the prices, terms and payments you see.",
+      "emph": [
+        "small maker"
+      ]
+    },
+    {
+      "id": "ethics.fair.research",
+      "strand": "ethics",
+      "slot": "ethics.a",
+      "kind": "desk",
+      "topic": "Fair research",
+      "desks": [
+        "research"
+      ],
+      "covers": [
+        "ethics.a"
+      ],
+      "prompt": "Your team records a community's dye knowledge for a project. Before the findings are shared, what say do people have?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We treat the interviews as data for our team",
+          "strength": 0,
+          "fact": "We treat the interviews as data for our team.",
+          "au": {
+            "ethics-4": 1,
+            "ethics-5": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We thank people when we publish",
+          "strength": 1,
+          "fact": "We thank people when we publish.",
+          "au": {
+            "ethics-4": 2,
+            "ethics-5": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "People take part in the work and receive credit",
+          "strength": 2,
+          "fact": "People take part in the work and receive credit.",
+          "au": {
+            "ethics-4": 3,
+            "ethics-5": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "People help decide use, receive credit and share the benefits",
+          "strength": 3,
+          "fact": "People help decide use, receive credit and share the benefits.",
+          "au": {
+            "ethics-4": 5,
+            "ethics-5": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of consent, credit and benefits in your research.",
+      "emph": [
+        "dye knowledge"
+      ]
+    },
+    {
+      "id": "ethics.inclusion",
+      "strand": "ethics",
+      "slot": "ethics.b",
+      "kind": "core",
+      "topic": "Who takes part",
+      "covers": [
+        "ethics.b"
+      ],
+      "prompt": "A new craft project in {area} is being planned. A young maker outside the usual circle has an idea. How do they get heard?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The usual few decide behind closed doors",
+          "strength": 0,
+          "fact": "The usual few decide behind closed doors.",
+          "au": {
+            "ethics-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "The meeting is open, but only familiar faces come",
+          "strength": 1,
+          "fact": "The meeting is open, but only familiar faces come.",
+          "au": {
+            "ethics-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Organisers invite people who are usually missing",
+          "strength": 2,
+          "fact": "Organisers invite people who are usually missing.",
+          "au": {
+            "ethics-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "People outside the usual circle share in making and reviewing decisions",
+          "strength": 3,
+          "fact": "People outside the usual circle share in making and reviewing decisions.",
+          "au": {
+            "ethics-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of who can shape the decision.",
+      "emph": [
+        "young maker"
+      ]
+    },
+    {
+      "id": "ethics.inclusion.policy",
+      "strand": "ethics",
+      "slot": "ethics.b",
+      "kind": "desk",
+      "topic": "Who takes part",
+      "desks": [
+        "policy"
+      ],
+      "covers": [
+        "ethics.b"
+      ],
+      "prompt": "You draft a craft support programme. Young makers and heritage communities are missing from the first meeting. What happens?",
+      "options": [
+        {
+          "id": "none",
+          "label": "The programme goes ahead without their input",
+          "strength": 0,
+          "fact": "The programme goes ahead without their input.",
+          "au": {
+            "ethics-3": 1,
+            "ethics-1": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "They can comment after the design is settled",
+          "strength": 1,
+          "fact": "They can comment after the design is settled.",
+          "au": {
+            "ethics-3": 2,
+            "ethics-1": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "Their views are collected while the design is still open",
+          "strength": 2,
+          "fact": "Their views are collected while the design is still open.",
+          "au": {
+            "ethics-3": 3,
+            "ethics-1": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "They help design the programme and evaluate how it works",
+          "strength": 3,
+          "fact": "They help design the programme and evaluate how it works.",
+          "au": {
+            "ethics-3": 5,
+            "ethics-1": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        },
+        {
+          "id": "ask-policy",
+          "label": "I would need to ask someone who follows this closely",
+          "soft": true,
+          "defersTo": "policy"
+        }
+      ],
+      "detail": "Think of who shapes the programme before it is settled.",
+      "emph": [
+        "Young makers"
+      ]
+    },
+    {
+      "id": "ethics.inclusion.support",
+      "strand": "ethics",
+      "slot": "ethics.b",
+      "kind": "desk",
+      "topic": "Who takes part",
+      "desks": [
+        "support"
+      ],
+      "covers": [
+        "ethics.b"
+      ],
+      "prompt": "Your event fills with the same faces again. A maker says the timing and language keep others away. What do you do?",
+      "options": [
+        {
+          "id": "none",
+          "label": "We keep the format and invite the same list",
+          "strength": 0,
+          "fact": "We keep the format and invite the same list.",
+          "au": {
+            "ethics-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We advertise it more widely",
+          "strength": 1,
+          "fact": "We advertise it more widely.",
+          "au": {
+            "ethics-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We contact missing groups and invite them directly",
+          "strength": 2,
+          "fact": "We contact missing groups and invite them directly.",
+          "au": {
+            "ethics-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "We change cost, language or timing, then check who was able to take part",
+          "strength": 3,
+          "fact": "We change cost, language or timing, then check who was able to take part.",
+          "au": {
+            "ethics-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of what changes before the next invitation.",
+      "emph": [
+        "same faces"
+      ]
+    },
+    {
+      "id": "ethics.mover",
+      "strand": "ethics",
+      "slot": null,
+      "kind": "followup",
+      "topic": "Who could move inclusion",
+      "covers": [
+        "ethics.mover"
+      ],
+      "why": "One closer look at who can open the door.",
+      "prompt": "A maker outside the usual circle asks for a say in what is planned next. Who can open the decision to them?",
+      "options": [
+        {
+          "id": "none",
+          "label": "Nobody has that role",
+          "strength": 0,
+          "fact": "Nobody has that role.",
+          "au": {
+            "ethics-3": 1
+          }
+        },
+        {
+          "id": "ad-hoc",
+          "label": "We know a possible lead, but no action is planned",
+          "strength": 1,
+          "fact": "We know a possible lead, but no action is planned.",
+          "au": {
+            "ethics-3": 2
+          }
+        },
+        {
+          "id": "regular",
+          "label": "We are starting to open up the process",
+          "strength": 2,
+          "fact": "We are starting to open up the process.",
+          "au": {
+            "ethics-3": 3
+          }
+        },
+        {
+          "id": "embedded",
+          "label": "A named lead has a plan and resources, and checks who gets heard",
+          "strength": 3,
+          "fact": "A named lead has a plan and resources, and checks who gets heard.",
+          "au": {
+            "ethics-3": 5
+          }
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure",
+          "soft": true,
+          "fact": "I could not say from what I see."
+        }
+      ],
+      "detail": "Think of a lead with the means to change participation.",
+      "emph": [
+        "usual circle"
+      ]
+    }
+  ],
+  "auItems": [
+    {
+      "id": "learning-1",
+      "strand": "learning",
+      "text": "Ecosystem actors actively share knowledge, experiences, and good practices with each other."
+    },
+    {
+      "id": "learning-2",
+      "strand": "learning",
+      "text": "Our ecosystem has a shared understanding of the skills and competencies needed to advance sustainability, innovation, and resilience."
+    },
+    {
+      "id": "learning-3",
+      "strand": "learning",
+      "text": "Actors across our ecosystem have access to opportunities for learning, upskilling, and reskilling."
+    },
+    {
+      "id": "learning-4",
+      "strand": "learning",
+      "text": "Learning opportunities are closely connected to real-world challenges through experimentation, workshops, living labs, or similar practice-based approaches."
+    },
+    {
+      "id": "learning-5",
+      "strand": "learning",
+      "text": "Our ecosystem has established formal structures and processes to support continuous learning and knowledge development."
+    },
+    {
+      "id": "business-1",
+      "strand": "business",
+      "text": "Developing sustainable and circular business models, products, services, and value chains is a key priority across our ecosystem."
+    },
+    {
+      "id": "business-2",
+      "strand": "business",
+      "text": "Ecosystem actors share knowledge and learn from each other about sustainability challenges, opportunities, and solutions."
+    },
+    {
+      "id": "business-3",
+      "strand": "business",
+      "text": "Ecosystem actors apply circular economy principles—reduce, reuse, and repair—when developing products, services, and business models."
+    },
+    {
+      "id": "business-4",
+      "strand": "business",
+      "text": "Ecosystem actors collaborate across sectors and value chains to enhance sustainability and circularity."
+    },
+    {
+      "id": "business-5",
+      "strand": "business",
+      "text": "Ecosystem actors measure their sustainability performance and use the results to improve their activities."
+    },
+    {
+      "id": "legislation-1",
+      "strand": "legislation",
+      "text": "Ecosystem actors consider regulation when developing their business strategies, rather than treating it only as a compliance requirement."
+    },
+    {
+      "id": "legislation-2",
+      "strand": "legislation",
+      "text": "Actors in our ecosystem keep track of regulatory developments relevant to their activities."
+    },
+    {
+      "id": "legislation-3",
+      "strand": "legislation",
+      "text": "Actors in our ecosystem are able to respond effectively to regulatory changes."
+    },
+    {
+      "id": "legislation-4",
+      "strand": "legislation",
+      "text": "Ecosystem actors collaborate to understand and respond to regulatory developments."
+    },
+    {
+      "id": "legislation-5",
+      "strand": "legislation",
+      "text": "Our ecosystem uses regulatory developments to identify opportunities for innovation and business development."
+    },
+    {
+      "id": "digital-1",
+      "strand": "digital",
+      "text": "Actors in our ecosystem have a clear strategy for integrating digital technologies and data."
+    },
+    {
+      "id": "digital-2",
+      "strand": "digital",
+      "text": "Actors in our ecosystem are able to access the digital infrastructure and new technologies they need."
+    },
+    {
+      "id": "digital-3",
+      "strand": "digital",
+      "text": "Actors in our ecosystem have the skills needed to use new technologies and data effectively."
+    },
+    {
+      "id": "digital-4",
+      "strand": "digital",
+      "text": "Ecosystem actors use digital platforms, data, and technologies to collaborate with ecosystem partners."
+    },
+    {
+      "id": "digital-5",
+      "strand": "digital",
+      "text": "Actors in our ecosystem leverage digital technologies and data to innovate and develop new business models."
+    },
+    {
+      "id": "heritage-1",
+      "strand": "heritage",
+      "text": "Actors in our ecosystem use craft and cultural traditions as an important source for developing new products, services, or business models."
+    },
+    {
+      "id": "heritage-2",
+      "strand": "heritage",
+      "text": "Ecosystem actors integrate craft and cultural traditions with technological, sustainability, and business developments."
+    },
+    {
+      "id": "heritage-3",
+      "strand": "heritage",
+      "text": "Ecosystem actors are able to access and mobilize the traditional knowledge, skills, and cultural expertise needed for innovation."
+    },
+    {
+      "id": "heritage-4",
+      "strand": "heritage",
+      "text": "Actors in our ecosystem adopt new technologies and business practices in ways that strengthen or complement craft and cultural heritage, rather than replace it."
+    },
+    {
+      "id": "heritage-5",
+      "strand": "heritage",
+      "text": "Actors in our ecosystem use craft and cultural traditions to generate lasting value for themselves, their communities, and their wider environment."
+    },
+    {
+      "id": "ethics-1",
+      "strand": "ethics",
+      "text": "Actors in our ecosystem typically consider ethical implications when developing new products, services, and collaborations."
+    },
+    {
+      "id": "ethics-2",
+      "strand": "ethics",
+      "text": "Actors in our ecosystem strive to build fair and mutually beneficial relationships with ecosystem partners."
+    },
+    {
+      "id": "ethics-3",
+      "strand": "ethics",
+      "text": "Actors in our ecosystem actively involve diverse stakeholders, including underrepresented groups, in decision-making and innovation activities."
+    },
+    {
+      "id": "ethics-4",
+      "strand": "ethics",
+      "text": "Actors in our ecosystem usually know how to engage with ethnic and heritage communities in respectful and appropriate ways."
+    },
+    {
+      "id": "ethics-5",
+      "strand": "ethics",
+      "text": "Ecosystem actors seek to ensure that communities contributing cultural knowledge or traditions are appropriately recognized and benefit from their use."
+    }
+  ],
+  "auScale": {
+    "1": "Not at all",
+    "2": "To a limited extent",
+    "3": "To a moderate extent",
+    "4": "To a great extent",
+    "5": "To a very great extent"
+  },
+  "auSections": [
+    {
+      "id": "learning",
+      "name": "Learning & Skill Development",
+      "title": "How advanced is the ecosystem in enabling collaborative learning and skill development?"
+    },
+    {
+      "id": "business",
+      "name": "Sustainability in Business",
+      "title": "How advanced is the ecosystem in integrating business and sustainability?"
+    },
+    {
+      "id": "legislation",
+      "name": "Leveraging Regulation",
+      "title": "How advanced is the ecosystem in adopting or even leveraging regulation?"
+    },
+    {
+      "id": "digital",
+      "name": "Digital Maturity",
+      "title": "How advanced is the ecosystem in adopting and using digital technologies and data?"
+    },
+    {
+      "id": "heritage",
+      "name": "Heritage-driven Innovation",
+      "title": "How advanced is the ecosystem in mobilizing craft and cultural heritage for innovation?"
+    },
+    {
+      "id": "ethics",
+      "name": "Ethical Governance",
+      "title": "How advanced is the ecosystem in ensuring fair, inclusive, and respectful conduct?"
+    }
+  ]
+}

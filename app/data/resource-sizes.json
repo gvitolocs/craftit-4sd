@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "what": "Which company sizes a published resource explicitly addresses. Only resources whose name or description names a size are listed; all others fit every size.",
+  "bands": ["micro", "small", "medium", "large"],
+  "sizes": {
+    "r007": { "sizes": ["micro", "small", "medium"], "evidence": "SME Fashion Business Models" },
+    "r009": { "sizes": ["micro", "small", "medium"], "evidence": "Micro-Companies and SMEs" },
+    "r022": { "sizes": ["micro"], "evidence": "value creation with micro-companies" },
+    "r024": { "sizes": ["micro", "small", "medium"], "evidence": "can empower SMEs to innovate" },
+    "r029": { "sizes": ["micro"], "evidence": "supporting micro-companies in responding" },
+    "r030": { "sizes": ["micro", "small", "medium"], "evidence": "Micro-Companies and SMEs" },
+    "r034": { "sizes": ["micro", "small", "medium"], "evidence": "Micro Companies and SMEs" },
+    "r035": { "sizes": ["micro", "small", "medium"], "evidence": "A Short Guide for SMES" },
+    "r063": { "sizes": ["micro"], "evidence": "students and micro companies" },
+    "r068": { "sizes": ["micro", "small", "medium"], "evidence": "data platforms and tools for SMEs" },
+    "r079": { "sizes": ["micro", "small"], "evidence": "13 European micro and small enterprises" },
+    "r083": { "sizes": ["micro", "small", "medium"], "evidence": "Fashion and Crafts SMEs" },
+    "r093": { "sizes": ["medium", "large"], "evidence": "large fashion brands" }
+  }
+}

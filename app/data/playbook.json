@@ -1,0 +1,1387 @@
+{
+  "meta": {
+    "title": "Playbook — CCSI for Sustainability",
+    "subtitle": "Operational Handbook for Replication",
+    "message": "A central message of the report is that successful replication depends on adaptation rather than imitation.",
+    "source": {
+      "deliverable": "D4.4",
+      "version": "V2",
+      "date": "31 July 2026",
+      "ref": "Ref. Ares(2026)7547211 - 31/07/2026",
+      "grant": "101132596",
+      "pdf": "downloads/D4.4-Playbook-CCSI-for-Sustainability.pdf",
+      "pages": 82
+    },
+    "map": {
+      "url": null,
+      "status": "not published"
+    }
+  },
+  "strands": [
+    {
+      "chapter": {
+        "number": 3,
+        "title": "New Business Models for Circularity and Sufficiency",
+        "pages": [12, 31]
+      },
+      "toolArea": {
+        "id": "business",
+        "name": "Business models"
+      },
+      "why": [
+        {
+          "text": "An important lever for advancing the European economy towards competitiveness while promoting sustainable resource use and resilience lies in exploring new ways to do business, revisiting established conventions around production and consumption. Dominant business models prioritize high turnover, continuous consumption and cost minimization over durability, repairability, fair value distribution and long-term value creation. Business models must therefore evolve beyond a narrow focus on economic performance and incorporate responsibility for environmental and social impacts, making business model innovation a critical lever for advancing circularity.",
+          "page": 12
+        },
+        {
+          "text": "CCSI actors are particularly well positioned to drive this transformation, as they influence cultural narratives, consumer preferences and lifestyles, and often draw on cultural heritage, local materials, traditional knowledge and craft-based production methods. When combined with emerging digital technologies, innovative approaches to business and strong open ecosystems, these aspects provide a foundation for new forms of value creation supporting circularity and sufficiency. CRAFT-IT4SD therefore adopts an integrative perspective on business model innovation.",
+          "page": 13
+        }
+      ],
+      "cases": [
+        {
+          "ecosystem": "Causation-oriented pathway",
+          "partner": "VTT and MODACC",
+          "text": "Pathway One: Crafting Business Models for Sustainability. The first approach, illustrated through the work of VTT and MODACC, followed a structured and iterative process that combines empirical research, sustainability assessment, business model generation and evaluation, and is characterised by an integrative, bird's-eye perspective.",
+          "page": 13
+        },
+        {
+          "ecosystem": "Effectual pathway",
+          "partner": "VIA University College",
+          "text": "Pathway Two: From Resources to Opportunities. A more effectual approach that starts with exploring how existing resources, capabilities and stakeholder relationships can be (re-)combined to form the foundation for new sustainability-oriented value propositions. Like the causation-oriented pathway it is sustainability-first, but works bottom-up, illustrated primarily by activities at the VIA UC pilot site (Region Central Denmark).",
+          "page": 23
+        },
+        {
+          "ecosystem": "Region Central Denmark",
+          "partner": "VIA University College",
+          "text": "Example Case: Developing casein-based materials for sustainable garments. Rather than starting from a predefined product or market opportunity, the process began with an existing, underutilized resource - casein - drawing on cultural heritage recipes combined with material-driven design methods, in an iterative process of experimentation that gradually replaced harmful substances such as formaldehyde with safer alternatives.",
+          "page": 25
+        }
+      ],
+      "transfers": [
+        {
+          "text": "First overarching replication-relevant outcome: the approach itself represents a viable blueprint for top-down, sustainability-driven business model development. Because its core stages are not sector-specific, it is highly transferable across industries and regional contexts.",
+          "page": 18
+        },
+        {
+          "text": "Second overarching outcome: the findings constitute a knowledge base for others working on enhancing circularity and sufficiency, synthesized into six business model concepts: Repair cafe (commercially operated); CraftedForMe (craft meets microfactory innovation); Fashion Declutter (externalising wardrobe clean-up); Curated Rewear (second-hand style, curated and searchable); Crafting Virtual Style (style crafted in pixels, made on demand); Clothing Repair Chain (repair easily accessible).",
+          "page": 19
+        },
+        {
+          "text": "A key replication-relevant outcome of the effectual pathway is the demonstration of a practical blueprint for supporting sustainability-driven entrepreneurship from the ground up, enabling ecosystems to foster business development through experimentation rather than predefined business planning.",
+          "page": 25
+        }
+      ],
+      "replicate": [
+        {
+          "text": "Starting with sustainability: the defining feature of this approach is its reversal of conventional business model development. Rather than beginning with customer needs and subsequently incorporating sustainability, the process starts by examining and defining sustainability challenges and desired societal outcomes, and then explores how these can be translated into commercially viable opportunities. Sustainability is treated as the focal objective and starting point, not as an additional criterion.",
+          "page": 19
+        },
+        {
+          "text": "Lessons for Sustainability-driven Business Model Design: three recurring sustainability mechanisms emerged as promising - extending product lifetimes through repair, upgrading and customization; reducing overproduction by aligning production more closely with actual demand; and retaining products and materials in circulation. The greatest potential lies in hybrid and integrated approaches combining multiple mechanisms. Digitalization can be an important enabler but may introduce rebound effects, environmental impacts and additional complexity if it does not clearly strengthen the value proposition. Cultural heritage and craft capabilities contribute authenticity, trust, quality, creativity and specialized knowledge; the greatest potential lies in their strategic combination.",
+          "page": 22
+        },
+        {
+          "text": "Since effectual processes are inherently individualized and context-specific, replication should not focus on reproducing exact steps or outcomes but rather on creating the conditions that enable similar processes to emerge. By fostering experimentation, collaboration and practice-based learning, ecosystems can cultivate their own locally embedded pathways towards circularity and sufficiency.",
+          "page": 26
+        }
+      ],
+      "figures": [
+        {
+          "id": 1,
+          "caption": "Figure 1: Guiding Structure of the Development Strand Chapters",
+          "page": 11,
+          "treatment": "svg"
+        },
+        {
+          "id": 2,
+          "caption": "Figure 2: Hierarchy of Sufficiency-Oriented Strategies (Source)",
+          "page": 14,
+          "treatment": "svg"
+        },
+        {
+          "id": 3,
+          "caption": "Figure 3:Template for generating sustainability-oriented business models",
+          "page": 16,
+          "treatment": "svg"
+        },
+        {
+          "id": 4,
+          "caption": "Figure 4: Strategic directions for sufficiency-based business models",
+          "page": 17,
+          "treatment": "svg"
+        },
+        {
+          "id": 5,
+          "caption": "Figure 5: Barriers to Sustainable Business Model Adoption (Source: Modacc)",
+          "page": 20,
+          "treatment": "decide"
+        },
+        {
+          "id": 6,
+          "caption": "Figure 6: Material-driven design conceptualization (Source VIA UC)",
+          "page": 25,
+          "treatment": "svg"
+        }
+      ],
+      "resources": [
+        {
+          "resourceId": "r001",
+          "title": "Mapping and descriptions of current business models in selected pilot sites",
+          "type": "Report",
+          "page": 22
+        },
+        {
+          "resourceId": "r002",
+          "title": "Climate impact assessment of current business models in the pilot sites",
+          "type": "Report",
+          "page": 22
+        },
+        {
+          "resourceId": "r003",
+          "title": "New business models that can support sustainable climate transition",
+          "type": "Report",
+          "page": 22
+        },
+        {
+          "resourceId": "r028",
+          "title": "Catalonian Fashion Companies with Sustainable Business Models",
+          "type": "Open-access document",
+          "page": 22
+        },
+        {
+          "resourceId": "r004",
+          "title": "Future Development Aspirations and Alternatives in Sustainable Fashion",
+          "type": "Article",
+          "page": 23
+        },
+        {
+          "resourceId": "r005",
+          "title": "The Market Environment of Sustainable Fashion Business Models",
+          "type": "Article",
+          "page": 23
+        },
+        {
+          "resourceId": "r006",
+          "title": "Enabling Sufficiency-Based Consumption in Fashion",
+          "type": "Article",
+          "page": 23
+        },
+        {
+          "resourceId": "r007",
+          "title": "Analysing the Climate Impacts of SME Fashion Business Models",
+          "type": "Article",
+          "page": 23
+        },
+        {
+          "resourceId": "r008",
+          "title": "New business models and pathways for sustainable fashion in the digital era",
+          "type": "Article",
+          "page": 23
+        },
+        {
+          "resourceId": "r009",
+          "title": "Digital Transformation as a Catalyst for Change for Micro-Companies and SMEs",
+          "type": "Article",
+          "page": 23
+        },
+        {
+          "resourceId": null,
+          "title": "Method Playbook (Initial)",
+          "type": "Report",
+          "page": 30
+        },
+        {
+          "resourceId": "r015",
+          "title": "Operational Handbook for pilots and pilot ecosystems",
+          "type": "Report",
+          "page": 30
+        },
+        {
+          "resourceId": null,
+          "title": "Initial Report of the Pilots",
+          "type": "Report",
+          "page": 30
+        },
+        {
+          "resourceId": null,
+          "title": "Interim Report of the Pilots",
+          "type": "Report",
+          "page": 30
+        },
+        {
+          "resourceId": null,
+          "title": "Final Report of the Pilots",
+          "type": "Report",
+          "page": 30
+        },
+        {
+          "resourceId": "r019",
+          "title": "Additive Manufacturing and 3D printing for a sustainable crafted capsule collection",
+          "type": "Article, TUIASI",
+          "page": 30
+        },
+        {
+          "resourceId": "r020",
+          "title": "From Tradition to Innovation by Integrating 3D printing and Sustainable Craft Development",
+          "type": "Article",
+          "page": 30
+        },
+        {
+          "resourceId": "r021",
+          "title": "Traditional knowledge meets tomorrow´s wardrobe for sustainability",
+          "type": "Article, OAMK",
+          "page": 30
+        },
+        {
+          "resourceId": "r022",
+          "title": "Combining Craft with Digital Technologies for Sustainability in Garment Design and Consumer Approaches",
+          "type": "Article, VIA UC",
+          "page": 30
+        },
+        {
+          "resourceId": "r023",
+          "title": "Cultural Heritage as a Pathway to Developing Future Materials for Garments. Trial-And-Error in Material Experimentations.",
+          "type": "Article, VIA and OAMK",
+          "page": 30
+        },
+        {
+          "resourceId": "r024",
+          "title": "Bright Ideas: Sustainable LED Tech for Fashion and Performance",
+          "type": "Article",
+          "page": 30
+        },
+        {
+          "resourceId": "r025",
+          "title": "Brewing Creativity: Coffee´s Role in Fashion and Textile Sustainability",
+          "type": "Article",
+          "page": 31
+        },
+        {
+          "resourceId": "r026",
+          "title": "Digital Carriers – Putting NFC into Action to Explore and Unlock Value Creation Potential",
+          "type": "Article",
+          "page": 31
+        },
+        {
+          "resourceId": "r027",
+          "title": "Traditional Mask-Insipired Sustianable Fashion Collection",
+          "type": "Article",
+          "page": 31
+        }
+      ]
+    },
+    {
+      "chapter": {
+        "number": 4,
+        "title": "Green legislation as innovation catalyst",
+        "pages": [32, 44]
+      },
+      "toolArea": {
+        "id": "legislation",
+        "name": "Legislation"
+      },
+      "why": [
+        {
+          "text": "The relationship between regulation and innovation is multifaceted and complex: depending on the legal framework, the characteristics of those affected and contextual factors, regulation can either stimulate innovation and business development or act as a barrier. Key policy considerations include the administrative burden, the level of stringency, the time allowed for compliance and the flexibility with which objectives can be achieved (Pelkmans & Renda, 2014). EU regulatory policy has increasingly moved from prescriptive rules towards flexible, outcome-oriented frameworks that specify objectives while leaving businesses discretion in how to achieve them.",
+          "page": 32
+        },
+        {
+          "text": "CRAFT-IT4SD promotes the perspective that regulatory change has the potential to become a strategic opportunity for innovation and business development rather than solely a compliance challenge. By making emerging market- and sustainability requirements explicit, predictable and universally binding, regulation reduces uncertainty and creates incentives for developing and integrating new business solutions, potentially triggering self-reinforcing dynamics of further experimentation, capability building and market differentiation.",
+          "page": 32
+        },
+        {
+          "text": "To guide the economy towards resource efficiency and climate neutrality, the EU has introduced a comprehensive framework of strategies, regulations, action plans and directives: the Circular Economy Action Plan, the EU Strategy for Sustainable and Circular Textiles, the Ecodesign for Sustainable Products Regulation (ESPR), the CSDDD together with CSRD and ESRS, and the Waste Framework Directive requiring separate textile waste collection from 1 January 2025. These instruments have significant implications for the textile industry, requiring companies to adapt products, operations and business models.",
+          "page": 32
+        },
+        {
+          "text": "The EU competitiveness framework seeks to balance environmental requirements with measures that foster innovation, digitalization and investment, positioning sustainability requirements as a source of competitiveness and resilience rather than a constraint; an example is the Danish startup MiCollect, which helps businesses turn Digital Product Passport data into insights. The just transition principle stresses that these opportunities should be accessible to all actors, so transformative policies should account for differences in capabilities and resources, particularly among smaller actors, and rely on feedback loops to inform inclusive policy design.",
+          "page": 33
+        }
+      ],
+      "cases": [
+        {
+          "ecosystem": "Catalonia",
+          "partner": "MODACC",
+          "text": "Modacc, Catalonia: the approach to supporting CCSI in transforming regulation into opportunity was structured around three strategic pillars under \"Regulation as catalyst for transformation and value creation\" - Technology Integration, Impact Identification and Measurement, and Business Model Innovation (Figure 7).",
+          "page": 33
+        },
+        {
+          "ecosystem": "Catalonia",
+          "partner": "MODACC",
+          "text": "Leveraging regulation through technology: Modacc first organised a stakeholder-centered needs assessment (focus groups with business leaders and representatives of the domestic fashion and textile industry), then designed and conducted workshops to build capabilities for navigating sustainability regulation and technology integration. Topics ranged from sustainability strategy development, artificial intelligence, sustainability reporting, traceability, strategic sustainability communication, eco-design, life cycle assessment to modular design (Figure 9).",
+          "page": 35
+        },
+        {
+          "ecosystem": "Region Central Denmark",
+          "partner": "VIA University College",
+          "text": "VIA University College organized workshops on the application of Near Field Communication (NFC) technologies, demonstrating how digital product information can support emerging regulatory requirements such as the Digital Product Passport while creating new opportunities for customer interaction and product transparency.",
+          "page": 35
+        },
+        {
+          "ecosystem": "Catalonia",
+          "partner": "MODACC",
+          "text": "In parallel, Modacc conducted a regional scouting process to identify relevant technologies and technology providers able to support sustainability-related compliance and transformation, then brought the identified providers together with fashion and textile companies through a dedicated technology fair. The brokerage approach facilitated direct exchange, live demonstrations and practical exploration of technological applications in real-world contexts, helping reduce knowledge barriers, foster curiosity and trust, and stimulate cross-sector collaboration.",
+          "page": 36
+        },
+        {
+          "ecosystem": "Catalonia",
+          "partner": "MODACC",
+          "text": "Impact measurement pillar: Modacc mapped and prioritised regulatory and normative frameworks, considering twelve most relevant to the fashion and textile industry and selecting three as focal (Ecodesign for Sustainable Products Regulation, European Climate Law, and Directive on Substantiation of Green Claims and Empowering Consumers). An hourglass-shaped process (Figure 11) then moved from stakeholder needs and framework mapping to capacity-building workshops, simplified roadmaps and step-by-step action plans with gamified exercises, culminating in the open-access guide \"Unboxing Sustainable Fashion\".",
+          "page": 38
+        }
+      ],
+      "transfers": [
+        {
+          "text": "A. Increased ability to connect regulation and technology: combining capacity-building activities and cross-industry networking enables companies to view technology not merely as an operational tool but as a strategic means of responding to regulatory change and generating value beyond compliance. Technology scouting and brokerage create new connections between industry actors and technology providers, fostering exploratory collaborations, pilot projects and continued dialogue that move companies from awareness towards experimentation and implementation.",
+          "page": 40
+        },
+        {
+          "text": "B. Enhanced capability to operationalize regulatory requirements: narrowing the focus to a limited number of strategically relevant frameworks and providing tailored guidance helps strengthen understanding of sustainability regulations, impact measurement concepts and the relationship between measurement, compliance and business strategy. Simplified guidance, practical roadmaps and hands-on exercises position impact measurement as a strategic capability, and the funnel-shaped process of needs assessment, prioritization, capacity building, co-creation and open dissemination provides a replicable model.",
+          "page": 40
+        },
+        {
+          "text": "C. Illuminating the path to sustainability in business: demonstrating that sustainability-oriented business models are viable sources of innovation and competitive advantage reduces uncertainty, makes abstract sustainability concepts tangible and gives SMEs relatable examples operating under similar conditions. Rather than prescribing a single business model, the approach creates a continuously evolving knowledge base; Modacc does this through an open-access living document combining desk research, ecosystem mapping and stakeholder perspectives into a directory of Catalonian organisations implementing sustainability-oriented business models.",
+          "page": 41
+        },
+        {
+          "text": "D. Deriving policy recommendations: CRAFT-IT4SD generated insights that contribute to a better understanding of the practical implications of existing legal frameworks, providing feedback on implementation challenges and opportunities to strengthen their capacity to foster innovation. Several priorities have emerged: improving access to high-quality sustainability data and common data standards, particularly for small and micro-enterprises, and increasing the visibility and representation of micro-companies.",
+          "page": 41
+        }
+      ],
+      "replicate": [
+        {
+          "text": "Companies can adopt either a reactive approach to regulatory change, focused on meeting legal obligations while minimising disruption and compliance costs, or a proactive approach that anticipates regulatory developments and treats sustainability frameworks as strategic guidance for innovation and business development. In the former case regulation is primarily experienced as a constraint and cost factor; in the latter it becomes a catalyst for innovation and long-term business value.",
+          "page": 42
+        },
+        {
+          "text": "Moving beyond compliance is not an immediate shift in mindset but a gradual process: it begins with developing an understanding of regulatory frameworks and their implications, followed by building the capabilities needed to interpret, strategically respond to, and ultimately leverage them for innovation and business development.",
+          "page": 42
+        },
+        {
+          "text": "Successful replication in other contexts depends less on the specific regulatory frameworks selected and more on creating the right conditions and mechanisms that help organizations understand regulatory change, identify its strategic relevance, experiment with possible responses, and convert compliance requirements into new forms of value.",
+          "page": 42
+        },
+        {
+          "text": "Make Success Visible - showcasing viable models for leveraging green legislation in practice and providing a platform for success cases constitutes a valuable means to inspire adoption and provide fuel for an ongoing sustainability transition.",
+          "page": 43
+        }
+      ],
+      "figures": [
+        {
+          "id": 7,
+          "caption": "Figure 7: Pathways for leveraging regulation to strategic opportunity",
+          "page": 33,
+          "treatment": "svg"
+        },
+        {
+          "id": 8,
+          "caption": "Figure 8: Reported Difficulty of Accessing Digital Technologies Among Fashion and Textile Businesses",
+          "page": 34,
+          "treatment": "quote"
+        },
+        {
+          "id": 9,
+          "caption": "Figure 9: Framework for leveraging regulation through technology integration",
+          "page": 35,
+          "treatment": "svg"
+        },
+        {
+          "id": 10,
+          "caption": "Figure 10: Modacc Workshops on intergrating Sustainability and Innovation",
+          "page": 36,
+          "treatment": "none"
+        },
+        {
+          "id": 11,
+          "caption": "Figure 11: Framework developing capacities and guidelines around for impact measurement",
+          "page": 38,
+          "treatment": "svg"
+        }
+      ],
+      "resources": [
+        {
+          "resourceId": "r028",
+          "title": "Catalonian Fashion Companies with Sustainable Business Models",
+          "type": "Open-access document",
+          "page": 43
+        },
+        {
+          "resourceId": "r029",
+          "title": "Unboxing Sustainable Fashion",
+          "type": "Open-access document",
+          "page": 43
+        },
+        {
+          "resourceId": "r030",
+          "title": "Guiding the Adaption of Micro-Companies and SMEs to the new Legal, Sustainable, and Digital Framework in the Textile and Fashion Sector",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r031",
+          "title": "From Compliance to Integration: Value Creation through Legislation Adoption",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r032",
+          "title": "Fashion Industry under the Legislative Loop",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r033",
+          "title": "On the Spotlight: The Role of Certification and Labelling in Sustainable Fashion",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r034",
+          "title": "Digital Transformation as a Catalyst of Change for Micro Companies and SMEs",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r035",
+          "title": "Optimizing your Sustainable Business Model by Using Data Analytics: A Short Guide for SMES",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r036",
+          "title": "Where Heritage Meets Innovation: CRAFT-IT4SD Pilots Crafting a Circular and Sustainable Future",
+          "type": "Article",
+          "page": 43
+        },
+        {
+          "resourceId": "r037",
+          "title": "MODACC, The Catalan fashion cluster drives sustainability with the training series «From challenge to opportunity»",
+          "type": "Article",
+          "page": 44
+        },
+        {
+          "resourceId": null,
+          "title": "D4.2 Initial Report of the Pilots (Chapter 2.3)",
+          "type": null,
+          "page": 44
+        },
+        {
+          "resourceId": null,
+          "title": "D4.3 Interim Report of the Pilots (Chapter 3.3)",
+          "type": null,
+          "page": 44
+        },
+        {
+          "resourceId": null,
+          "title": "D4.5 Final Report of the Pilots (Upcoming)",
+          "type": null,
+          "page": 44
+        },
+        {
+          "resourceId": "r038",
+          "title": "D1.5 Initial Policy Recommendations (Updated version upcoming)",
+          "type": "Report",
+          "page": 44
+        },
+        {
+          "resourceId": null,
+          "title": "D5.2 Climate impact assessment of selected business models",
+          "type": null,
+          "page": 44
+        },
+        {
+          "resourceId": "r039",
+          "title": "Tecnomoda 360: a new event to rethink the future of fashion through technology and sustainability",
+          "type": "Announcement",
+          "page": 44
+        }
+      ]
+    },
+    {
+      "chapter": {
+        "number": 5,
+        "title": "Open Platforms for Collaborative Innovation and Data-Driven Services",
+        "pages": [45, 53]
+      },
+      "toolArea": {
+        "id": "digital",
+        "name": "Digital platforms"
+      },
+      "why": [
+        {
+          "text": "This strand addresses technology integration as an ecosystem and replication challenge. Rather than presenting technologies as isolated tools, it focuses on how open platforms, data-driven services, NFC tags, AI, digital garment workflows, virtual presentation formats and shared learning resources help CCSI actors collaborate around sustainability, with an emphasis on practical adoption, shared infrastructures and low-threshold experimentation for micro-companies, SMEs, educators and ecosystem intermediaries. Open platforms and data-driven services are thus not only digital repositories but decision support environments.",
+          "page": 45
+        },
+        {
+          "text": "The strand overlaps with other parts of the playbook: it connects to green legislation because traceability, Digital Product Passports, green claims and impact measurement require structured product and sustainability data, and to learning communities because open resources and platforms can support peer learning and micro-credentials. The specific focus here is the infrastructure and service layer: how open, shared and facilitated digital formats can help local CCSI ecosystems collaborate around sustainability without increasing the burden on smaller actors.",
+          "page": 45
+        }
+      ],
+      "cases": [
+        {
+          "ecosystem": "Catalonia",
+          "partner": "MODACC",
+          "text": "MODACC: open-access guidance for SME regulatory adaptation (Catalonia). The pilot addressed fashion and textile SMEs lacking the capacity to interpret regulatory texts, and worked with open-access guidance and data services. In its second iteration MODACC selected three legislative frameworks (Ecodesign for Sustainable Products Regulation, European Climate Law, Directive on Substantiation of Green Claims and Empowering Consumers) and organised three in-person workshops. Key result: the open-access document Unboxing Sustainable Fashion, published in Catalan and English on the MODACC website.",
+          "page": 46
+        },
+        {
+          "ecosystem": "Romania",
+          "partner": "TUIASI and REGINNOVA",
+          "text": "TUIASI/REGINNOVA: digital documentation of heritage-based fashion (Romania). Led by TUIASI and co-led by REGINNOVA, the pilot focuses on additive manufacturing and 3D printing for sustainable crafted capsule collections, working with Moldavian cultural heritage and traditional craft - motifs from traditional costumes, pottery, Easter eggs and Romanian artcraft. Replicable results include the hands-on workshop on 3D printing on flexible materials, the co-creation methodology uniting artisans, students, designers, engineers, SMEs and TUIASI Fab Labs, and heritage motifs as design inputs for 3D-printed accessories.",
+          "page": 46
+        },
+        {
+          "ecosystem": "Oulu",
+          "partner": "OAMK",
+          "text": "OAMK/Oulu: Open Connector and DPP-like storytelling (Oulu). The clearest example of direct platform testing in this strand. The central case is the Sun Wind performance and Open Connector test: a dancer's dress made of used coffee packaging after a traditional Finnish basket-weaving method, tested in the November 2025 Sun Wind performance at the Oulu Plenary Meeting with TouchDesigner visuals, a Microsoft Kinect LiDAR camera and a reactive LED wall. The video, a product page, a preview page and an OAMK CRAFT brand page were published on the Open Connector Platform.",
+          "page": 47
+        },
+        {
+          "ecosystem": "Denmark",
+          "partner": "VIA University College",
+          "text": "VIA: responsible technology use and material-first data (Denmark). The Danish pilot, led by VIA University College, shows how open platforms and data-driven services can be developed from situated craft practice rather than from technology alone. Across its three iterations, VIA worked with future scenarios, Generative AI, NFC tags, material-driven design, biometric testing, lab-based learning, analogue-digital material exploration and body diversity through body scanning and 3D design tools. Operational contributions named here include The Textile Thing from the Future, the AI Rocket and hands-on NFC-tag workshops for students and practitioners.",
+          "page": 48
+        }
+      ],
+      "transfers": [
+        {
+          "text": "Accessible guidance formats for SMEs. MODACC's work with regulatory guidance, impact measurement and sustainable business model resources shows how complex policy and sustainability frameworks can be translated into open-access materials. The transferable value lies less in the specific cases than in the format: a modular, accessible and updateable knowledge resource.",
+          "page": 49
+        },
+        {
+          "text": "DPP-like and product-information demonstrators as learning infrastructures. OAMK's Open Connector test with the Sun Wind dress showed how product pages, brand pages, perks, unique IDs, multimedia documentation, NFC interaction and storytelling combine in one workflow, letting SMEs experiment with product data before entering compliance-heavy DPP systems.",
+          "page": 49
+        },
+        {
+          "text": "A transferable workflow for digital garment development and virtual presentation. TUIASI/REGINNOVA's work with digitised heritage-based garments, digital garments, avatars and fabric simulations demonstrates how craft-based fashion can be translated into digital formats for co-creation, documentation, training and future virtual presentation; although some outputs remain prototype-based, the underlying method is replicable.",
+          "page": 49
+        },
+        {
+          "text": "Data-supported craft and material methods. VIA's NFC tags, AI Rocket, MDD4AT, Sensory Box, casein recipes and AI prompting for print patterns show how digital tools can support design decisions, material development and heritage-based experimentation, while OAMK's fish leather tanning and coffee-packaging upcycling show that circular innovation need not depend on high-end digital infrastructure.",
+          "page": 50
+        },
+        {
+          "text": "Learning and capacity-building formats. OAMK's workshop materials on printed electronics, gamification and TouchDesigner, TUIASI/REGINNOVA's training workshop on additive manufacturing and 3D printing on flexible materials, MODACC's workshop material on norms and technologies and VIA's MDD4AT, Textile Thing from the Future and empathic design approaches can all be adapted into micro-learning modules, professional training or open educational resources.",
+          "page": 50
+        },
+        {
+          "text": "Transferable knowledge about barriers and implementation conditions: OAMK's usability issues and wearable-electronics limits, MODACC's limited SME skills, funding and reluctance to change, VIA's tensions between digital tools and embodied craft knowledge, and TUIASI/REGINNOVA's need for specialised infrastructure, material testing and cultural attribution. These clarify what future adopters must plan for: technical support, facilitation, training, realistic resource levels, ethical attribution and long-term platform maintenance.",
+          "page": 50
+        },
+        {
+          "text": "The overall result is not a single technical product but a set of transferable building blocks: open-access guidance models, DPP-like demonstrator formats, digital garment workflows, material experimentation methods, low-threshold digital toolkits, workshop formats, training modules and principles for responsible technology use. Some are ready for direct replication as methods or formats; others need further development before wider transfer.",
+          "page": 50
+        }
+      ],
+      "replicate": [
+        {
+          "text": "Replication should begin with a concrete ecosystem need, and a transferable process should therefore begin with ecosystem mapping: who the actors are, what data they already have, what they struggle to document, which technologies they can realistically use, and what decisions the service should support. MODACC's follow-up adds: know your stakeholders and select the delivery format that creates real value rather than prioritising attendance KPIs alone.",
+          "page": 50
+        },
+        {
+          "text": "Open platforms should also be treated as social infrastructures, not only technical systems: across the pilots, platform-related work depended on facilitation, translation and trust-building.",
+          "page": 50
+        },
+        {
+          "text": "Tools should be low-threshold and modular: a company should be able to use one guide, one product page, one template, one NFC experiment, one workshop or one lab session without adopting a full platform ecosystem. The Technology Scan Report recommends SMEs start with one small experiment - an NFC tag for one product, a digital care page, a 3D-printed repair part, a virtual prototype or one AI-assisted product text.",
+          "page": 51
+        },
+        {
+          "text": "Platforms should be tested with real artefacts and real users. OAMK's case shows that limitations only became visible when the team uploaded video, created product and perk pages, published changes and worked with unique NFC IDs; real artefacts in the CCSI carry reused materials, craft techniques, cultural references and maker stories that ordinary product information fields cannot hold.",
+          "page": 51
+        },
+        {
+          "text": "Data should be connected to practical decisions and not collected for its own sake. SMEs should prioritise tools that allow data to be exported and reused through common file formats, so that product data, 3D files, images and customer information are not locked into one platform; interoperability is a condition for long-term autonomy and reduced platform dependency.",
+          "page": 51
+        },
+        {
+          "text": "Replication should preserve tacit and heritage knowledge in digital translation. Craft knowledge is embodied and context-dependent, so digital documentation should include images, video, interviews, annotations, process notes, cultural context, attribution and community validation - heritage motifs should not be transferred without local interpretation and collaboration with cultural custodians.",
+          "page": 51
+        },
+        {
+          "text": "Several barriers may hinder replication: limited time, staff, finance and digital skills in micro-companies; fragmented product and sustainability data; platform usability and immature backends; battery, washing and durability limits in advanced wearables; reluctance to change processes seen as costs; heritage digitalisation needing cultural attribution; and business model mismatch. Technology adoption should therefore begin with a business and product question rather than with the tool itself.",
+          "page": 51
+        }
+      ],
+      "figures": [],
+      "resources": [
+        {
+          "resourceId": "r019",
+          "title": "Additive Manufacturing and 3D printing for a sustainable crafted capsule collection",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r020",
+          "title": "From Tradition to Innovation by Integrating 3D printing and Sustainable Craft Development",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r021",
+          "title": "Traditional knowledge meets tomorrow's wardrobe for sustainability",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r022",
+          "title": "Combining Craft with Digital Technologies for Sustainability in Garment Design and Consumer Approaches",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r060",
+          "title": "Value Validation through Biometric Methods",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r061",
+          "title": "Reimagining Cultural Heritage Through Sustainable Approaches Using 3D Printing Technologies",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r062",
+          "title": "Can we train Future Artisans to bring Sustainable Solutions to Create Communities?",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r063",
+          "title": "The AI rocket - A Professional Approach to Generative AI",
+          "type": "Article",
+          "page": 52
+        },
+        {
+          "resourceId": "r068",
+          "title": "Data Case Book for the Sustainability Transition",
+          "type": "Report",
+          "page": 52
+        },
+        {
+          "resourceId": "r069",
+          "title": "Technology Scan Report",
+          "type": "Report",
+          "page": 52
+        },
+        {
+          "resourceId": "r076",
+          "title": "Open Connector Platform",
+          "type": "Digital Tool",
+          "page": 52
+        },
+        {
+          "resourceId": "r080",
+          "title": "Improving the quality of recycled PLA filament: Effects of extrusion speed and cooling conditions",
+          "type": "Conference Publication",
+          "page": 53
+        },
+        {
+          "resourceId": "r082",
+          "title": "Sustainable 3D-Printed Biocomposites: Effect of Cotton fabric Reinforcement on Flexural Properties",
+          "type": "Conference Publication",
+          "page": 53
+        },
+        {
+          "resourceId": "r083",
+          "title": "3D Print With No Regrets for Fashion and Crafts SMEs",
+          "type": "Article",
+          "page": 53
+        },
+        {
+          "resourceId": "r009",
+          "title": "Digital Transformation as a Catalyst for Change for Micro-Companies and SMEs",
+          "type": "Article",
+          "page": 53
+        },
+        {
+          "resourceId": "r024",
+          "title": "Bright Ideas: Sustainable LED Tech for Fashion and Performance",
+          "type": "Article",
+          "page": 53
+        },
+        {
+          "resourceId": "r026",
+          "title": "Digital Carriers - Putting NFC into Action to Explore and Unlock Value Creation Potential",
+          "type": "Article",
+          "page": 53
+        },
+        {
+          "resourceId": "r081",
+          "title": "Linking technological advances and cultural heritage: the case of CRAFT-IT4SD project",
+          "type": "Scientific Publication",
+          "page": 53
+        }
+      ]
+    },
+    {
+      "chapter": {
+        "number": 6,
+        "title": "Learning communities as inclusive structures for capacity building and skills integration",
+        "pages": [54, 65]
+      },
+      "toolArea": {
+        "id": "learning",
+        "name": "Learning communities"
+      },
+      "why": [
+        {
+          "text": "Strengthening skills and capabilities is a central objective of CRAFT-IT4SD and closely connected to all other strands, but the project's perspective extends beyond the delivery of training: skills development is approached not as an individual or institutional learning process but as a means of strengthening ecosystems and enabling collective responses to sustainability challenges. Building on a 360-degree CCSI-ecosystem approach (D7.3), the pilots are treated as holistic, long-term and relational dynamics whose actors draw on local (industrial) heritage, craft legacies and material knowledges, so that building capacity can revitalise heritage environments through crafts, cultural and material practices (living heritage). Because the CCSI are highly fragmented, with many actors operating in small organizations, temporary collaborations or informal networks, developing these capabilities becomes 'not only an educational challenge but also an ecosystem challenge'.",
+          "page": 54
+        },
+        {
+          "text": "Learning is understood as an ongoing, participatory and practice-based process embedded within existing networks and strengthened through continuous interaction: the objective is not to simply provide content and training but to cultivate self-sustaining learning communities that continue generating knowledge, collaborations and innovation beyond the lifetime of the project. The triple transition 'should not be something that happens to the cultural and creative sectors; it should be something they actively shape', so lifelong learning becomes a means of strengthening agency as much as the relevance of the sector. To translate localized learning into formats that can travel across organizational, regional and disciplinary boundaries, CRAFT-IT4SD adopts micro-credentials as a mechanism for structuring and recognising competencies acquired through project activities.",
+          "page": 55
+        }
+      ],
+      "cases": [
+        {
+          "ecosystem": null,
+          "partner": null,
+          "text": "The approach to developing learning communities and educational resources comprises a set of interconnected mechanisms that progressively transform localized knowledge into structured, transferable resources for knowledge and skills development across Europe's CCSI, conceptualized as a double-loop model through which knowledge is continuously generated, refined, consolidated and disseminated over the course of the project's three pilot iterations.",
+          "page": 55
+        },
+        {
+          "ecosystem": null,
+          "partner": null,
+          "text": "Central to the first tier was the creation of the CRAFT-IT4SD learning community, which served as the primary hub for collecting and disseminating project-generated knowledge and evolved into a dynamic archive documenting and continuously refining the knowledge generated throughout the project. The community, established at the beginning of the project, is structured around four thematic focus areas following the expert foci of the pilots: innovative business models, wardrobes for sustainability, empowering consumers, and crafts and emerging technologies. Rather than developing a dedicated platform from scratch, the project chose LinkedIn as the primary interaction space, complemented by a repository of learning resources hosted on the CRAFT-IT4SD website, which lowered barriers to participation by engaging stakeholders through an existing professional network. The communities remained intentionally open to students, practitioners, researchers, educators, SMEs and technology providers, and each was coordinated by a thematic moderator from the consortium supported by content creators and collaborators, with regular feedback and monitoring informing the continuous refinement of community structures, content and facilitation.",
+          "page": 57
+        },
+        {
+          "ecosystem": null,
+          "partner": null,
+          "text": "Training workshops formed the central bridge between local experimentation and the learning community, making emerging knowledge immediately accessible to local and European stakeholders through interactive, hands-on learning while generating the resources and insights that subsequently enriched the online community. Rather than following a predefined curriculum, each workshop evolved alongside the pilots, was conducted face-to-face, online or hybrid in the languages most appropriate for its audience, and was systematically documented in accordance with the project's ethical framework. These outputs fed directly into research publications, policy recommendations and the growing portfolio of open educational resources, so the workshops functioned as a recurring mechanism for capturing, validating and refining emerging project knowledge.",
+          "page": 58
+        },
+        {
+          "ecosystem": "Catalonia",
+          "partner": "MODACC",
+          "text": "Building on its expertise in sustainability regulation, Modacc engaged extensively with its local business ecosystem not only to share knowledge, but also to identify emerging needs, gather practical insights and refine its understanding through continuous dialogue; these localized learnings were subsequently translated into broadly applicable, practice-oriented learning resources tailored to the needs of European fashion and textile companies.",
+          "page": 58
+        },
+        {
+          "ecosystem": "Region Central Denmark",
+          "partner": "VIA University College",
+          "text": "During the first pilot iteration, VIA UC built on its expertise in NFC technologies and artificial intelligence by expanding workshops beyond its own institution and student body to engage local (micro-)companies, which broadened access to specialist knowledge and simultaneously enriched the project's evolving knowledge base through the exchange of practical perspectives and experiences.",
+          "page": 58
+        },
+        {
+          "ecosystem": null,
+          "partner": null,
+          "text": "The knowledge generated through the pilots, transversal work packages and the learning community interactions was synthesised with further relevant domain expertise and structured into micro-credential-based curricula that focus on discrete, competency-based learning units. All curricula were developed according to a common framework aligned with the European qualification levels, credit requirements and micro-credential guidelines, each micro-credential specifying its learning outcomes, expected workload (ECTS), qualification level, assessment approach, participation requirements and quality assurance measures. The interactive playbook (D6.3) captures the project's overarching methodologies, processes and lessons learned and serves as its primary vehicle for transferring methods, learning materials and accumulated experience to educators, practitioners and organisations seeking to establish similar learning ecosystems.",
+          "page": 59
+        }
+      ],
+      "transfers": [
+        {
+          "text": "The model provides a transferable blueprint for capturing locally generated knowledge and transforming it into structured learning resources that strengthen skills development and ecosystem collaboration, with each element also providing value independently. Its primary first-tier contribution is a formalised pathway through which knowledge generated during experimentation is systematically captured, processed and translated into resources that benefit a wider audience - particularly relevant in the CCSI, where learning emerges through experimentation, trial-and-error and tacit experience and, without deliberate documentation and translation, many insights remain local, informal and ultimately disappear. Knowledge generated through pilots is therefore not simply documented but immediately transformed into articles, workshop content and other learning resources intended for external use, changing how knowledge is captured: partners must organise and communicate insights in ways that are meaningful, accessible and transferable to others.",
+          "page": 59
+        },
+        {
+          "text": "By organising learning around four overarching themes, newly generated content is categorised, contextualised and connected to related resources from the outset, which significantly reduces the effort required to consolidate knowledge later while creating coherent learning pathways that can continue to grow. Beyond knowledge management, the first-tier loop creates the social infrastructure required for continuous learning, giving actors from across the fragmented European CCSI a shared space in which practitioners, educators, businesses and researchers actively contribute their perspectives and identify emerging competence needs, so that knowledge sharing becomes participatory rather than transactional. The close interaction between pilots, workshops and the learning community also establishes multiple opportunities for continuous validation and refinement: rather than viewing dissemination as the endpoint of innovation, it is embedded within an iterative learning process in which knowledge is continuously challenged, enriched and improved before being consolidated into more permanent educational resources.",
+          "page": 60
+        },
+        {
+          "text": "A particularly transferable outcome of the second-tier loop is the use of micro-credential-based curricula: by packaging competencies into modular learning units that can easily be updated, combined and adapted to different contexts, they recognise specific competencies relevant to emerging technological, sustainability and creative challenges rather than comprehensive qualifications, and can be adopted by higher education institutions, vocational education and training providers, SMEs and lifelong learning organisations. Closely related is the establishment of common educational principles and standards extending beyond individual learning materials: across all learning units theoretical foundations are combined with practical application through workshops, collaborative projects, prototyping, peer learning and real-world case studies, and the report holds this shared educational philosophy to be as valuable as the materials themselves, since it lets different ecosystem actors develop compatible offers while responding to local needs.",
+          "page": 61
+        }
+      ],
+      "replicate": [
+        {
+          "text": "From a replication perspective, the primary transferable element of this strand is not a specific training programme, educational platform or certification system, but the mechanisms that enable learning communities to emerge and evolve from CCSI ecosystems. Successful replication depends on creating the conditions for meaningful interaction, continuous skills development, collaborative knowledge creation and collective problem-solving, supported by relevant content, flexible recognition mechanisms and facilitation that responds to the evolving needs of the ecosystem.",
+          "page": 55
+        },
+        {
+          "text": "Perhaps the most important replication insight emerges where the two loops intersect: the Learning Community, the European Training Workshop Series and the pilot ecosystems continuously supplied experiences, stakeholder perspectives and feedback that informed the curricula and other educational resources, while draft learning materials, pedagogical approaches and competency frameworks were repeatedly tested and refined through pilot activities, workshops and stakeholder engagement before being consolidated. This continuous feedback loop transformed research findings and local experimentation into educational resources that were both technically robust and pedagogically validated, characterised by a high degree of practical relevance and applicability.",
+          "page": 60
+        },
+        {
+          "text": "A key strength of the approach is that it is layered onto existing innovation, research or other development activities without fundamentally changing how they operate, providing a complementary framework that systematically captures, structures and disseminates the knowledge emerging from them. This rests on the recognition that learning does not happen after innovation but is an inherent part of it, and that both innovation and learning are continuous rather than one-off processes: mechanisms for knowledge capture, reflection and dissemination were embedded directly in the piloting process, and designing for this duality and continuity is described as a critical replication lesson. Because these mechanisms complement rather than disrupt existing innovation processes, they can readily be integrated into a wide range of organisational and project contexts.",
+          "page": 61
+        },
+        {
+          "text": "Although learning naturally accompanies innovation, its systematic capture and translation does not happen automatically, particularly in the CCSI where knowledge is frequently generated through experimentation, tacit experience and situated interactions and can easily remain undocumented or become detached from its original context. CRAFT-IT4SD therefore integrated structured capture and knowledge-management mechanisms from the outset, establishing clear processes specifying why, how, when and by whom knowledge should be captured, validated and transferred into workshops, learning communities and educational resources, supported by a dedicated work package, a methodological playbook, regular coordination meetings and clearly assigned responsibilities. The lesson for replication is that knowledge capture should be treated as a core project process rather than a peripheral dissemination task.",
+          "page": 61
+        },
+        {
+          "text": "Balancing structure and flexibility required separating the management of the process from the content: partners retained full ownership over the knowledge generated within their thematic areas, while the mechanisms for documenting, sharing and refining that knowledge were standardised across the consortium. Responsibility for these mechanisms rested with the subject-matter experts themselves rather than being imposed through a top-down management structure - pilot and work package leaders also acted as moderators of the learning communities and as members of the Learning Ecosystem Teams - keeping the educational resources authentic to the underlying practice while fitting the project's overall learning architecture. This combination of decentralised content creation and centrally coordinated knowledge processes proved essential for maintaining both creativity and coherence.",
+          "page": 62
+        },
+        {
+          "text": "The double loop separates knowledge capture from knowledge formalization: the learning community and training workshops created an intermediate stage in which insights could be documented, discussed and refined without prematurely forcing them into rigid educational formats, and only insights validated through repeated application, stakeholder feedback and integration into the broader knowledge base were consolidated into structured resources such as micro-credentials, avoiding formalising knowledge too early while ensuring valuable insights are not lost. The existence of these channels also gave knowledge capture an immediate purpose - partners knew their insights would be discussed with peers, presented in workshops and transformed into resources for a wider audience - which increased motivation to document and improved quality. Taken together, the process resembles fishing with a large net before preparing the menu: cast widely so no valuable catch is missed, then sort, clean and combine the best ingredients into dishes suited to different audiences.",
+          "page": 62
+        },
+        {
+          "text": "The most important outcome of this development strand extends beyond the educational resources themselves: the establishment of learning communities capable of strengthening Europe's fragmented CCSI ecosystems, using knowledge exchange as a vehicle for building relationships, trust and long-term collaboration. The stated replication lesson is to build ecosystem communities around valuable content and shared learning rather than around networking or communication alone, since meaningful interaction emerges when participants have something relevant to discuss, question and jointly develop.",
+          "page": 62
+        },
+        {
+          "text": "Communities require deliberate cultivation, and the choice of platform mattered: rather than investing resources in developing a dedicated online platform, the project deliberately built on LinkedIn because the target community was already active there and the necessary functionalities for interaction, moderation and content sharing were readily available. Meeting participants where they already are significantly lowers barriers to engagement and allows resources to be invested in community development rather than technical infrastructure.",
+          "page": 62
+        },
+        {
+          "text": "Strong learning communities grow by activating existing ecosystems rather than creating entirely new ones: partners built on established relationships with local businesses, educational institutions, creative practitioners and other stakeholders, gradually expanding these networks through meaningful collaboration. TUIASI, in collaboration with the regional innovation cluster REGINOVA, is given as the example, actively identifying opportunities within its regional ecosystem and creating mutually beneficial activities that organically strengthened its local network of designers, artists, artisans and heritage actors while expanding the reach and depth of the wider CRAFT-IT4SD learning community - expanding and connecting communities that already existed rather than building one from scratch.",
+          "page": 63
+        },
+        {
+          "text": "Learning communities, whether online or offline, should be treated as active knowledge-processing spaces rather than one-way dissemination channels: their value stemmed not only from sharing project results but from creating opportunities for participants to question, expand and validate them, so the community contributed as much to improving the project's knowledge base as it benefited from it. VIA UC is cited as having successfully combined outward-facing knowledge sharing with inward-facing learning by continuously incorporating insights from companies and collaborators into its own learning activities and education programmes, which requires an open innovation mindset and the capacity to absorb and act upon external knowledge rather than merely communicate internally generated results.",
+          "page": 63
+        }
+      ],
+      "figures": [
+        {
+          "id": 12,
+          "caption": "Figure 12: CRAFT-IT4Sd Model for moving to local knowledge generation to learning ecosystems",
+          "page": 57,
+          "treatment": "svg"
+        }
+      ],
+      "resources": [
+        {
+          "resourceId": "r040",
+          "title": "Learning Ecosystems/Hubs report interim for Stakeholder validation",
+          "type": "Report",
+          "page": 64
+        },
+        {
+          "resourceId": "r041",
+          "title": "Learning ecosystems/Hubs report",
+          "type": "Report",
+          "page": 64
+        },
+        {
+          "resourceId": "r042",
+          "title": "Playbook of good practices for emerging skills in fashion and related CCSI",
+          "type": "Report",
+          "page": 64
+        },
+        {
+          "resourceId": "r043",
+          "title": "Initiating the CRAFT-IT4SD Learning Ecosystems",
+          "type": "Article",
+          "page": 64
+        },
+        {
+          "resourceId": "r044",
+          "title": "CRAFT-IT4SD launches Learning Community on LinkedIn",
+          "type": "Article",
+          "page": 64
+        },
+        {
+          "resourceId": "r045",
+          "title": "The CRAFT-IT4SD Ecosystem: From Experimental Learning to Structured Skills Creation",
+          "type": "Article",
+          "page": 64
+        },
+        {
+          "resourceId": "r046",
+          "title": "Skills and Learning Communities across Fashion and related CCSI",
+          "type": "Article",
+          "page": 64
+        },
+        {
+          "resourceId": "r047",
+          "title": "The CRAFT-IT4SD approach to micro-credentials",
+          "type": "Article",
+          "page": 64
+        },
+        {
+          "resourceId": "r048",
+          "title": "Future Proofing Creativity: Developing Green, Social, and Digital Competencies for the next Generation of Crafts and Creative Industries",
+          "type": "Article",
+          "page": 64
+        },
+        {
+          "resourceId": "r049",
+          "title": "Triple Transition in the Creative Economy: How Up- and Re-Skilling is Shaping Emerging Professions",
+          "type": "Article",
+          "page": 65
+        },
+        {
+          "resourceId": "r050",
+          "title": "Bridging the Skills Gap: Preparing Artists and Makers for a Sustainable, Inclusive, and Digital Future",
+          "type": "Article",
+          "page": 65
+        },
+        {
+          "resourceId": "r051",
+          "title": "The Role of Green, Social, and Digital Skills in Transforming the Creative and Cultural Sectors",
+          "type": "Article",
+          "page": 65
+        },
+        {
+          "resourceId": "r052",
+          "title": "Empowering the Future: Up- and Re-Skilling in Emerging Crafts and Creative Professions for the Triple Transition",
+          "type": "Article",
+          "page": 65
+        },
+        {
+          "resourceId": "r053",
+          "title": "How Receptive are Craftspeople and Designers to Adopting Digital Innovation for Sustainability?",
+          "type": "Article",
+          "page": 65
+        },
+        {
+          "resourceId": "r054",
+          "title": "Gamification in Learning: Turning Work into Play",
+          "type": "Article",
+          "page": 65
+        },
+        {
+          "resourceId": "r055",
+          "title": "From Fish to Wonder",
+          "type": "Learning Game",
+          "page": 65
+        }
+      ]
+    },
+    {
+      "chapter": {
+        "number": 7,
+        "title": "Heritage and Innovation as Continuity",
+        "pages": [66, 75]
+      },
+      "toolArea": {
+        "id": "heritage",
+        "name": "Heritage"
+      },
+      "why": [
+        {
+          "text": "Innovation is reframed as continuity as much as change: novelty emerges through the adaptation, recombination and reinterpretation of existing knowledge and practices rather than through creative destruction. CRAFT-IT4SD adopts the concept of living heritage - cultural resources that acquire meaning through continual use, adaptation and reinterpretation - as a source of innovation, while innovation in turn renews and reshapes heritage. Heritage, culture and craft are therefore productive resources enabling experimentation and renewal, not the antithesis of innovation.",
+          "page": 66
+        }
+      ],
+      "cases": [
+        {
+          "ecosystem": "Romania",
+          "partner": null,
+          "text": "Heritage & Innovation through Objects: heritage embodied in objects, where motifs, symbolism, forms, colours and decorative techniques are reinterpreted through contemporary design rather than reproduced. The Romanian pilot worked through three collections inspired by traditional costumes, Cucuteni pottery and the symbolic language of Bucovina's decorated Easter eggs, digitising motifs in CAD and testing them with additive manufacturing alongside hand stitching, manual cutting, leather embossing and textile assembly by local artisans.",
+          "page": 68
+        },
+        {
+          "ecosystem": "Denmark",
+          "partner": "VIA University College",
+          "text": "Heritage & Innovation through processes: inherited knowledge and production techniques treated as living resources that can be adapted to contemporary sustainability challenges. The Danish pilot revisited historical recipes and production methods for casein, a protein traditionally derived from milk, combining historical and documentary research with iterative experimentation to develop drapable biomaterials, which were then explored in shape experiments from a clothing design perspective.",
+          "page": 69
+        },
+        {
+          "ecosystem": "Finland",
+          "partner": null,
+          "text": "Heritage & Innovation through Communities: communities recognised as active co-creators of living heritage rather than only its custodians. The Finnish pilot centred on the Girjai performances and accompanying future dreaming workshops, drawing on Sami knowledge systems, storytelling traditions, joik and decolonial perspectives, with co-design by the artistic team and pilot partners and multilingual, inclusive facilitation linking artists, communities, students and cultural practitioners.",
+          "page": 70
+        }
+      ],
+      "transfers": [
+        {
+          "text": "The pilots show three pathways by which living heritage is mobilised as a source of innovation: in Objects, by translating the cultural expressions of heritage objects into contemporary products through design, digital technologies and iterative prototyping; in Practices, by adopting and expanding inherited technique knowledge through research, experimentation and application; in Communities, by participatory processes combining Indigenous knowledge, artistic practice and collective imagination.",
+          "page": 71
+        },
+        {
+          "text": "As with the other development strands, the specific activities undertaken within CRAFT-IT4SD must be distinguished from the broader principles that can be transferred to other contexts.",
+          "page": 71
+        },
+        {
+          "text": "The intention is not to replicate specific heritage assets, artistic practices or technological solutions: cultural heritage is inherently place-based and derives its value from the identities, histories and communities in which it is embedded, so standardising how heritage is used for innovation risks undermining the diversity and authenticity that make it valuable.",
+          "page": 71
+        },
+        {
+          "text": "The transferable element lies in the underlying methodology: regions can draw on their own locally significant objects, craft practices, knowledge systems and communities while following the same principles - identifying living heritage with innovation potential, analysing the cultural resources it embodies, reinterpreting it through contemporary design, experimentation or participatory processes, and evaluating outcomes from cultural, social, environmental and innovation perspectives.",
+          "page": 71
+        },
+        {
+          "text": "Revealing innovation potential in living heritage: a heritage lens expands the range of resources for innovation, engaging heritage communities in early exploratory stages, informing products that strengthen emotional attachment, cultural identity and longevity, and providing proven starting points for more sustainable materials and production methods; innovation is thereby understood as evolutionary rather than purely disruptive.",
+          "page": 72
+        },
+        {
+          "text": "Strengthening regional identity and cultural cohesion: rooting innovation in local cultural assets makes innovation develop from within communities rather than happen to them, and makes heritage a source of trust, belonging and collaboration, so innovations are more likely to be perceived as authentic and collectively owned.",
+          "page": 72
+        },
+        {
+          "text": "Supporting sustainability through continuity rather than replacement: living heritage is a repository of accumulated knowledge, practices and technologies, and many traditional practices declined because of changing economic and industrial conditions rather than lack of technical or environmental merit, so revisiting them with contemporary science and design can uncover overlooked low-impact alternatives.",
+          "page": 72
+        },
+        {
+          "text": "Taken together, the three application areas demonstrate that living heritage is not simply preserved through invention and innovation but continually renewed by it: reinterpreting cultural expressions, inherited knowledge and skills, and collective identities in an ethically responsible way lets culture instigate innovation while heritage remains relevant and adaptive.",
+          "page": 73
+        }
+      ],
+      "replicate": [
+        {
+          "text": "Ethical engagement is not an additional consideration but a prerequisite for working with living heritage: reinterpretation creates new value while respecting the cultural meanings, rights and agency of the originating communities, whereas cultural appropriation extracts cultural expressions without meaningful participation, recognition or reciprocal benefit.",
+          "page": 68
+        },
+        {
+          "text": "Step 1 of the generalisable pattern: identify forms of living heritage in close collaboration with local communities and actors, using the three application areas as orientation - tangible heritage objects or designs, traditional knowledge and practices, or communities and cultural identities.",
+          "page": 73
+        },
+        {
+          "text": "Step 2: understand what living heritage can contribute, through historical research, dialogue with heritage communities, documentation of practices or analysis of cultural expressions - the objective is not to extract heritage for innovation but to develop an informed understanding of how it can meaningfully guide sustainability-oriented innovation.",
+          "page": 73
+        },
+        {
+          "text": "Step 3: reinterpret and experiment - collaboratively reinterpreting living heritage through iterative experimentation in close dialogue with the relevant communities, guided by inclusivity, ethical responsibility and respect for cultural meanings, boundaries and potential tensions.",
+          "page": 73
+        },
+        {
+          "text": "Step 4: evaluate and refine outcomes - assessing not only technical feasibility and economic performance but cultural, social and environmental consequences, including whether the innovation is a respectful reinterpretation creating shared value or risks cultural appropriation, misrepresentation or extraction; attention to cultural representation, intellectual property, benefit sharing and the long-term vitality of living heritage.",
+          "page": 74
+        },
+        {
+          "text": "The individual methods within each step are not intended to be replicated directly; heritage, actors and technologies will differ between regions. What is transferable is the underlying logic: begin with locally meaningful heritage, uncover its innovation potential, reinterpret it for contemporary contexts, experiment with new applications, and evaluate outcomes from multiple perspectives.",
+          "page": 74
+        },
+        {
+          "text": "Working with living heritage requires a fundamentally different ethical perspective from many conventional innovation processes, because heritage remains embedded in communities, identities and ongoing practices; the Finnish lessons align with the CARE Principles for Indigenous Data Governance, and replication should be guided by respect, participation, reciprocity and shared value creation.",
+          "page": 74
+        }
+      ],
+      "figures": [
+        {
+          "id": 13,
+          "caption": "Figure 13: CRAFT-IT4SD Application Areas for Connecting Heritage & Innovation",
+          "page": 67,
+          "treatment": "svg"
+        },
+        {
+          "id": 14,
+          "caption": "Figure 14: History of Casein use (Source: VIA)",
+          "page": 70,
+          "treatment": "none"
+        }
+      ],
+      "resources": [
+        {
+          "resourceId": null,
+          "title": "D4.1 Playbook CCSI for sustainability",
+          "type": "Report",
+          "page": 75
+        },
+        {
+          "resourceId": "r016",
+          "title": "D4.2 Initial Report of the Pilots",
+          "type": "Report",
+          "page": 75
+        },
+        {
+          "resourceId": "r017",
+          "title": "D4.3 Interim Report of the Pilots",
+          "type": "Report",
+          "page": 75
+        },
+        {
+          "resourceId": "r018",
+          "title": "D4.5 Final Report of the Pilots",
+          "type": "Report",
+          "page": 75
+        },
+        {
+          "resourceId": null,
+          "title": "D2.2 Method Playbook (Final)",
+          "type": "Report",
+          "page": 75
+        },
+        {
+          "resourceId": null,
+          "title": "D8.1 Ethics Requirements",
+          "type": "Report",
+          "page": 75
+        },
+        {
+          "resourceId": "r027",
+          "title": "Traditional Mask-Insipired Sustianable Fashion Collection",
+          "type": "Article",
+          "page": 75
+        },
+        {
+          "resourceId": "r023",
+          "title": "Cultural Heritage as a Pathway to Developing Future Materials for Garments. Trial-And-Error in Material Experimentations.",
+          "type": "Article",
+          "page": 75
+        },
+        {
+          "resourceId": "r036",
+          "title": "Where Heritage Meets Innovation: CRAFT-IT4SD Pilots Crafting a Circular and Sustainable Future",
+          "type": "Article",
+          "page": 75
+        },
+        {
+          "resourceId": "r061",
+          "title": "Reimagining Cultural Heritage Through Sustainable Approaches Using 3D Printing Technologies",
+          "type": "Article",
+          "page": 75
+        },
+        {
+          "resourceId": "r066",
+          "title": "Reviving Authentic Crafts with Additive Manufacturing",
+          "type": "Article",
+          "page": 75
+        }
+      ]
+    }
+  ],
+  "factors": {
+    "dimensions": [
+      {
+        "id": "technological",
+        "name": "Technological",
+        "page": 76,
+        "framing": "Table 9: Key Factors influencing Technological Development within CCSI Ecosystems",
+        "cards": [
+          {
+            "factor": "Technology-heritage compatibility",
+            "opportunity": "Technology complements heritage practices; enhanced relevance and visibility.",
+            "risk": "Technology replaces heritage practices; loss of authenticity.",
+            "table": "Table 9",
+            "page": 76
+          },
+          {
+            "factor": "Stakeholder attitude",
+            "opportunity": "Openness to experimentation and learning.",
+            "risk": "Resistance to change.",
+            "table": "Table 9",
+            "page": 76
+          },
+          {
+            "factor": "Inclusivity",
+            "opportunity": "Open access enables broader participation.",
+            "risk": "Missing access or financial resources (SMEs).",
+            "table": "Table 9",
+            "page": 76
+          },
+          {
+            "factor": "Usability",
+            "opportunity": "Craft practices guide technology development.",
+            "risk": "Technologies are imposed and misaligned with real needs.",
+            "table": "Table 9",
+            "page": 76
+          },
+          {
+            "factor": "Control",
+            "opportunity": "Transparent governance and use of data.",
+            "risk": "Unclear ownership, appropriation risks, concentration of control.",
+            "table": "Table 9",
+            "page": 76
+          },
+          {
+            "factor": "Impact visibility",
+            "opportunity": "Uptake and scaling through evidence.",
+            "risk": "Difficulty measuring or communicating benefits slows adoption.",
+            "table": "Table 9",
+            "page": 76
+          }
+        ]
+      },
+      {
+        "id": "commercial",
+        "name": "Commercial",
+        "page": 77,
+        "framing": "Table 10: Key Factors influencing Sustainable Business Development within CCSI Ecosystems",
+        "cards": [
+          {
+            "factor": "Redefining value & growth",
+            "opportunity": "Adoption of alternative value understandings (e.g. sufficiency, longevity) enables new models; heritage as inspiration for sustainable development.",
+            "risk": "Reliance on traditional growth models limits sustainable innovation.",
+            "table": "Table 10",
+            "page": 77
+          },
+          {
+            "factor": "Viability",
+            "opportunity": "Uptake through demonstrated success cases.",
+            "risk": "Lack of proof of concept; unclear economic viability.",
+            "table": "Table 10",
+            "page": 77
+          },
+          {
+            "factor": "Scaling",
+            "opportunity": "Alternative scaling approaches (networks, replication, local models).",
+            "risk": "Volume-based scaling undermines sustainability.",
+            "table": "Table 10",
+            "page": 77
+          },
+          {
+            "factor": "System thinking",
+            "opportunity": "Holistic/system thinking enables integrated, circular models.",
+            "risk": "Fragmented understanding of value chains limits innovation.",
+            "table": "Table 10",
+            "page": 77
+          },
+          {
+            "factor": "Digital business models",
+            "opportunity": "Digitalization as enabler of new markets, efficiencies and models; experimentation and adoption via shared knowledge and guidance.",
+            "risk": "Lack of knowledge or sub-optimal digital adoption.",
+            "table": "Table 10",
+            "page": 77
+          },
+          {
+            "factor": "Networks & new actors",
+            "opportunity": "Strong networks and new generations drive renewal and innovation.",
+            "risk": "Weak collaboration; limited newcomers.",
+            "table": "Table 10",
+            "page": 77
+          }
+        ]
+      },
+      {
+        "id": "ecological",
+        "name": "Ecological",
+        "page": 78,
+        "framing": "Table 11: Key Factors influencing Ecological Responsibility within CCSI Ecosystems",
+        "cards": [
+          {
+            "factor": "Policy & regulation",
+            "opportunity": "Supportive and well-applied policies accelerate change.",
+            "risk": "Weak, unclear, or poorly implemented policies hinder transition.",
+            "table": "Table 11",
+            "page": 78
+          },
+          {
+            "factor": "Governance & responsibility",
+            "opportunity": "Clear responsibilities enable coordinated action.",
+            "risk": "Unclear roles create inaction and fragmentation.",
+            "table": "Table 11",
+            "page": 78
+          },
+          {
+            "factor": "Local regional governance",
+            "opportunity": "Strong local governance enables context-specific solutions.",
+            "risk": "Centralized or weak local structures limit adaptation.",
+            "table": "Table 11",
+            "page": 78
+          },
+          {
+            "factor": "Sustainability knowledge & risk perception",
+            "opportunity": "Awareness and capacity-building unlock action.",
+            "risk": "Lack of knowledge and perceived risks slow adoption.",
+            "table": "Table 11",
+            "page": 78
+          },
+          {
+            "factor": "Circularity scope",
+            "opportunity": "Broader regenerative approaches enable long-term sustainability.",
+            "risk": "Narrow focus on circularity limits systemic impact.",
+            "table": "Table 11",
+            "page": 78
+          },
+          {
+            "factor": "Clusters & ecosystems",
+            "opportunity": "Cluster-based approaches enable shared resources and faster transition.",
+            "risk": "Weak collaboration slows innovation and scaling.",
+            "table": "Table 11",
+            "page": 78
+          }
+        ]
+      },
+      {
+        "id": "societal",
+        "name": "Societal",
+        "page": 79,
+        "framing": "Table 12: Key Factors influencing Social Responsibility within CCSI Ecosystems",
+        "cards": [
+          {
+            "factor": "Community strength",
+            "opportunity": "Resilience and shared value due to strong community anchoring.",
+            "risk": "Fragmentation and low ownership due to weak local engagement and actor tie, undermining collaboration, access to resources, local strategizing and incentive structures that support cohesion.",
+            "table": "Table 12",
+            "page": 79
+          },
+          {
+            "factor": "Preservation-innovation-balance",
+            "opportunity": "Balanced approach keeps heritage dynamic and relevant.",
+            "risk": "Overemphasis on preservation prevents evolution.",
+            "table": "Table 12",
+            "page": 79
+          },
+          {
+            "factor": "Ownership & access",
+            "opportunity": "Inclusive or shared models enable wider engagement.",
+            "risk": "Exclusive ownership limits participation and benefits.",
+            "table": "Table 12",
+            "page": 79
+          },
+          {
+            "factor": "Cultural differences",
+            "opportunity": "Inclusivity and exchange through respectful and ethical engagement.",
+            "risk": "Ignoring social norm differences hinder collaboration.",
+            "table": "Table 12",
+            "page": 79
+          },
+          {
+            "factor": "Knowledge sharing",
+            "opportunity": "Active sharing accelerates peer learning and replication.",
+            "risk": "Lack of platforms limits diffusion of practices.",
+            "table": "Table 12",
+            "page": 79
+          },
+          {
+            "factor": "Role of SMEs and micro actors",
+            "opportunity": "Empowered small actors drive local development and cohesion.",
+            "risk": "Under-support limits their societal contribution.",
+            "table": "Table 12",
+            "page": 79
+          }
+        ]
+      }
+    ]
+  },
+  "pathway": {
+    "intro": {
+      "text": "Each ecosystem is different - local cultural heritage, creative traditions, institutional frameworks, business structures, technological capacities, consumer behaviours, and sustainability priorities vary from one territory to another. For this reason, CRAFT-IT4SD's replication is as stated understood as a process of adaptation, learning, and co-creation: each ecosystem will be encouraged to interpret the methodology in its own way and to develop responses that are meaningful and feasible within its specific context.",
+      "page": 80
+    },
+    "steps": [
+      {
+        "name": "Replication Pathway foundation",
+        "text": "D4.4 lays the foundation through strand analysis and resource-selection; this will be followed by an operational and interactive playbook-version to guide interested ecosystem actors through the approaches and principles applied within CRAFT-IT4SD.",
+        "page": 80,
+        "href": null
+      },
+      {
+        "name": "Self-assessment tool",
+        "text": "designed to help each ecosystem understand its current position, strengths, needs, and readiness for replication. This first step provides a common starting point and helps each territory identify which parts of the CRAFT-IT4SD methodology are most relevant for its own development.",
+        "page": 80,
+        "href": null
+      },
+      {
+        "name": "Digital resource platform",
+        "text": "a repository of the project materials, tools, methods, examples, and resources reported in D4.4, allowing ecosystems to access practical guidance, methodological resources, and selected outputs generated throughout the project to support their own replication journey.",
+        "page": 80,
+        "href": null
+      },
+      {
+        "name": "Become part of the CRAFT-IT4SD Meta-Ecosystem",
+        "text": "joining the replication means entering a wider European community of Cultural and Creative ecosystems interested in craft, sustainability, digital innovation, circularity, and future-oriented creative practices.",
+        "page": 80,
+        "href": null
+      }
+    ],
+    "metaEcosystem": {
+      "benefits": [
+        {
+          "text": "Visibility at European level: participating ecosystems are included in a dedicated map of engaged ecosystems, showcasing the emerging CRAFT-IT4SD Meta-Ecosystem across Europe and making visible the territories, organizations, and creative communities interested in advancing sustainability-driven innovation.",
+          "page": 81
+        },
+        {
+          "text": "Connection with other creative ecosystems: participants connect with other European actors facing similar challenges and opportunities, creating a space for exchange, inspiration, and potential collaboration among ecosystems working on the green transition of the Cultural and Creative Sectors and Industries.",
+          "page": 81
+        },
+        {
+          "text": "Access to the CRAFT-IT4SD Replication Pathway and resources: participating ecosystems are invited to engage with the self-assessment tool, the interactive playbook, and the digital resource platform, supporting each ecosystem in identifying its own starting point, exploring relevant strands of the methodology, and adapting the project's learnings to its local reality.",
+          "page": 81
+        },
+        {
+          "text": "Opportunity to be part of the CRAFT-IT4SD Exhibition - \"Crafting Futures\", taking place in Oulu, Finland, from 27 to 29 October 2026, a European platform to showcase practices, approaches, and visions linked to craft, sustainability, innovation, and digital transformation.",
+          "page": 81
+        },
+        {
+          "text": "Recognition through the CRAFT-IT4SD Seal: ecosystems engaging with the replication process are part of the Meta-Ecosystem through a Seal of Recognition, acknowledging their participation and commitment, and acting as a visible sign of connection with the project and a broader European community committed to sustainable creative transformation.",
+          "page": 81
+        }
+      ],
+      "map": null,
+      "seal": "CRAFT-IT4SD Seal of Recognition",
+      "exhibition": "Crafting Futures, Oulu, Finland, 27 to 29 October 2026"
+    }
+  }
+}

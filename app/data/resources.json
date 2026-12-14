@@ -1,0 +1,2279 @@
+[
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-05",
+    "description": "Maps and describes current business fashion business models and future business aspirations across businesses in Denmark, Finland, Romania and Spain with a specific focus on sufficiency-based business models.",
+    "id": "r001",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/05/CRAFT-IT4SD_D5.1-Current-state-of-business-models.pdf",
+    "name": "Mapping and descriptions of current business models in selected pilot sites  (D5.1)",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Consultants",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07",
+    "description": "Insights from climate impact assessments (life-cycle-analysis) of four sustainability-oriented business models from the CRAFTIT4SD pilot sites.",
+    "id": "r002",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/07/D5.2_Climate-impact-assessment.pdf",
+    "name": "Climate impact assessment of current business models in the pilot sites",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Consultants",
+    "topics": [
+      "business.b",
+      "business.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06",
+    "description": "Illustrates the development and assessment of new business model concepts to support a sustainable climate transition in the fashion sector and beyond.",
+    "id": "r003",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2026/06/5.3_New-business-models-that-can-support-sustainable-climate-transition.pdf",
+    "name": "New business models that can support sustainable climate transition",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Consultants",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-03-25",
+    "description": "Introduces the concept, promises, and limitations of sufficiency-based business models.",
+    "id": "r004",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/future-development-aspirations-and-alternatives-in-sustainable-fashion-business-models/",
+    "name": "Future Development Aspirations and Alternatives in Sustainable Fashion",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, researchers",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-05-23",
+    "description": "Empirical analysis of the market environment for sustainable fashion business models.",
+    "id": "r005",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/the-market-environment-of-sustainable-fashion-business-models/",
+    "name": "The Market Environment of Sustainable Fashion Business Models",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "legislation"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Consultants",
+    "topics": [
+      "business.a",
+      "legislation.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-08-20",
+    "description": "Insights on how (end-)consumers can be brought on board with the sustainability transition and empowered to consume more sustainably.",
+    "id": "r006",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/enabling-sufficiency-based-consumption-in-fashion/",
+    "name": "Enabling Sufficiency-Based Consumption in Fashion",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Consumer Organizations",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-09-16",
+    "description": "Provides climate impact insights and key considerations based on the analysis of several established sustainability-oriented business models in textile and fashion.",
+    "id": "r007",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/analysing-the-climate-impacts-of-sme-fashion-business-models/",
+    "name": "Analysing the Climate Impacts of SME Fashion Business Models",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Consultants",
+    "topics": [
+      "business.b",
+      "business.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-11-10",
+    "description": "Discusses the role of digital technologies in enhancing sustainability in the fashion and textile industry.",
+    "id": "r008",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/new-business-models-and-pathways-for-sustainable-fashion-in-the-digital-era/",
+    "name": "New business models and pathways for sustainable fashion in the digital era",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "digital"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Technology Providers",
+    "topics": [
+      "business.a",
+      "digital.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-08-27",
+    "description": "Explores how smaller companies can turn digitalization into an opportunity for innovative change.",
+    "id": "r009",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/digital-transformation-as-a-catalyst-of-change-for-micro-companies-and-smes/",
+    "name": "Digital Transformation as a Catalyst for Change for Micro-Companies and SMEs",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Technology Providers",
+    "topics": [
+      "digital.b",
+      "digital.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Adapted in CRAFT-IT4SD (T2)",
+    "date": null,
+    "description": "Gamification-based tool for future-oriented visioning and ideation for motivation, idea development, and communication about sustainable development.  \r\n\r\nAdapted by replacing and adding textile-domain-specific elements to make application more accessible, relevant, and actionable.",
+    "id": "r010",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "The (Textile) Thing from the Future",
+    "stage": "early",
+    "status": "Unpublished Resource",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "Designers, business leaders. craft-people, researchers, students",
+    "type": "Workshop / Training Material"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "Material for teaching the fundamentals of NFC technology and guiding hands-on experimentation and customer interaction.",
+    "id": "r011",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "The Value Creation Potential of NFC",
+    "stage": "early",
+    "status": "Unpublished Resource",
+    "strands": [
+      "business",
+      "digital"
+    ],
+    "targetGroups": "Designers, business leaders. craft-people, researchers, students",
+    "type": "Workshop / Training Material"
+  },
+  {
+    "category": "Adapted in CRAFT-IT4SD (T2)",
+    "date": "2025-12-16",
+    "description": "Framework for facilitating design processes with a material-first perspective. Tested with various participants within CRAFT-IT4SD representing both industry and education. The feedback  contributed to evaluating and adjusting the model to its current form.",
+    "id": "r012",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://webpagefilestorage.blob.core.windows.net/webpagefilecontainer/MDD4AT%20Milestone%20Report.%202025.12.16.pdf",
+    "name": "Material Driven Design for Apparel & Textiles Framework",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "Designers, business leaders. craft-people, researchers, students",
+    "topics": [
+      "business.a",
+      "learning.b"
+    ],
+    "type": "Framework / Method"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "Custom-developed instrument that enables the assessment of tactile and emotional responses to textile materials without the influence of visual cues.",
+    "id": "r013",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Sensorial Box for Material-based User Experience Research",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Designers, business leaders. Researchers",
+    "type": "Framework / Method"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-03",
+    "description": "The guiding principles and directions underpinning CRAFT-IT4SD, including approaches to experimentation, resource analysis, and design thinking.",
+    "id": "r014",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/03/CRAFT-IT4SD_Method-Playbook_Final_August-30-2024_revised.pdf",
+    "name": "CRAFT-IT4SD Project Method Playbook (Initial)",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "Project coordinators, researchers",
+    "topics": [
+      "business.b",
+      "learning.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-02",
+    "description": "The initial design and planned activities of the pilot projects, documenting the ideas and planned activities that informed the pilots' effectual development.",
+    "id": "r015",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/02/CRAFT-IT4SD_Deliverable-4.1_Playbook-CCSI-for-Sustainability.pdf",
+    "name": "Operational Handbook for pilots and pilot ecosystems",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "Project coordinators, researchers",
+    "topics": [
+      "business.b",
+      "learning.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07",
+    "description": "Insights into the first pilot iteration, detailing their activities, formats, participating stakeholders, and key take aways.",
+    "id": "r016",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/07/D4.2_Initial-report-of-the-pilots.pdf",
+    "name": "Initial Report of the CRAFT-IT4SD Pilot Activities (Iteration 1)",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "Project coordinators, researchers, designers, craft-people, business leaders, policy makers",
+    "topics": [
+      "business.b",
+      "learning.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06",
+    "description": "Insights into the second pilot iteration, detailing their activities, formats, participating stakeholders, and key take aways.",
+    "id": "r017",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2026/06/D4.3_Interim-report-of-the-pilots.pdf",
+    "name": "Interim Report of the CRAFT-IT4SD Pilot Activities (Iteration 2)",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "Project coordinators, researchers, designers, craft-people, business leaders, policy makers",
+    "topics": [
+      "business.b",
+      "learning.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "Insights into the third pilot iteration while reflecting on the cumulative experiences of all pilot iterations, detailing their activities, formats, participating stakeholders, and key lessons learned.",
+    "id": "r018",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Final Report of the CRAFT-IT4SD Pilot Activities (Iteration 3)",
+    "stage": "advanced",
+    "status": "Soon-to-be-published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "Project coordinators, researchers, designers, craft-people, business leaders, policy makers",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-10",
+    "description": "Showcasing effectual value creation in the form of developing a capsule collection by combining tradition, sustainability, and technology.",
+    "id": "r019",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/additive-manufacturing-and-3d-printing-for-a-sustainable-crafted-capsule-collection/",
+    "name": "Additive Manufacturing and 3D printing for a sustainable crafted capsule collection",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "heritage"
+    ],
+    "targetGroups": "Designers, business leaders. researchers",
+    "topics": [
+      "digital.a",
+      "heritage.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-09-30",
+    "description": "Illustrates the intersection of heritage, sustainability, and innovation in the textile and fashion sector, illustrating how these dimensions can converge through the application of 3D printing technologies.",
+    "id": "r020",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/from-tradition-to-innovation-by-integrating-3d-printing-and-sustainable-craft-development/",
+    "name": "From Tradition to Innovation by Integrating 3D printing and Sustainable Craft Development",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "Designers, business leaders. researchers",
+    "topics": [
+      "heritage.a",
+      "digital.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-10",
+    "description": "Showcasing effectual value creation in the form of  circular textile design using fish leather, recycled fishing nets, and printed electronics.",
+    "id": "r021",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/traditional-knowledge-meets-tomorrows-wardrobe-for-sustainability/",
+    "name": "Traditional knowledge meets tomorrow’s wardrobe for sustainability",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "business"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "heritage.a",
+      "business.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-10",
+    "description": "Showcasing effectual value creation with micro-companies, combining hands-on experimentation with different materials, techniques, and technologies, consumer engagement, and heritage revitalization.",
+    "id": "r022",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/",
+    "name": "Combining Craft with Digital Technologies for Sustainability in Garment Design and Consumer Approaches",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "heritage"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "digital.a",
+      "heritage.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-03",
+    "description": "Exploring cultural heritage as a foundation for contemporary material innovation based on two cases: the use of casein at the Danish pilot site (VIA University College) and the use of fish skin at the Finnish pilot site (Oulu University of Applied Sciences), illustrating how trial-and-error experimentation can transform traditional knowledge into new material applications.",
+    "id": "r023",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/cultural-heritage-as-a-pathway-to-developing-future-materials-for-garments-trial-and-error-in-material-experimentations/",
+    "name": "Cultural Heritage as a Pathway to Developing Future Materials for Garments. Trial-And-Error in Material Experimentations.",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "heritage"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "heritage.a",
+      "heritage.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-10-28",
+    "description": "Showcasing effectual value creation by integrating LED technology in garment design and exploring how sustainable LED solutions, combined with open-source tools and accessible design practices, can empower SMEs to innovate, express, and connect through light.",
+    "id": "r024",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/bright-ideas-sustainable-led-tech-for-fashion-and-performance/",
+    "name": "Bright Ideas: Sustainable LED Tech for Fashion and Performance",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "digital.a",
+      "business.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-09-02",
+    "description": "Showcasing the effectual use of coffee packaging waste as an upcycled material in costume design.",
+    "id": "r025",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/brewing-creativity-coffees-role-in-fashion-and-textile-sustainability/",
+    "name": "Brewing Creativity: Coffee’s Role in Fashion and Textile Sustainability",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "heritage"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "business.a",
+      "heritage.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-08-06",
+    "description": "Using workshops to introduce students and businesses to NFC technologies and reflects on the lessons learned.",
+    "id": "r026",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/digital-carriers-putting-nfc-into-action-to-explore-and-unlock-value-creation-potentials/",
+    "name": "Digital Carriers – Putting NFC into Action to Explore and Unlock Value Creation Potential",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "learning"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "digital.a",
+      "learning.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-10",
+    "description": "The article outlines the development process of a fashion collection combining aspects of cultural heritage, novel technologies, and sustainability.",
+    "id": "r027",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/traditional-mask-inspired-sustainable-fashion-collection/",
+    "name": "Traditional Mask-Insipired Sustianable Fashion Collection",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "Designers, business leaders, researchers",
+    "topics": [
+      "heritage.a",
+      "digital.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "To understand and showcase how companies can respond to regulatory developments, this document provides insights into the current state of adoption of sustainable business models in Catalonia.\r\n\r\nThis document provides an overview of existing business models archetypes and gives visibility to companies that have successfully implemented them.",
+    "id": "r028",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://media.timtul.com/media/web_modacc/Catalan%20Fashion%20SBM%20Directory_20260526115607.pdf",
+    "name": "Catalonian Fashion Companies with Sustainable Business Models",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business",
+      "legislation"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers",
+    "topics": [
+      "business.a",
+      "legislation.b"
+    ],
+    "type": "Guide / Manual"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-02-25",
+    "description": "A detailed guide published by Modacc based on their work in supporting micro-companies in responding and leveraging regulation. \r\n\r\nThe guide focused on three key EU regulations: Ecodesign, Decarbonization, and Green Claims. It explains their content and implications in detail and provides step-by-step instructions for how companies can address them. The guide also offers an overview of relevant tools to conduct impact and performance measurement and guidelines for how to use them.",
+    "id": "r029",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/craft-it4sd-supports-smes-with-new-eu-fashion-regulation-guide-developed-by-modacc/",
+    "name": "Unboxing Sustainable Fashion",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "legislation"
+    ],
+    "targetGroups": "Business Leaders, Consultants",
+    "topics": [
+      "legislation.b",
+      "legislation.a"
+    ],
+    "type": "Guide / Manual"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-10",
+    "description": "The article describes Modacc’s process for turning legislation into a strategic opportunity and enhancing ecosystem readiness.",
+    "id": "r030",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/guiding-the-adaptation-of-micro-companies-and-smes-to-the-new-legal-sustainable-and-digital-framework-in-the-textile-and-fashion-sector/",
+    "name": "Guiding the Adaption of Micro-Companies and SMEs to the new Legal, Sustainable, and Digital Framework in the Textile and Fashion Sector",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "legislation"
+    ],
+    "targetGroups": "Business Leaders, Consultants",
+    "topics": [
+      "legislation.b",
+      "legislation.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-12-09",
+    "description": "This article explores what moving from compliance to integration really means, and why it can become one of the most transformative investments for companies navigating the EU’s sustainability landscape.",
+    "id": "r031",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/from-compliance-to-integration-value-creation-through-legislation-adoption/",
+    "name": "From Compliance to Integration: Value Creation through Legislation Adoption",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "legislation",
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Consultants",
+    "topics": [
+      "legislation.b",
+      "business.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-04-16",
+    "description": "This article discusses how evolving EU sustainability regulations are reshaping the fashion industry.",
+    "id": "r032",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/fashion-industry-under-the-legislative-loop/",
+    "name": "Fashion Industry under the Legislative Loop",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "legislation"
+    ],
+    "targetGroups": "Business Leaders, Researchers, Consultants",
+    "topics": [
+      "legislation.a",
+      "legislation.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-06-25",
+    "description": "This article explains the why and how of certification and labelling in the fashion industry.",
+    "id": "r033",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/on-the-spotlight-the-role-of-certification-and-labelling-in-sustainable-fashion/",
+    "name": "On the Spotlight: The Role of Certification and Labelling in Sustainable Fashion",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "legislation",
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Consultants",
+    "topics": [
+      "legislation.a",
+      "business.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-08-27",
+    "description": "This article addresses the question of how smaller companies can turn digitalization into an opportunity for innovative change.",
+    "id": "r034",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/digital-transformation-as-a-catalyst-of-change-for-micro-companies-and-smes/",
+    "name": "Digital Transformation as a Catalyst of Change for Micro Companies and SMEs",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital"
+    ],
+    "targetGroups": "Business Leaders, Consultants",
+    "topics": [
+      "digital.b",
+      "digital.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-10-14",
+    "description": "This article provides guidelines for integrating data into SMEs.",
+    "id": "r035",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/optimizing-your-sustainable-business-model-by-using-data-analytics-a-short-guide-for-smes/",
+    "name": "Optimizing your Sustainable Business Model by Using Data Analytics: A Short Guide for SMES",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Researchers, Consultants",
+    "topics": [
+      "digital.b",
+      "business.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-02-03",
+    "description": "This article provides an overview of CRAFT-IT4SD´s second iteration pilot activities, including those focused on legislation.",
+    "id": "r036",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/1561-2/",
+    "name": "Where Heritage Meets Innovation: CRAFT-IT4SD Pilots Crafting a Circular and Sustainable Future",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "business"
+    ],
+    "targetGroups": "Business Leaders, Policy Makers, Cluster Managers, Project Coordinators, Designers, Craft-People",
+    "topics": [
+      "heritage.a",
+      "business.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-02-17",
+    "description": "The article outlines Moddacc’s approach to capacity building via workshops and specialized training",
+    "id": "r037",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/the-catalan-fashion-cluster-drives-sustainability-with-the-training-series-from-challenge-to-opportunity/",
+    "name": "MODACC, The Catalan fashion cluster drives sustainability with the training series «From challenge to opportunity»",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "legislation"
+    ],
+    "targetGroups": "Cluster Managers, Consultants, Project Coordinators",
+    "topics": [
+      "learning.b",
+      "legislation.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07",
+    "description": "The report provides policy recommendations based on an analysis of existing policy papers, CRAFT-IT4SD findings, and interactions with sister projects and initiatives.",
+    "id": "r038",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "target-groups",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/07/D1.5_Initial-policy-recommendations.pdf",
+    "name": "D1.5 Initial Policy Recommendations (Updated version upcoming)",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "legislation",
+      "ethics"
+    ],
+    "targetGroups": "Policy Makers",
+    "topics": [
+      "legislation.a",
+      "ethics.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "Technology Fair organized by Modacc to help connect fashion and textile companies with technology providers.",
+    "id": "r039",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Tecnomoda 360: a new event to rethink the future of fashion through technology and sustainability",
+    "stage": "developing",
+    "status": "Unpublished Resource",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "Project Coordinators, Cluster Managers",
+    "type": "Other"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-03",
+    "description": "The planning of activities aimed at developing learning communities and materials.",
+    "id": "r040",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/03/CRAFT-IT4SD-WP6-DEL-6.1_28-Feb-2025_V2.pdf",
+    "name": "Learning Ecosystems/Hubs report interim for Stakeholder validation",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "learning.b"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "The processes and outcomes of the CRAFT-IT4SD learning community and –ecosystem activities",
+    "id": "r041",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Learning ecosystems/Hubs report",
+    "stage": "advanced",
+    "status": "Soon-to-be-published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r042",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Playbook of good practices for emerging skills in fashion and related CCSI",
+    "stage": "developing",
+    "status": "Soon-to-be-published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-04-09",
+    "description": "Outline of CRAFT-IT4SD's approach to developing learning ecosystems.",
+    "id": "r043",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/initiating-the-craft-it4sd-learning-ecosystems/",
+    "name": "Initiating the CRAFT-IT4SD Learning Ecosystems",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "learning.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-03-24",
+    "description": "The use of the CRAFT-IT4SD LinkedIn learning community to provide content and facilitate discussions.",
+    "id": "r044",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/craft-it4sd-launches-learning-community-on-linkedin/",
+    "name": "CRAFT-IT4SD launches Learning Community on LinkedIn",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "digital.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-05-25",
+    "description": "Illustrates CRAFT-IT4SD's model to transitioning from local experimentation and learning communities to cross-regional collaborations and capacity building.",
+    "id": "r045",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/the-craft-it4sd-ecosystem-from-experimental-learning-to-structured-skills-creation/",
+    "name": "The CRAFT-IT4SD Ecosystem: From Experimental Learning to Structured Skills Creation",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "learning.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-10",
+    "description": "Overview of CRAFT-IT4SD's approach to fostering learning across the CCSI. It outlines its three-legged framework cantered around building a learning community, organizing training workshops, and the development of learning pathways and micro-credentials.",
+    "id": "r046",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/skills-and-learning-communities-across-fashion-and-related-ccsi/",
+    "name": "Skills and Learning Communities across Fashion and related CCSI",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "learning.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-04-09",
+    "description": "Micro-credentials as a utilized tool to develop skills and learning communities.",
+    "id": "r047",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/the-craft-it4sd-approach-to-micro-credentials/",
+    "name": "The CRAFT-IT4SD approach to micro-credentials",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "learning.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-12-18",
+    "description": "The increasing relevance for lifelong, modular, and collabroative learning models and emerging relevant compentenices for CCSI.",
+    "id": "r048",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/future-proofing-creativity-developing-green-social-and-digital-competencies-for-the-next-generation-of-crafts-and-creative-industries/",
+    "name": "Future Proofing Creativity: Developing Green, Social, and Digital Competencies for the next Generation of Crafts and Creative Industries",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "learning.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-11-05",
+    "description": "How practitioner profiles within the CCSI are rapidly changing and the importance of up- and re-skilling to in that context.",
+    "id": "r049",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/triple-transition-in-the-creative-economy-how-up-and-re-skilling-is-shaping-emerging-professions/",
+    "name": "Triple Transition in the Creative Economy: How Up- and Re-Skilling is Shaping Emerging Professions",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "learning.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-09-09",
+    "description": "CRAFT-IT4SD's ecosystem approach to support knowledge sharing and learning by doing/ experimenting.",
+    "id": "r050",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/bridging-the-skills-gap-preparing-artists-and-makers-for-a-sustainable-inclusive-and-digital-future/",
+    "name": "Bridging the Skills Gap: Preparing Artists and Makers for a Sustainable, Inclusive, and Digital Future",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "learning.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07-29",
+    "description": "Different skill categories within the CCSI and the need for systemic interconnectedness.",
+    "id": "r051",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/the-role-of-green-social-and-digital-skills-in-transforming-the-creative-and-cultural-sectors/",
+    "name": "The Role of Green, Social, and Digital Skills in Transforming the Creative and Cultural Sectors",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "ethics"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "ethics.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-05-05",
+    "description": "CRAFT-IT4SD's model for building learning ecosystems to boost the triple transition.",
+    "id": "r052",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/empowering-the-future-up-and-re-skilling-in-emerging-crafts-and-creative-professions-for-the-triple-transition/",
+    "name": "Empowering the Future: Up- and Re-Skilling in Emerging Crafts and Creative Professions for the Triple Transition",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "learning.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-11-12",
+    "description": "Learning experiences derived from a focus group conducted with students, designers and 3D printing practitioners who collaborated on a fashion collection integrating additive manufacturing technology.",
+    "id": "r053",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/how-receptive-are-craftspeople-and-designers-to-adopting-digital-innovation-for-sustainability/",
+    "name": "How Receptive are Craftspeople and Designers to Adopting Digital Innovation for Sustainability?",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "learning.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07-15",
+    "description": "Gamification as a tool for creating engaging, hands-on learning experiences, using a game developed within CRAFT-IT4SD on fish-skin tanning as an illustrative example.",
+    "id": "r054",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/gamification-in-learning-turning-work-into-play/",
+    "name": "Gamification in Learning: Turning Work into Play",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "learning.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "CRAFT-IT4SD game about the process of tanning fish skin to illustrate how gamification can help convey cultural heritage in an engaging, informative, and accessible way.",
+    "id": "r055",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "kind": "Playable game",
+    "link": "https://oamkmetaverse.com/CRAFT-IT4SD/Pilot1/Build/index.html",
+    "name": "From Fish to Wonder",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "heritage.b",
+      "learning.a"
+    ],
+    "type": "Software / Digital Tool"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-06-04",
+    "description": "Video of TUASI's participation at the 2026 Romanian Fashion week, showcasing their collection which integrates heritage and technology",
+    "id": "r056",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "kind": "Video",
+    "link": "https://youtu.be/_0wTJWOWozE",
+    "name": "Romanian Fashion Week 2026 runway",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "heritage.a",
+      "digital.a"
+    ],
+    "type": "Other"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-12-09",
+    "description": "OAMK role and perspective on CRAFT-IT4SD",
+    "id": "r057",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "kind": "Video",
+    "link": "https://youtu.be/eedCAT3E8gE",
+    "name": "Liisa Ronkainen on the future of CRAFT-IT4SD - Oulu 2025",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "business.b"
+    ],
+    "type": "Other"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-12-17",
+    "description": "The 5 R´s of sustainability and it´s connection to CRAFT-IT4SD",
+    "id": "r058",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/lets-focus-on-the-slow-fashion-movement-embracing-the-5-rs-of-sustainability/",
+    "name": "Let´s focus on the slow fashion movement movement: Embracing the 5 R´s of sustainability",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "ethics"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "ethics.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-12-01",
+    "description": "The \"invisible\" activities behind craftsmanship and their relevance for innovation",
+    "id": "r059",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/tales-from-the-backstage-of-craft-making-making-invisible-work-visible-for-textile-craft-innovation/",
+    "name": "Tales from the Backstage of Craft Making: Surfacing Invisible Work for Textile Craft Innovation",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "ethics"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "heritage.b",
+      "ethics.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-09-23",
+    "description": "How consumers interact with materials, NFC tags, and a printed guides, capturing visual attention and behavioral responses in real time. This approach provides valuable insights into how customers perceive and engage with crafted textile products and digitalized communication.",
+    "id": "r060",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/how-do-customers-engage-with-crafted-textile-products-and-nfc-technology/",
+    "name": "Value Validation through Biometric Methods",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.b",
+      "business.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-08-12",
+    "description": "Features and principles behind combining heritage and technology in fashion",
+    "id": "r061",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/reimagining-cultural-heritage-through-sustainable-approaches-using-3d-printing-technologies/",
+    "name": "Reimagining Cultural Heritage Through Sustainable Approaches Using 3D Printing Technologies",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "heritage.a",
+      "digital.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-06-09",
+    "description": "How new technologies can be fused with traditional craft as a model for the future.",
+    "id": "r062",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/can-we-train-future-artisans-to-bring-sustainable-solutions-to-creative-communities/",
+    "name": "Can we train Future Artisans to bring Sustainable Solutions to Create Communities?",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "heritage"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "heritage.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-06-03",
+    "description": "The why and how of facilitting generative AI workshops for students and micro companies as professional tool in design processes",
+    "id": "r063",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/the-ai-rocket-a-professional-approach-to-generative-ai/",
+    "name": "The AI rocket - A Professional Approach to Generative AI",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "learning.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-04-30",
+    "description": "Understanding slow fashion and its role for sustainability, as well as the role of craft and upcycling.",
+    "id": "r064",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/from-fish-leather-to-capsule-closets-the-future-of-fashion-in-a-warming-world/",
+    "name": "From Fish Leather to Capsule Closets: The Future of Fashion in a Warming World",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "heritage"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "heritage.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-04-01",
+    "description": "Using \"The Thing from the Future\" as a gamification tool to enable visioning",
+    "id": "r065",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/exploring-the-future-through-craft-culture-and-technology-with-the-thing-from-the-future/",
+    "name": "Exploring the Future through Craft, Culture, and Technology with the Thing from the Future",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "ethics"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.a",
+      "ethics.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r066",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Reviving Authentic Crafts with Additive Manufacturing",
+    "stage": null,
+    "status": "",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "",
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07",
+    "description": "Ecosystem mapping of the CRAFT-IT4SD pilot ecosystems as a way to operationalize an ecosystems approach to promoting transition.",
+    "id": "r067",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/07/D7.3_CRAFT-IT4SD_Playbook-for-Ecosystems-as-enabler-for-the-sustainable-transition-of-CCSI_V1.0.pdf",
+    "name": "Playbook for Ecosystems as Enabler for the Sustainability Transition of CCSI",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.b",
+      "learning.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-07",
+    "description": "Presents and Evaluates  selected data platforms and tools for SMEs in fashion, design and craftsmanship, explores how data-driven approaches can support the green transition, identifies key\r\nchallenges and opportunities associated with adoption",
+    "id": "r068",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://craft-it4sd.eu/wp-content/uploads/2025/07/D3.1_Uses-of-Data-Case-Book-for-the-Sustainable-Transformation-Driven-by-the-CCSI.pdf",
+    "name": "Data Case Book for the Sustainability Transition",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.b",
+      "business.b"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r069",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Technology Scan Report",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r070",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Playbook of good practices for emerging skills in fashion and related CCSI",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r071",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Communication, dissemination and exploitation Strategy (final)",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r072",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Policy and recommendations final",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r073",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Roadmap report for CCSI sustainable transitions and platform highlights",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r074",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Report on Communication and dissemination activities",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "Adapted in CRAFT-IT4SD (T2)",
+    "date": null,
+    "description": "Software for audio-reactive and motion-tracked visuals used to digitally support art performances.",
+    "id": "r075",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://derivative.ca",
+    "name": "TouchDesigner",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "digital.b"
+    ],
+    "type": "Software / Digital Tool"
+  },
+  {
+    "category": "Adapted in CRAFT-IT4SD (T2)",
+    "date": null,
+    "description": "Open platform that connects designers, manufacturers and consumers, serving as a product information hub. In addition, perks can be created to create additional value and content for clothing and craft items. The platform takes advantage of physical Near Field Communication (NFC) tags.",
+    "id": "r076",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://portal.open-connector.com",
+    "name": "Open Connector Platform",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.b",
+      "digital.a"
+    ],
+    "type": "Software / Digital Tool"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": "2023-06-26",
+    "description": "This matrix provides an overview of the main policy initiatives impacting the textile and fashion industry. The GFA Policy Matrix: EU is regularly updated.",
+    "id": "r077",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://globalfashionagenda.org/resource/eu-policy-matrix/",
+    "name": "GFA Policy Matrix",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "legislation"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "legislation.a",
+      "legislation.b"
+    ],
+    "type": "Guide / Manual/ Directory"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": "2025-09-16",
+    "description": "Mapping of good circulatity practices in the apparel and footwear industry",
+    "id": "r078",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://globalfashionagenda.org/resource/apparel-and-footwear-circularity-map/",
+    "name": "Circularity Map",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Framework / Method"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025",
+    "description": "This study explores how sufficiency-oriented circular business models can help drive the sustainability transition in the textile industry by reducing consumption and promoting more responsible resource use. Based on interviews with 13 European micro and small enterprises, it highlights how locally rooted business models empower consumers and foster collaborative, bottom-up approaches to creating environmental and societal value.",
+    "id": "r079",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://cris.vtt.fi/en/publications/supporting-user-resource-stewardship-with-sufficiency-based-circu/",
+    "name": "Exploring Sufficiency Approaches in Fashion Companies: Supporting Consumer Resource Stewardship in a Circular Economy",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026-01-12",
+    "description": "The study investigates how adjusting these parameters can improve filament uniformity, addressing the challenges posed by the rapid growth of 3D printing activities and the subsequent increase in plastic waste. The results provide valuable insights for professionals looking to enhance the quality of recycled PLA filament in small-scale recycling setups, contributing to more sustainable and efficient 3D printing practices.",
+    "id": "r080",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://www.springerprofessional.de/en/improving-the-quality-of-recycled-pla-filament-effects-of-extrus/51936056",
+    "name": "Improving the quality of recycled PLA filament: Effects of extrusion speed and cooling conditions",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "business.a"
+    ],
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026",
+    "description": "The study demonstrated a feasible methodology for integrating heritage-based inspiration with digital fabrication to generate contemporary, sustainable fashion concepts. Through 3D printing and additive manufacturing, the collection demonstrated how technology can transform fashion, making it more sustainable, expressive, and connected to cultural roots.",
+    "id": "r081",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://reference-global.com/download/chapter/9788368412086/10.2478/9788368412086-030.pdf",
+    "name": "Linking technological advances and cultural heritage: the case of CRAFT-IT4SD project",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "heritage.a",
+      "digital.a"
+    ],
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2026",
+    "description": "This study investigates the potential of cotton fabric-reinforced polylactic acid (PLA) composites, fabricated via desktop fused deposition modelling (FDM), to enhance flexural performance and enable the production of functional, load-bearing parts using biodegradable materials. The findings support the feasibility of producing stiffer, stronger, and more durable components within\r\na biodegradable materials system, offering a practical route toward sustainable, function-oriented additive\r\nmanufacturing.",
+    "id": "r082",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://reference-global.com/download/chapter/9788368412086/10.2478/9788368412086-022.pdf",
+    "name": "Sustainable 3D-Printed Biocomposites: Effect of Cotton fabric Reinforcement on Flexural Properties",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "business.a"
+    ],
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2025-12-22",
+    "description": "Short \"no-regrets\" guide for SMEs on technology piloting with 3D printing as example",
+    "id": "r083",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://reginnova.org/2025/12/22/3d-print-with-no-regrets-for-fashion-and-crafts-smes/",
+    "name": "3D Print With No Regrets for Fashion and Crafts SMEs",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "business.a"
+    ],
+    "type": "Guide / Manual/ Directory"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": "2024",
+    "description": "This white paper explores the challenges and opportunities of applying circular economy principles in business and showcases examples of VTT’s work on sustainable circular solutions that benefit companies and the broader society.",
+    "id": "r084",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://cris.vtt.fi/en/publications/sustainable-circular-business-rethinking-and-disrupting-linear-va/",
+    "name": "Sustainable circular business - rethinking and disrupting linear value creation",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "This paper develops a conceptual framework that offers an alternative account of craft-based organizing in the creative industries.",
+    "id": "r085",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": "https://www.ucviden.dk/en/publications/organized-meshwork-the-reconceptualization-of-craft-based-organiz/",
+    "name": "Organized meshwork: the (re)conceptualization of craft-based organizing in creative industries",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "",
+    "id": "r086",
+    "impact": [],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Making craft work: The role of background organizing for continuity and renewal in textile craftmanship",
+    "stage": null,
+    "status": "Soon-to-be-published",
+    "strands": [],
+    "targetGroups": "",
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "The report advocates the adoption of the\r\ncircular economy, and provides an array of case examples, a solid framework, and a few\r\nguiding principles for doing so.",
+    "id": "r087",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://content.ellenmacarthurfoundation.org/m/27265af68f11ef30/original/Towards-the-circular-economy-Vol-1.pdf",
+    "name": "TOWARDS THE CIRCULAR ECONOMY\r\nEconomic and business rationale\r\nfor an accelerated transition",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "legislation"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "legislation.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "The book is a collection of ready-to-implement tools to structure and manage the challenges and exploit opportunities of sustainability\r\ninnovations and transitions.",
+    "id": "r088",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://drive.google.com/file/d/1KiGr_ZtRCeuuAQbPAFeZkJRkOE-4Fl6W/view",
+    "name": "Climate KIC - Visual toolbox for system innovation",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.b",
+      "learning.a"
+    ],
+    "type": "Toolkit / Template"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "Programm from the fashion brand Levi teaching basic clothing repair and customization skills—from altering a hem to sewing a custom patch— students and community members will help extend the life of their favorite garments while conserving natural resources.",
+    "id": "r089",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://wearlongerproject.discoveryeducation.com/?utm_source=de_marketing&utm_medium=press_release&utm_campaign=2026_q1_cep_levis",
+    "name": "The Levi’s® Wear Longer Project",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "learning",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "learning.b",
+      "business.a"
+    ],
+    "type": "Workshop / Training Material"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "Analysis-based directory for sustainable consumption in the outdoor apparel sector to help consumers make more informed purchasing decisions and encourages the principle of \"buy better, consume less.\"",
+    "id": "r090",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://bettertrail.com/sustainability/brands",
+    "name": "Better Trail Outdoor Brand Sustainability Directory",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "digital.b"
+    ],
+    "type": "Guide / Manual/ Directory"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "Analysis-based directory for sustainable consumption in the fashion sector to help consumers make more informed purchasing decisions.",
+    "id": "r091",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://directory.goodonyou.eco",
+    "name": "Good On You Fashion Brand Sustainability Directory",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "digital.b"
+    ],
+    "type": "Guide / Manual/ Directory"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": "2026-04-30",
+    "description": "Article about strategizing toward the circular economy",
+    "id": "r092",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://www.iese.edu/insight/articles/circular-economy-business-europe/",
+    "name": "The circular economy: Are you ready?",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "business",
+      "legislation"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "legislation.a"
+    ],
+    "type": "Article/ Post"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "Recuring reports on sustainability-related transparency among large fashion brands.",
+    "id": "r093",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://www.fashionrevolution.org/fashion-transparency-index/",
+    "name": "Fashion Revolution Transparency Index",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "ethics",
+      "legislation"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "ethics.a",
+      "legislation.a"
+    ],
+    "type": "Guide / Manual/ Directory"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": null,
+    "description": "The study discusses the innovation enhancing potential of certain regulatory approaches as well as factors that often reduce\r\nincentives to innovate.",
+    "id": "r094",
+    "impact": [
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "http://web.archive.org/web/20260829052208id_/https://ec.europa.eu/futurium/en/system/files/ged/39-how_can_eu_legislation_enable_and-or_disable_innovation.pdf",
+    "name": "How Can EU Legislation Enable\r\nand/or Disable Innovation",
+    "stage": "early",
+    "status": "Published",
+    "strands": [
+      "legislation"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "legislation.b",
+      "legislation.a"
+    ],
+    "type": "Deliverable / Report"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": "2025-05-06",
+    "description": "A digital environment providing access to sustainability tools, workflows, datasets, templates, communication resources and practical guidance. The HUB is reinforced by the GreenCCircle Academy, which supports competence development and sustainability training, as well as by the Living Labs methodologies that enable co-creation, experimentation and collaborative learning across different territorial and sectoral contexts.",
+    "id": "r095",
+    "impact": [
+      "participant",
+      "system"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://hub.greenccircle.eu",
+    "name": "GreenCCIrcle Hub",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "learning"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.b",
+      "learning.a"
+    ],
+    "type": "Software / Digital Tool"
+  },
+  {
+    "category": "External Reference (T3)",
+    "date": "2026-06",
+    "description": "The GreenCCircle Business Model presents a sustainability-oriented approach to business modelling that CCIs can adapt to their own organisations, projects and value creation processes. Drawing upon the methodologies, resources and\r\ndecision-support framework developed through the GreenCCircle Hub, the model provides a practical structure to help cultural organisations integrate environmental sustainability into strategic planning while strengthening their social, cultural and economic contribution.",
+    "id": "r096",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://hub.greenccircle.eu/wp-content/uploads/2026/06/GCC_D4.2-Business-Plan_v1.pdf",
+    "name": "GREENCCIRCLE\r\nBUSINESS MODEL AND\r\nBUSINESS PLAN",
+    "stage": "developing",
+    "status": "Published",
+    "strands": [
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "business.a",
+      "business.b"
+    ],
+    "type": "Guide / Manual/ Directory"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "This study proposes and validates a low-cost, fully 3D-printable perpendicular (pull-off) method for measuring the adhesion of FDM-printed polymers on textile substrates, as an alternative to T-peel tests adapted from adhesive-bond standards. Tested with PLA, PETG and TPU on woven cotton (n = 8 per polymer), the method produced complete, repeatable datasets and clearly ranked adhesion (TPU > PLA > PETG), whereas T-peel was often invalidated by premature textile rupture. Microscopy links bond strength to polymer penetration and mechanical interlocking, offering practical guidance for durable printed-on-textile hybrids.",
+    "id": "r097",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": "https://www.mdpi.com/2673-7248/6/2/54",
+    "name": "A Fully 3D-Printable Pull-Off Fixture for Adhesion Testing of FDM Prints on Textile Substrates",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "heritage",
+      "digital"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "heritage.a",
+      "digital.a"
+    ],
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "Ready-to-print files for a three-part threaded, self-aligning clamping fixture (support body, indexing plate, cap) and a 15 mm circular dolly, enabling any lab or maker space with an FDM printer and a universal testing machine to run perpendicular adhesion tests on printed-on-textile samples. Self-supporting geometry (no support structures needed); printable in PLA for routine use, with PETG or ABS recommended for repeated or high-load use.",
+    "id": "r098",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "kind": "Printable files",
+    "link": "https://www.mdpi.com/article/10.3390/textiles6020054/s1",
+    "name": "3D-Printable Pull-Off Fixture and Dolly for Polymer–Textile Adhesion Testing (printable files)",
+    "stage": "advanced",
+    "status": "Published",
+    "strands": [
+      "digital",
+      "business"
+    ],
+    "targetGroups": "",
+    "topics": [
+      "digital.a",
+      "business.a"
+    ],
+    "type": "Scientific Publication"
+  },
+  {
+    "category": "Created in CRAFT-IT4SD (T1)",
+    "date": null,
+    "description": "This study investigates how FDM-printed PLA circular patterns (small vs. large circles, aligned vs. staggered) affect the tensile behaviour of lightweight polyester tulle. Tensile tests (adapted ISO 1421) in warp and weft directions show that all printed geometries increase maximum force and strength compared to unprinted tulle while reducing elongation; small circles offer the best balance between strength and flexibility, whereas large aligned circles create stress concentrations and premature failure. The findings provide design principles for localised reinforcement of delicate fabrics in fashion, technical, wearable, and medical textiles.",
+    "id": "r099",
+    "impact": [
+      "participant"
+    ],
+    "impactSource": "spreadsheet",
+    "link": null,
+    "name": "Influence of 3D-printed circular patterns on the tensile properties of tulle fabric",
+    "stage": "advanced",
+    "status": "Soon-to-be-published",
+    "strands": [
+      "digital"
+    ],
+    "targetGroups": "",
+    "type": "Scientific Publication"
+  }
+]

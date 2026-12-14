@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- handles -->
+  <circle cx="82" cy="190" r="24" fill="none" stroke="#23699f" stroke-width="10"/>
+  <circle cx="158" cy="190" r="24" fill="none" stroke="#23699f" stroke-width="10"/>
+  <path d="M98 166 L120 132" fill="none" stroke="#23699f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M142 166 L120 132" fill="none" stroke="#23699f" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- blades -->
+  <path d="M114.8 129 L141.8 86.8 L162 60 L148.6 90.8 L125.2 135 Z" fill="#0b1c2d"/>
+  <path d="M125.2 129 L98.2 86.8 L78 60 L91.4 90.8 L114.8 135 Z" fill="#0b1c2d"/>
+
+  <!-- pivot screw -->
+  <circle cx="120" cy="132" r="9" fill="#d9b13b"/>
+  <circle cx="120" cy="132" r="3" fill="#0b1c2d"/>
+</svg>

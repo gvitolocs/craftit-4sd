@@ -1,0 +1,253 @@
+/* The stitched map's own materials (Change CF-C066, on the site look since CF-C071): the sea, the land, the cut-paper
+   patches, their stitches and their threads, as classes over the defs the shell carries (app/assets/map/textures.svg).
+   Nothing here moves — all motion is the GSAP run's, so this sheet holds stills only.
+
+   The owner's palette is mirrored by hand, as css/map.css mirrors its tokens, because other changes edit those sheets
+   at the same time. Only the three colours this sheet paints with are mirrored: the five strand colours are not
+   tokens here, since app/data/strands.json is their source and app/js/map/app.js writes the one a patch needs into
+   --strand-color on the element. Flat by rule: no gradient, no glass, no shadow, and a square corner on the cut. */
+:root {
+  --cf-blue: #4f94d1; /* the site blue, which is the sea */
+  --cf-ink: #1d1d1b; /* the ink the cut, the thread and the type are drawn in */
+  --cf-paper: #ededed; /* the paper the land and the patches are cut from */
+}
+
+/* Headlines (CF-C071): N27, uppercase, weight 800, tight tracking, and large — 80 px on an h1 and 59 px on an h2 at
+   desktop, the rail's headings a size its 340 px column can hold. */
+.map-page h1,
+.map-page h2,
+.map-page h3 {
+  font-family: N27, Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.map-page h1 {
+  font-size: clamp(40px, 6.6vw, 80px);
+}
+.map-page h2 {
+  font-size: clamp(30px, 4.9vw, 59px);
+}
+
+/* The water and the paper it sits on: the sea is the site blue, the land is paper, both flat. */
+.sea {
+  fill: var(--cf-blue);
+}
+.land {
+  fill: var(--cf-paper);
+}
+.land-edge {
+  fill: none;
+  stroke: var(--cf-ink);
+  stroke-opacity: 0.4;
+  stroke-width: 0.6px;
+  stroke-linejoin: miter;
+}
+
+/* A patch is a piece of paper cut and laid on the land, in the strand's own colour, which app.js writes into
+   --strand-color on the element; ink when the data names no strand, since ink reads on the paper and on the sea
+   alike. Flat: the cut needs no shadow under it.
+
+   The cut carries an ink edge, because a strand colour can be the sea's own colour: app/data/strands.json gives
+   `legislation` #4F94D1 and the sea is #4f94d1, so Catalonia — whose first strand is legislation — was a blue square
+   on blue water. Ink is the edge that holds on both grounds: 4.8 to 1 against the sea and 13 to 1 against the paper
+   land, where a paper edge would reach only 2.7 to 1 against the sea and vanish on the land. */
+.patch {
+  fill: var(--strand-color, var(--cf-ink));
+  stroke: var(--cf-ink);
+  stroke-width: 1.5;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.patch.pilot {
+  rx: 0;
+  ry: 0;
+}
+.patch.replication {
+  rx: 50%;
+  ry: 50%;
+}
+.patch:focus-visible {
+  outline: 2px solid var(--cf-ink);
+  outline-offset: 3px;
+}
+
+/* The stitch round the rim, drawn as a dashed line rather than a border. Ink, so the same thread reads on the paper
+   land and on the strand colour it runs over. */
+.stitch {
+  fill: none;
+  stroke: var(--cf-ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+  stroke-linecap: round;
+}
+
+/* Selected: the stitch thickens and the cut's ink edge thickens with it. Stroke width only — the GSAP run lifts the
+   patch, nothing here moves it. app.js writes aria-pressed on the group the patch, the stitch and the
+   letter are cut into, and the stitch runs beside the shape rather than inside it, so both rules start there.
+   A thumb gets no hover, so this edge is the only word the map can say back after a tap, which is why it is double
+   the plain edge rather than a step off it. */
+.patch-group[aria-pressed="true"] .patch {
+  stroke-width: 3;
+}
+.patch-group[aria-pressed="true"] .stitch {
+  stroke-width: 2.4;
+}
+
+/* The letter or number cut into the patch, from the entry's `marker`. Ink rather than white: heritage yellow and
+   learning orange are lighter than the type would have to hold against. */
+.patch-label {
+  fill: var(--cf-ink);
+  font-family: N27, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* A paper label: flat paper, a square ink edge, for the legend line. */
+.tag {
+  display: inline-block;
+  padding: 3px 8px 4px;
+  border: 1px solid var(--cf-ink);
+  background: var(--cf-paper);
+  color: var(--cf-ink);
+  font-family: N27, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tag.legend {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* The group headings are headlines, not labels, so the tag's box comes back off them. */
+.tag.group {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+/* One strand's thread from the place that offers it to the place that wants it: the strand's own colour over a paper
+   casing, so a Legislation thread — strands.json gives it #4F94D1, the sea's own colour — still reads where it crosses
+   the water.
+
+   The casing is a band of paper under the line rather than a second stroke of it: app/js/map/app.js cuts one
+   <path class="thread"> per thread and there is no second element to lay the paper on first, so the band is built by
+   four zero-blur paper drop-shadows of the painted line, pushed out one band's width along each axis and chained. The
+   chain dilates the shape square, the dashes get the band and the gaps stay open, and the coloured line stays on top.
+   No blur and no offset, so this is a cut edge and not a shadow. The lengths are CSS px because a filter's are, not map
+   units: 2 px is the ~3 units the stroke carries at a desktop frame, and the phone block below keeps that proportion. */
+.thread {
+  fill: none;
+  stroke: var(--thread-color, var(--cf-ink));
+  stroke-width: 4; /* was 2 */
+  stroke-linecap: round;
+  stroke-dasharray: 6 4;
+  filter: drop-shadow(2px 0 0 var(--cf-paper)) drop-shadow(-2px 0 0 var(--cf-paper))
+    drop-shadow(0 2px 0 var(--cf-paper)) drop-shadow(0 -2px 0 var(--cf-paper));
+}
+
+/* The needle glyph that draws the thread. */
+.needle {
+  fill: var(--cf-ink);
+}
+
+/* The hit area: a transparent square over the patch, and the only thing on the group the pointer may take. The shell
+   writes a 46-unit rect on the point; this rule grows it with a transform on that rect's own box, so the target
+   reaches thumb size around a marker that stays 22 units and this sheet never has to know where any patch stands.
+
+   A transform and not the transparent stroke this sheet used to reach out with: a stroke is paint, not box, so the
+   element's own measured box stayed the 46-unit rect — 16 CSS px on a phone, where 44 was asked for. The scaled rect
+   is both the box and the hit region, so the two can no longer disagree.
+
+   76 units is the size for a pointer; 138 is the size for a thumb and the most the map can carry. The closest pair
+   the map can still tell apart is Euskadi and Catalonia, 72.9 units across in app/data/ecosystems.json, and a box
+   reaching 69 units each way leaves both their centres to themselves. Skåne and Central Denmark are 40 units apart,
+   so no square that reaches 44 CSS px can cover one of them without also covering the other's centre: their boxes
+   overlap and Central Denmark, appended after Skåne, takes the tap where they cross. Both stay reachable from the
+   list, whose .eco-row is 44 px high, and the whole SVG is aria-hidden, so the map states nothing on its own. */
+.patch-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.65); /* 46 units to 76: 44 CSS px from a frame 579 px wide up */
+}
+
+/* A phone scales the 1000-unit map to a frame 341 px wide at 375 px of screen, so 76 units is a 26 px target: the hit
+   box goes to 138 units, which measures 47 CSS px there and 45 at 360 px. Under about 353 px of screen the bands leave
+   the frame less than 319 px and even 138 falls below 44 — the projection, not this sheet, is what sets the limit.
+   The same scale is what the other strokes are read at, and at 1.2 and 2 units they were under one CSS px and simply
+   not there: the cut, the stitch and the thread are thickened with it. The letter cannot reach 16 px at this scale
+   either — 16 CSS px is 47 units, twice the patch it is cut into, and it would collide with its neighbour's — so the
+   map keeps its shapes and the list below keeps the letters, which names every place in full anyway. */
+@media (max-width: 760px) {
+  .patch-hit {
+    transform: scale(3); /* 46 units to 138: 44 CSS px from a frame 319 px wide up */
+  }
+  .patch {
+    stroke-width: 3; /* 1 CSS px at a 341 px frame */
+  }
+  .stitch {
+    stroke-width: 2.4; /* 0.8 CSS px */
+  }
+  .thread {
+    stroke-width: 10; /* was 5; 3.4 CSS px */
+    /* 1 px is ~3 units at a 341 px frame, the casing the desktop rule cuts. */
+    filter: drop-shadow(1px 0 0 var(--cf-paper)) drop-shadow(-1px 0 0 var(--cf-paper))
+      drop-shadow(0 1px 0 var(--cf-paper)) drop-shadow(0 -1px 0 var(--cf-paper));
+  }
+  .patch-label {
+    display: none;
+  }
+  /* The selected edge is all the map can say back to a thumb, so it keeps clear of the plain edges above. */
+  .patch-group[aria-pressed="true"] .patch,
+  .patch-group[aria-pressed="true"] .stitch {
+    stroke-width: 5; /* 1.7 CSS px */
+  }
+}
+
+/* The cut itself, not the thumb target, is what was too small: app/js/map/app.js writes a 22-unit rect and a 22-unit
+   circle on the point, which measures 7.5 CSS px in the 341 px frame a 375 px phone leaves the map — a chip a reader
+   cannot pick out, and the reason Catalonia's blue-on-blue cut was reported missing. The marker goes to 66 units,
+   22.5 CSS px here, by scaling the shape and the stitch together about their own centres; the 138-unit hit box above
+   keeps its scale, since the 47 CSS px target was already right and only the visible cut was asked for.
+
+   A transform paints its stroke three times wider, so the widths below are the phone widths divided by that same 3 and
+   the ink edges land where the block above put them. Scoped to 480 px and not to 760 px: at a 760 px screen the frame is
+   about 697 px, where a 3-times cut would be 46 CSS px and swallow the Skåne and Central Denmark points, 29 CSS px
+   apart. On a phone those two do overlap — 14 CSS px apart with cuts 22.5 CSS px across — which is the cost of a cut a
+   thumb can see, and the list below still names both in full. */
+@media (max-width: 480px) {
+  .patch,
+  .stitch {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(3); /* 22 units to 66, the stitch to 96: 22.5 and 32.7 CSS px at a 341 px frame */
+  }
+  .patch {
+    stroke-width: 1; /* 3 units painted: 1.02 CSS px, the edge the block above asks for */
+  }
+  .stitch {
+    stroke-width: 0.8; /* 2.4 units painted: 0.82 CSS px */
+  }
+  /* The selected edge is still twice the plain edge, as the block above keeps it. */
+  .patch-group[aria-pressed="true"] .patch,
+  .patch-group[aria-pressed="true"] .stitch {
+    stroke-width: 2; /* 6 units painted: 2.04 CSS px */
+  }
+}

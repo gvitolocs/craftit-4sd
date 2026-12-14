@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:,">
+    <title>CRAFT-IT4SD · Classifier Test Lab · Pilot demo</title>
+    <link rel="stylesheet" href="css/test.css" />
+  </head>
+  <body class="test-page">
+    <div class="pilot-bar" role="note"><strong>PILOT DEMO</strong><span class="pilot-long">Resource Classifier Test Lab · a bench for developers, not part of the self-assessment.</span><span class="pilot-short">Resource Classifier Test Lab</span></div>
+
+    <header class="tx-header">
+      <div class="tx-wrap tx-header-inner">
+        <a class="tx-brand" href="index.html" aria-label="CRAFT-IT4SD — self-assessment tool">
+          <img src="assets/brand/logo-black.png" alt="CRAFT-IT4SD" />
+        </a>
+        <nav class="tx-nav" aria-label="Test lab">
+          <a class="tx-nav-link" href="index.html">&larr; Self-assessment</a>
+          <a class="tx-nav-link" href="resources.html">Resources &#8599;</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="tx-main">
+      <section class="tx-hero" aria-label="What this page does">
+        <div class="tx-wrap">
+          <p class="tx-kicker">Resource classifier &middot; three labelers, one document</p>
+          <h1 class="tx-title">Drop a PDF.<br />See how we would <span>tag it.</span></h1>
+          <p class="tx-lede">
+            Every resource in the CRAFT-IT4SD library carries two themes, an area, a stage and an impact claim.
+            The library is labelled by EmbeddingGemma-2 on a GPU. This page puts that labeler next to the two
+            small Rust students distilled from it, so you can weigh what each one costs and what it gets right.
+          </p>
+        </div>
+      </section>
+
+      <div class="tx-wrap">
+        <section class="tx-step" aria-labelledby="step-1">
+          <div class="tx-step-head">
+            <span class="tx-step-num" aria-hidden="true">01</span>
+            <h2 id="step-1">Upload a PDF, or paste text</h2>
+          </div>
+
+          <div
+            id="dropzone"
+            class="tx-dropzone"
+            role="button"
+            tabindex="0"
+            aria-describedby="dropzone-help"
+          >
+            <input type="file" id="pdf-input" accept=".pdf,application/pdf" tabindex="-1" class="tx-sr-only" />
+            <svg class="tx-dz-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16 22V7m0 0-5 5m5-5 5 5" />
+              <path class="acc" d="M6 21v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <p class="tx-dz-title">Drag a PDF here</p>
+            <p class="tx-dz-help" id="dropzone-help">or activate to choose a file &middot; up to 20 MB &middot; read in your browser, sent only to the classifier API</p>
+          </div>
+
+          <p class="tx-error" id="file-error" role="alert" hidden></p>
+
+          <div class="tx-file" id="file-chip" hidden>
+            <span class="tx-file-icon" aria-hidden="true">PDF</span>
+            <span class="tx-file-name" id="file-name"></span>
+            <span class="tx-file-size" id="file-size"></span>
+            <button type="button" class="tx-quiet" id="file-clear">Clear</button>
+          </div>
+
+          <div class="tx-fields">
+            <label class="tx-field">
+              <span class="tx-field-label">Title <span class="tx-optional">optional</span></span>
+              <input type="text" id="title-input" autocomplete="off" placeholder="Filled from the file name" />
+            </label>
+          </div>
+
+          <label class="tx-prep-toggle">
+            <input type="checkbox" id="preprocess-toggle" checked />
+            <span><strong>Clean PDF before classifying</strong> <span class="tx-prep-hint">(strips cover tables, headers/footers, ToC, broken hyphens; prioritizes Abstract &amp; Intro)</span></span>
+          </label>
+
+          <button type="button" class="tx-quiet tx-paste-toggle" id="paste-toggle" aria-expanded="false" aria-controls="paste-pane">
+            Or paste text <span class="tx-caret" aria-hidden="true">&#8595;</span>
+          </button>
+          <div class="tx-paste-pane" id="paste-pane" hidden>
+            <label class="tx-field">
+              <span class="tx-field-label">Text to label <span class="tx-optional">used when no PDF is chosen</span></span>
+              <textarea id="paste-text" rows="6" placeholder="Paste a project description, a policy page, an article&hellip;"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="tx-step" aria-labelledby="step-2">
+          <div class="tx-step-head">
+            <span class="tx-step-num" aria-hidden="true">02</span>
+            <h2 id="step-2">Choose the labeling method</h2>
+          </div>
+
+          <fieldset class="tx-methods" id="methods">
+            <legend class="tx-methods-legend">Labeling method</legend>
+
+            <div class="tx-method-card" data-method="linear">
+              <input class="tx-sr-only" type="radio" name="method" id="m-linear" value="linear" />
+              <label class="tx-method-label" for="m-linear">
+                <span class="tx-method-name">Fast <span class="tx-tag">linear q8</span></span>
+                <span class="tx-method-tagline">One int8 matrix over TF-IDF features. The cheapest thing that still reads a document.</span>
+                <span class="tx-method-cost" data-cost>&mdash;</span>
+              </label>
+            </div>
+
+            <div class="tx-method-card" data-method="mlp">
+              <input class="tx-sr-only" type="radio" name="method" id="m-mlp" value="mlp" checked />
+              <label class="tx-method-label" for="m-mlp">
+                <span class="tx-method-name">Linear <span class="tx-tag">mlp q8</span> <span class="tx-tag tx-tag-rec">recommended</span></span>
+                <span class="tx-method-tagline">A narrow two-layer student: the interactions a single matrix cannot see, for four times the bytes.</span>
+                <span class="tx-method-cost" data-cost>&mdash;</span>
+              </label>
+            </div>
+
+            <div class="tx-method-card" data-method="gemma">
+              <input class="tx-sr-only" type="radio" name="method" id="m-gemma" value="gemma" />
+              <label class="tx-method-label" for="m-gemma">
+                <span class="tx-method-name">Smart <span class="tx-tag">neural teacher</span></span>
+                <span class="tx-method-tagline">The GPU labeler the students were distilled from, and the reference every agreement is measured against.</span>
+                <span class="tx-method-cost" data-cost>&mdash;</span>
+              </label>
+            </div>
+
+            <div class="tx-method-card" data-method="all">
+              <input class="tx-sr-only" type="radio" name="method" id="m-all" value="all" />
+              <label class="tx-method-label" for="m-all">
+                <span class="tx-method-name">Compare all 3 side-by-side</span>
+                <span class="tx-method-tagline">One document through every labeler at once: the same PDF, three answers, one table each.</span>
+                <span class="tx-method-cost" data-cost>&asymp; sum of the three</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="tx-submit-row">
+            <button type="button" class="tx-btn" id="classify-btn">Classify document</button>
+            <p class="tx-timer" id="elapsed" hidden>elapsed <span id="elapsed-value">0 ms</span></p>
+          </div>
+          <div class="tx-run-error" id="run-error" hidden></div>
+          <p class="tx-status" id="run-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tx-step" id="results-step" aria-labelledby="step-3" hidden>
+          <div class="tx-step-head">
+            <span class="tx-step-num" aria-hidden="true">03</span>
+            <h2 id="step-3">Results</h2>
+          </div>
+          <div id="doc-summary"></div>
+          <div id="results"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="tx-footer">
+      <div class="tx-wrap tx-footer-inner">
+        <img class="tx-footer-logo" src="assets/brand/logo-black.png" alt="CRAFT-IT4SD" />
+        <p class="tx-footer-note">
+          Craft Revitalization Action for Future-proofing the Transition to Innovative Technologies for Sustainable
+          Development. Funded by the European Union. Views and opinions expressed are those of the author(s) only and
+          do not necessarily reflect those of the European Union or the European Research Executive Agency (REA).
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/test-page.js"></script>
+  </body>
+</html>

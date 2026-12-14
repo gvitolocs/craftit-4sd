@@ -1,0 +1,2 @@
+GSAP 3.15.1, from the npm registry (package gsap, tarball sha256 c70a3bcf656015f32b4f6456e686034564c90d64280db535cfbd84de4497d988).
+Licence: Standard "No Charge" GSAP License, https://gsap.com/community/standard-license/ (effective 30 April 2025, read 12 December 2026). Copyright Webflow. Not open source: use on a website is a permitted use; notices in the files must stay.

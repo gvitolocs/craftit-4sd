@@ -1,0 +1,1385 @@
+/* Version B of the playbook (/playbook) — the physical workbench.
+
+   One long table: an opener, a tabletop the tools stand on, five station bands (one per strand), three
+   photo prints lying on the table, the six cards, and a closing with two questions. This sheet carries
+   the whole look: the typeface, the resets, the pilot bar and every token the DOM contract names. The
+   page scrolls natively and nothing on it is pinned.
+
+   Two modes, and STILL is the base. Plain blocks, every text in the document, nothing offset and nothing
+   hidden, every section of every chapter open. Under html.motion the same page is a workbench: each
+   stage's tools fall into their ordinary place — the one keyframe animation on `transform` below, wound
+   up and released by the two classes js/playbook-b/stations.js puts on a stage — and the tabletop's tools
+   can be dragged and glide back (js/playbook-b/drag.js, which only ever writes `translate`). On a phone
+   each chapter shuts its five report sections behind their buttons. There is no physics and no measured
+   resting place anywhere on this page: a stage is a flex row of tools standing on the line, wrapping to
+   more rows on a phone, so no tool ever lies on another at any width. A module that is absent, a script
+   that throws, or motion switched off leaves that layout standing and the whole report on show.
+
+   Bands. Each strand is one flat colour slab, full width, its top and bottom edge cut on a diagonal
+   by a clip-path on a pseudo-element painted in the page colour, so the slab reads as a sheared
+   sheet lying on the table. The clip-path is on the pseudo-element and never on the section. Nothing
+   here puts a transform, a filter or an overflow clip on a band.
+
+   Contrast. Body text is ink rgb(29,29,27) on white or paper cards, never set small on a colour
+   band: on the yellow band ink measures 9.4:1, on the blue 5.6:1, on the green 4.9:1. Large band
+   headings are white, as the house style asks. The two small texts that have to sit on a band — the
+   kicker and the chapter line — are set as ink on a paper chip, so they keep 11:1 or better on all
+   five colours. */
+
+/* One file, one Regular weight, declared as the whole range: a 700 or an 800 asked for below is the
+   browser emboldening that face, which is what gives the headlines their weight. Nothing here sets
+   font-synthesis, because turning synthesis off asked for a weight the face has not got and took the
+   headlines back down to Regular. */
+@font-face {
+  font-family: N27;
+  src: url("../assets/brand/n27.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: rgb(29, 29, 27);
+  --paper: rgb(237, 237, 237);
+  --card: #ffffff;
+  --ink-soft: rgba(29, 29, 27, 0.76);
+  --ink-faint: rgba(29, 29, 27, 0.52);
+  --line: rgba(29, 29, 27, 0.18);
+  --line-strong: rgba(29, 29, 27, 0.34);
+
+  --coral: rgb(252, 54, 77);
+  --blue: rgb(79, 148, 209);
+  --green: rgb(0, 178, 82);
+  --orange: rgb(250, 156, 74);
+  --yellow: rgb(250, 201, 61);
+
+  /* the slab a section wears, and the paper the diagonal cuts are painted in */
+  --band: var(--ink);
+  --cut: var(--paper);
+
+  --gutter: clamp(16px, 4.4vw, 40px);
+  --maxw: 1200px;
+  --slant: clamp(22px, 4.6vw, 52px);
+  --paper-shadow: 5px 5px 0 rgba(29, 29, 27, 0.14);
+  --note-shadow: 3px 3px 0 rgba(29, 29, 27, 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pilot-h: 34px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: N27, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* main.js closes the cases with the hidden attribute; nothing else on this page may undo it. */
+[hidden] {
+  display: none !important;
+}
+
+/* One focus ring that stays visible on paper, on a colour band and on a black button: an ink
+   outline, a flat paper ring between it and whatever is behind, and no blur anywhere. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--card);
+}
+
+/* ------------------------------------------------------------------ */
+/* The pilot bar, carried in the same three parts and the same order as  */
+/* the other pages of the pilot, flat instead of glass.                  */
+/* ------------------------------------------------------------------ */
+
+.pilot-bar {
+  position: relative;
+  z-index: 30;
+  min-height: var(--pilot-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: max(0px, env(safe-area-inset-top, 0px)) 12px 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+.pilot-bar strong {
+  padding: 3px 10px;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pilot-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --pilot-h: 30px;
+  }
+  .pilot-bar {
+    font-size: 12px;
+  }
+  .pilot-long {
+    display: none;
+  }
+  .pilot-short {
+    display: inline;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared type                                                          */
+/* ------------------------------------------------------------------ */
+
+/* The small widely spaced uppercase line above every heading. */
+.b-kicker {
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Headlines: uppercase, 800, very large. n27.woff2 is one Regular face, so the 800 below is drawn by
+   the browser and every word comes out a little wider than the face's own metrics — the widest word a
+   headline carries is COLLABORATIVE, thirteen capitals of about 8.7 em, which at the 34.6 px this
+   sheet sets at 360 px reads some 290 px across the 328 px the gutters leave. hyphens and
+   overflow-wrap are the net under that, not the plan: they only come into it on a narrower window. */
+.b-title,
+.b-h {
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.b-title {
+  font-size: clamp(38px, 11.6vw, 128px);
+}
+
+.b-h {
+  font-size: clamp(30px, 9.6vw, 96px);
+}
+
+/* A page reference, always inside a card. The phone pass lifts it with the text it sits in. */
+.b-page {
+  margin-left: 0.45em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+/* The two messages the page writes when it cannot draw the workbench: read at the size the rest of the
+   page reads at, and pointing at the whole report with a link a thumb can land on. */
+.b-fail,
+.b-noscript {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(28px, 7vw, 72px) var(--gutter);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.b-fail a,
+.b-noscript a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Opener                                                               */
+/* ------------------------------------------------------------------ */
+
+.b-open {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(28px, 7vw, 72px) clamp(8px, 2vw, 18px);
+}
+
+/* The headline and the paper shapes share this row, and the photograph lies below it, so a shape can
+   never come to rest on the photograph or on the words. From 1300 px the shapes stand in a column of
+   their own beside the headline; below it that column is left out and the headline takes the width. */
+.b-open-top {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.b-open-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.b-open-shapes {
+  display: none;
+}
+
+@media (min-width: 1300px) {
+  .b-open-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(64px, 7vw, 104px);
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+  }
+
+  .b-open-shapes {
+    display: grid;
+    gap: clamp(16px, 2.2vw, 30px);
+    justify-items: center;
+    align-content: center;
+  }
+}
+
+.b-message {
+  max-width: 62ch;
+  padding-left: 14px;
+  border-left: 5px solid var(--ink);
+  font-size: clamp(16px, 4.2vw, 21px);
+  line-height: 1.4;
+}
+
+/* A photo lying on the page. The opener's is full-bleed; the prints get their own rule below. */
+.b-photo {
+  margin: 0;
+}
+
+.b-photo--open {
+  width: 100%;
+  margin-top: clamp(40px, 8vw, 72px);
+  position: relative;
+  z-index: 1;
+}
+
+.b-photo--open img {
+  width: 100%;
+  max-height: 74svh;
+  object-fit: cover;
+
+  /* The opener is a wide strip and the photo is near-square, so cover only ever crops top and bottom.
+     52% holds the gloved hands and the front printing screen in the kept band at every width. */
+  object-position: 50% 52%;
+}
+
+.b-photo figcaption {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 10px var(--gutter) 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.b-photo figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hand-cut paper shapes, decorative. They stand in the opener's own column beside the headline and are
+   never placed over the photograph or over the text. */
+.b-shape {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* The table: a tabletop the tools stand on and can be dragged along    */
+/* ------------------------------------------------------------------ */
+
+.b-table {
+  position: relative;
+  padding-block: clamp(34px, 8vw, 84px) clamp(40px, 9vw, 96px);
+}
+
+.b-table > .b-h {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  margin-bottom: 12px;
+}
+
+/* The tabletop: one flex row of tools standing on its bottom rule, wrapping to more rows when the width
+   runs out, with a gap between every pair. The stage is exactly as tall as the rows it holds — its height
+   comes from the tools, never from a number written down here — and it clips at its own top edge, which
+   is where a falling tool comes into sight. `--b-edge` and `--b-step` are how far clear of that edge a
+   tool starts (see the fall below); `--b-bounce` is the one bounce after it lands. */
+.b-table-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-start;
+  justify-content: center;
+  gap: clamp(10px, 2.6vw, 26px);
+  padding: clamp(14px, 3vw, 30px);
+  background: var(--paper);
+  border-block: 3px solid var(--ink);
+  overflow: hidden;
+  touch-action: pan-y;
+
+  --b-edge: 90px;
+  --b-step: 40px;
+  --b-bounce: 14px;
+  --b-dur: 820ms;
+}
+
+.b-obj {
+  width: clamp(72px, 18vw, 170px);
+  height: auto;
+  flex: 0 0 auto;
+  user-select: none;
+  -webkit-user-drag: none;
+
+  /* The tool's own height clears the edge in the keyframe, so what is left to clear is the depth of the
+     row it stands in: the further down the stage a tool is, the further above itself it starts. */
+  --b-fall: calc(var(--b-edge, 90px) + var(--i, 0) * var(--b-step, 40px));
+}
+
+/* On a wide screen the ten tools of the tabletop make one row rather than letting the last drop alone
+   into a second: they give way to the width down to 100 px, never below it, and an img keeps its own
+   ratio as it does. `min-width` has to be written: left to `auto` a flex item will not shrink under the
+   size the sheet gave it. */
+@media (min-width: 1200px) {
+  .b-table-stage {
+    flex-wrap: nowrap;
+  }
+
+  .b-table-stage > .b-obj {
+    flex-shrink: 1;
+    min-width: 100px;
+  }
+}
+
+/* The tabletop while its tools can be dragged: the gesture runs through the separate `translate`
+   property, so the fall's `transform` is never touched, and the release glides home on this transition.
+   A tool takes the gesture and the tabletop around it does not, so a thumb that finds no tool still
+   scrolls the page. The class is what js/playbook-b/drag.js puts there when the drag is live, and a tool
+   under a pointer keeps no transition, or it would trail behind instead of following. */
+html.motion .b-table-stage.b-draggable .b-obj {
+  translate: 0px 0px;
+  cursor: grab;
+  touch-action: none;
+  transition: translate 450ms var(--ease);
+}
+
+html.motion .b-table-stage.b-draggable .b-obj.b-held {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* The tool names. With motion on the pieces carry the table, so the words stay for a screen reader. */
+.b-table-list {
+  max-width: var(--maxw);
+  margin: clamp(16px, 3.4vw, 28px) auto 0;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.b-table-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.b-table-list li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  background: var(--ink);
+}
+
+html.motion .b-table-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* The fall: one keyframe on transform, armed per stage by the script   */
+/* ------------------------------------------------------------------ */
+
+/* The whole of the movement a stage gives its tools. A tool starts `--b-fall` above its own layout place
+   — with its own height on top, so even the first row begins clear of the stage's clipped top edge —
+   falls to that place on an accelerating curve, gives one small bounce, and stops. It ends at
+   `transform: none` with the fill on both sides, so during its wait it holds the start pose out of
+   sight and afterwards it is simply standing where the flex row put it: nothing here computes, writes or
+   revises a resting place, and the animation is done and gone rather than looping.
+
+   The numbers are the sheet's, not a measurement: `--i` (which tool of its stage this is, set as the
+   page is drawn) spaces the arrivals, the tilts are fixed per tool by count, and none of it is random. */
+@keyframes b-fall {
+  0% {
+    transform: translateY(calc(-100% - var(--b-fall, 240px))) rotate(var(--b-tilt, -6deg));
+    animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); /* even gravity: no 60 Hz frame carries a tool more than 45 px */
+  }
+  70% {
+    transform: translateY(0) rotate(0deg); /* landed, upright */
+    animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
+  }
+  86% {
+    transform: translateY(calc(var(--b-bounce, 10px) * -1)) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* A lean each tool falls at, at most eight degrees, the same for the same tool every time. */
+.b-obj {
+  --b-tilt: -6deg;
+}
+
+.b-obj:nth-child(2n) {
+  --b-tilt: 5deg;
+}
+
+.b-obj:nth-child(3n) {
+  --b-tilt: -3deg;
+}
+
+.b-obj:nth-child(4n) {
+  --b-tilt: 8deg;
+}
+
+.b-obj:nth-child(5n) {
+  --b-tilt: -8deg;
+}
+
+.b-obj:nth-child(7n) {
+  --b-tilt: 4deg;
+}
+
+/* One stage, one drop. stations.js puts `b-waiting` on a stage it arms and `b-dropped` on the first
+   instant it is reached and its images have decoded; it never takes either off.
+   `b-waiting` winds the fall up and holds it at the first frame, so a tool waits above the clipped edge
+   rather than standing seen in its place and being lifted away a second later — a reader meets it falling,
+   or standing, never vanishing. Both classes come from that module, so a page whose drop was never armed
+   shows its tools where the sheet laid them out, as it does with motion off or with no script at all. */
+html.motion .b-waiting > .b-obj {
+  animation: b-fall var(--b-dur, 800ms) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+  animation-play-state: paused;
+}
+
+html.motion .b-dropped > .b-obj {
+  animation-play-state: running;
+}
+
+/* ------------------------------------------------------------------ */
+/* Bands: one flat colour slab per strand, full width, diagonally cut   */
+/* ------------------------------------------------------------------ */
+
+.band {
+  position: relative;
+  background-color: var(--band);
+  padding-block: calc(var(--slant) + clamp(22px, 4vw, 44px));
+}
+
+/* The cut is a strip of the page colour across the top and the bottom of the slab. Both are cut on
+   the same diagonal, so two bands side by side leave a constant paper gutter between them and the
+   slab reads as one sheared piece of paper. */
+.band::before,
+.band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--slant);
+  background-color: var(--cut);
+  pointer-events: none;
+}
+
+.band::before {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 100%);
+}
+
+.band::after {
+  bottom: 0;
+  clip-path: polygon(0 100%, 100% 30%, 100% 100%);
+}
+
+.band--business {
+  --band: var(--coral);
+}
+.band--legislation {
+  --band: var(--blue);
+}
+.band--digital {
+  --band: var(--green);
+}
+.band--learning {
+  --band: var(--orange);
+}
+.band--heritage {
+  --band: var(--yellow);
+}
+
+/* Large headings on a band are white. */
+.band .b-h,
+.band .b-title {
+  color: var(--card);
+}
+
+/* The two small texts a band carries go on a paper chip, in ink. fit-content keeps the chip tight,
+   so a flex column centres it and a block container leaves it at the left. */
+.band .b-kicker,
+.band .b-chap {
+  display: block;
+  width: fit-content;
+  padding: 5px 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.band .b-kicker {
+  letter-spacing: 0.16em;
+}
+
+.b-station-head,
+.b-station-body {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ------------------------------------------------------------------ */
+/* A station: the head is the chapter, the body is the report           */
+/* ------------------------------------------------------------------ */
+
+.b-station-head {
+  padding-block: 6px clamp(18px, 3.4vw, 30px);
+}
+
+.b-station-head .b-kicker {
+  margin-bottom: 12px;
+}
+
+.b-station-head .b-h {
+  font-size: clamp(30px, 9.6vw, 64px);
+  margin-bottom: 14px;
+}
+
+.b-chap {
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: clamp(16px, 3.4vw, 26px);
+}
+
+/* The one line a phone keeps open beside the title: the opening sentence of the chapter's first "why"
+   passage, in the report's own words. It sits on a white card, as body text on a band must, and main.js
+   draws it only in the motion version — the still version shows the whole passage in the section below,
+   where the same words would come round twice. On a wide window the section is open too, so the line
+   steps out of the head and the chapter reads title, objects, report. */
+.b-lede {
+  max-width: 62ch;
+  margin-bottom: clamp(16px, 3.4vw, 26px);
+  padding: 14px 16px;
+  background: var(--card);
+  box-shadow: var(--note-shadow);
+  font-size: clamp(16px, 4.2vw, 18px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (min-width: 760px) {
+  .b-lede {
+    display: none;
+  }
+}
+
+/* The station's own stage: one flex row of the strand's objects standing on the line, wrapping when the
+   width runs out. As on the tabletop, its height is the tools' own height and the band's colour never
+   stands empty above them. */
+.b-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: clamp(10px, 2.6vw, 24px);
+  overflow: hidden;
+
+  --b-edge: 60px;
+  --b-step: 30px;
+  --b-bounce: 8px;
+  --b-dur: 760ms;
+}
+
+/* The body: five cards of the report, one column on a phone, two where they read side by side. */
+.b-station-body {
+  display: grid;
+  gap: clamp(16px, 3vw, 26px);
+  align-items: start;
+}
+
+.b-station-body > section {
+  position: relative;
+  padding: clamp(16px, 3.4vw, 28px);
+  background: var(--card);
+  box-shadow: var(--paper-shadow);
+}
+
+/* The five sections of a chapter each sit behind a button of their own: a black rectangle, white
+   uppercase, at least 44 px to touch, carrying the label and the count of what it holds. It is the
+   chapter's heading and its control in one, so a phone can keep a chapter to its title, its objects
+   and its one line and still reach every word of the report. It is a .b-sec and never a .b-tag, so the
+   two kinds of control on the page stay apart. */
+.b-sec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.b-sec-t {
+  min-width: 0;
+}
+
+.b-sec-n {
+  flex: 0 0 auto;
+  font-size: 0.86em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+}
+
+/* the mark that opens and shuts: a plus, turned into a cross while the section is open */
+.b-sec::after {
+  content: "+";
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+
+.b-sec[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+
+/* Why it matters: the prose, full width on a phone and across both columns when there are two.
+   The floor is 16 px: the clamp only ever came down to 15 px on a narrow window, which is below the
+   size this page's body text is read at. */
+.b-why p {
+  font-size: clamp(16px, 4vw, 17px);
+  line-height: 1.55;
+}
+
+.b-why p + p {
+  margin-top: 12px;
+}
+
+/* What CRAFT-IT4SD did: tags on a string, each opening in place. */
+.b-tags {
+  position: relative;
+  padding: 30px 0 0 40px;
+}
+
+/* the top rail, and the string that runs down from it */
+.b-tags::before,
+.b-tags::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+
+.b-tags::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.b-tags::after {
+  top: 0;
+  bottom: 0;
+  left: 17px;
+  width: 3px;
+}
+
+.b-case {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+/* the short line from the string to the tag */
+.b-case::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 16px;
+  width: 33px;
+  height: 3px;
+  background: var(--ink);
+}
+
+.b-case:last-child {
+  padding-bottom: 0;
+}
+
+/* The tag itself: a black rectangle, white uppercase, at least 44 px to touch. */
+button.b-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 14px 10px 32px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  line-height: 1.25;
+}
+
+/* the punched hole, where the string from the rail comes through */
+button.b-tag::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  width: 12px;
+  height: 12px;
+  background: var(--card);
+}
+
+/* An open tag is pressed: a paper ring drawn inside it, so it never competes with the focus ring,
+   which is also a box-shadow. */
+button.b-tag[aria-expanded="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 3px solid var(--paper);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.b-tag:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.b-case-body {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border-left: 5px solid var(--band);
+}
+
+.b-case-body p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* What transfers: stamped paper sheets. */
+.b-transfer ul {
+  display: grid;
+  gap: 14px;
+}
+
+.b-sheet {
+  position: relative;
+  padding: 14px 16px 14px 46px;
+  background: var(--paper);
+  border: 2px dashed var(--ink);
+}
+
+/* the stamp: the strand's own colour, edged in ink so it reads on all five bands */
+.b-sheet::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ink);
+  background: var(--band);
+  rotate: -8deg;
+}
+
+.b-sheet p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* How to replicate: numbered paper notes, leaning a degree either way. */
+.b-steps ol {
+  display: grid;
+  gap: 16px;
+}
+
+.b-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 16px;
+  background: var(--paper);
+  box-shadow: var(--note-shadow);
+  rotate: -1deg;
+}
+
+.b-note:nth-child(even) {
+  rotate: 1deg;
+}
+
+.b-note-num {
+  font-size: clamp(26px, 7vw, 40px);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.b-note p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Resources: the list of what the strand points at, behind the chapter's own button. */
+.b-res ul {
+  display: grid;
+  gap: 10px;
+}
+
+.b-res li {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-left: 5px solid var(--band);
+}
+
+.b-res-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.b-res-meta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Photo prints lying on the table                                      */
+/* ------------------------------------------------------------------ */
+
+.b-print {
+  width: min(900px, calc(100% - 24px));
+  margin: clamp(28px, 6vw, 64px) auto;
+  padding: clamp(10px, 2.4vw, 18px);
+  background: var(--card);
+  box-shadow: var(--paper-shadow);
+  rotate: -1.1deg;
+}
+
+.b-print:nth-of-type(even) {
+  rotate: 1deg;
+}
+
+.b-print img {
+  width: 100%;
+}
+
+.b-print figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.b-print figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* The six cards                                                        */
+/* ------------------------------------------------------------------ */
+
+.b-cards {
+  --band: var(--ink);
+  /* the band stays full width; only its content is held to 1200 px */
+  padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+}
+
+.b-cards .b-kicker {
+  margin-bottom: 12px;
+}
+
+.b-cards .b-h {
+  margin-bottom: clamp(20px, 4vw, 34px);
+}
+
+.b-cards ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 24px);
+}
+
+.b-card {
+  padding: clamp(16px, 3.4vw, 26px);
+  background: var(--card);
+  box-shadow: var(--paper-shadow);
+}
+
+.b-card h3 {
+  font-size: clamp(17px, 4.4vw, 22px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.b-card-found,
+.b-card-act {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.b-card-act {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/* The closing: two questions                                           */
+/* ------------------------------------------------------------------ */
+
+.b-close {
+  --band: var(--ink);
+  padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+}
+
+.b-close .b-kicker {
+  margin-bottom: 12px;
+}
+
+.b-close .b-h {
+  margin-bottom: clamp(20px, 4vw, 34px);
+}
+
+.b-questions {
+  counter-reset: b-question;
+  display: grid;
+  gap: clamp(14px, 3vw, 22px);
+}
+
+.b-questions li {
+  counter-increment: b-question;
+  position: relative;
+  padding: clamp(18px, 3.6vw, 26px) clamp(18px, 3.6vw, 26px) clamp(18px, 3.6vw, 26px) 72px;
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+}
+
+.b-questions li::before {
+  content: counter(b-question, decimal-leading-zero);
+  position: absolute;
+  left: 20px;
+  top: clamp(16px, 3.4vw, 24px);
+  font-size: clamp(22px, 5.4vw, 32px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.b-questions p {
+  font-size: clamp(17px, 4.6vw, 24px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ------------------------------------------------------------------ */
+/* The foot                                                             */
+/* ------------------------------------------------------------------ */
+
+.b-foot {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(28px, 6vw, 56px) var(--gutter) clamp(40px, 8vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.b-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .b-foot a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Wide windows: two columns where the report reads that way, the bands  */
+/* still full width, the content never past 1200 px.                    */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 700px) {
+  .b-cards ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .b-station-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .b-why {
+    grid-column: 1 / -1;
+  }
+
+  .b-open-text {
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .b-cards ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The phone pass: 899 px and under. Every rule here stops at 900 px,  */
+/* so a desktop window keeps the look and the behaviour it has.        */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 899.98px) {
+  /* The page's small print — the credits, the tool names, the chapter and page marks
+     and the resource meta — reads at the same 16 px as the body text on a phone. */
+  .b-photo figcaption,
+  .b-print figcaption,
+  .b-table-list,
+  .b-res-meta,
+  .b-chap,
+  .b-page {
+    font-size: 16px;
+  }
+
+  /* A credit is a link, and a link here is a tap target: it keeps its underline and grows to 44 px. */
+  .b-photo figcaption a,
+  .b-print figcaption a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 12px;
+  }
+}
+
+/* Below 760 px a chapter keeps only its title, its objects and its one line: the five sections of the
+   report sit behind their buttons, and everything that was sized for a screenful of band colour comes
+   down to a plain height. The stages keep the height their own tools ask for, which on a phone is more
+   rows and a shorter fall. What is left of the page is the report, not empty scroll. */
+@media (max-width: 759.98px) {
+  .band {
+    padding-block: calc(var(--slant) + clamp(14px, 3vw, 26px));
+  }
+
+  .b-table {
+    padding-block: clamp(24px, 6vw, 40px) clamp(26px, 6.4vw, 44px);
+  }
+
+  .b-station-head {
+    padding-block: 4px clamp(12px, 3vw, 20px);
+  }
+
+  .b-station-head .b-kicker {
+    margin-bottom: 8px;
+  }
+
+  .b-station-head .b-h {
+    font-size: clamp(28px, 8.4vw, 44px);
+    margin-bottom: 10px;
+  }
+
+  .b-chap {
+    margin-bottom: 12px;
+  }
+
+  .b-lede {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .b-station-body {
+    gap: 12px;
+  }
+
+  .b-station-body > section {
+    padding: 12px;
+  }
+
+  /* A shut section is its button and nothing else; the margin comes back with the report behind it. */
+  .b-sec {
+    margin-bottom: 0;
+  }
+
+  .b-sec[aria-expanded="true"] {
+    margin-bottom: 14px;
+  }
+
+  /* The photographs stay, cropped short: a full-height photo is a screen of the page with no words on it. */
+  .b-photo--open img {
+    max-height: clamp(220px, 42svh, 380px);
+  }
+
+  .b-print {
+    margin: clamp(16px, 4.2vw, 28px) auto;
+    padding: 10px;
+  }
+
+  .b-print img {
+    max-height: clamp(190px, 36svh, 320px);
+    object-fit: cover;
+  }
+
+  .b-cards .b-h,
+  .b-close .b-h {
+    margin-bottom: 14px;
+  }
+
+  .b-card {
+    padding: 14px;
+  }
+
+  .b-questions li {
+    padding: 14px 14px 14px 56px;
+  }
+
+  .b-questions li::before {
+    left: 14px;
+    top: 14px;
+  }
+
+  .b-foot {
+    padding: 20px var(--gutter) 28px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: nothing here loops, and every movement is a           */
+/* transform or a translate on a tool that stands in place without it,   */
+/* so this only has to switch them off.                                  */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  body *,
+  body *::before,
+  body *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-motion="reduce"] body *,
+html[data-motion="reduce"] body *::before,
+html[data-motion="reduce"] body *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Print: the report on paper, the table and the shapes gone.           */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  .b-shape,
+  .b-table-stage,
+  .b-stage,
+  .pilot-bar {
+    display: none;
+  }
+  .band {
+    background: #fff;
+    color: var(--ink);
+    padding-block: 20px;
+  }
+  .band::before,
+  .band::after {
+    display: none;
+  }
+  .band .b-h,
+  .band .b-title,
+  .band .b-kicker {
+    color: var(--ink);
+  }
+  .b-station-body > section,
+  .b-card,
+  .b-print,
+  .b-questions li {
+    box-shadow: none;
+    border: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .b-note,
+  .b-print {
+    rotate: none;
+  }
+  /* Paper gets the whole report: main.js opens every section and every case before printing, so the
+     chapter's one line — a copy of the opening of the section under it — and the open mark go. */
+  .b-lede {
+    display: none;
+  }
+  .b-sec {
+    margin-bottom: 14px;
+  }
+  .b-sec::after {
+    content: none;
+  }
+  /* A black button with white words prints as blank paper, backgrounds and all: on paper the buttons
+     read as an ink outline with ink words, so every label the report opens behind stays readable. */
+  button.b-tag,
+  .b-sec {
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  button.b-tag::before {
+    background: var(--ink);
+  }
+  button.b-tag[aria-expanded="true"]::after {
+    border-color: var(--ink);
+  }
+  /* the tool names come back for paper, whatever mode the page was in on screen */
+  html.motion .b-table-list {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 12px 0 0;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}

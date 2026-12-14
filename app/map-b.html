@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<title>Wound in one thread · Map of replication ecosystems · CRAFT IT 4SD</title>
+<meta name="description" content="Version B of the map of CRAFT-IT4SD replication ecosystems: a ball of plain blue sea with the four pilots and five replication ecosystems sewn on as patches, and the strands that run between them.">
+<link rel="stylesheet" href="css/slide.css">
+<link rel="stylesheet" href="css/map-b.css">
+<noscript><style>/* the scripts write the chips, the ball and the list: without them only the empty shells are hidden */#chips,#globe{display:none}</style></noscript></head>
+<body class="mb-page">
+<div class="pilot-bar" role="note"><strong>Pilot demo</strong><span>A test version for review by CRAFT-IT4SD, not the final tool.</span></div>
+<header class="mb-top">
+<a class="mb-logo" href="/" aria-label="CRAFT IT 4SD, back to the pilot gateway"><img src="assets/brand/logo-black.png" alt="CRAFT IT 4SD" width="400" height="230"></a>
+<nav class="mb-nav" aria-label="Other versions of the map"><a href="/map">Simple map</a></nav>
+</header>
+<main>
+<section class="mb-hero">
+<h1 class="headline" data-slide="title"><span class="sr-only">Map of replication ecosystems</span> Wound in<br><span class="headline-line">one thread</span></h1>
+<img class="paper-shape" src="assets/brand/shape-asterisk.svg" alt="" aria-hidden="true" data-speed="0.6" width="300" height="304">
+<img class="paper-shape" src="assets/brand/shape-burst.svg" alt="" aria-hidden="true" data-speed="0.35" width="300" height="304">
+<img class="paper-shape" src="assets/brand/shape-dots.svg" alt="" aria-hidden="true" data-speed="0.85" width="300" height="304">
+</section>
+<section class="mb-stage">
+<div id="chips" role="group" aria-label="Switch strand threads" data-slide-group></div>
+<div class="mb-cols">
+<div class="mb-globe">
+<div id="globe" role="group" aria-label="The CRAFT-IT4SD ecosystems, sewn on a plain blue ball"></div>
+<p id="globe-note" class="globe-note" hidden>Your browser cannot draw the 3D globe; this still picture and the list carry the same information, and the <a href="/map">Simple map</a> tells it flat.</p>
+</div>
+<aside class="mb-side">
+<div id="eco-list"></div>
+<article id="eco-card" aria-live="polite"><p class="eco-card-hint">Choose a place &mdash; in the list or a patch on the ball &mdash; and its card opens here.</p></article>
+</aside>
+</div>
+</section>
+<section class="mb-legend">
+<h2 class="mb-legend-title" data-slide>How to read it</h2>
+<ul id="legend" data-slide-group>
+<li data-slide><span class="legend-key legend-key--pilot" aria-hidden="true">A</span>A&ndash;D are the four original pilot clusters, sewn on as square patches.</li>
+<li data-slide><span class="legend-key legend-key--replication" aria-hidden="true">1</span>1&ndash;5 are the five replication ecosystems, sewn on as round patches.</li>
+<li data-slide><span class="legend-key legend-key--thread" aria-hidden="true"></span>A thread runs between a place that offers a strand and a place that wants it, in that strand&rsquo;s colour, and its dash runs along it for as long as the ball is on the screen.</li>
+<li data-slide><span class="legend-key legend-key--all" aria-hidden="true"></span>With no chip switched on, every thread is drawn &mdash; a chip draws only its own strands, and a chosen place only the threads that touch it.</li>
+</ul>
+</section>
+</main>
+<footer class="mb-foot">
+<a href="/">Back to the pilot gateway</a>
+<a href="/map">Simple map</a>
+</footer>
+<script src="js/vendor/gsap/gsap.min.js"></script>
+<script src="js/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="js/vendor/globe.gl/globe.gl.min.js"></script>
+<script type="module" src="js/map-b/main.js"></script>
+<script type="module">import { initSlide } from './js/slide.js'; initSlide();</script></body></html>

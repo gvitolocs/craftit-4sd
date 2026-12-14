@@ -1,0 +1,64 @@
+{
+  "themes": [
+    {
+      "id": "learning.a",
+      "name": "Learning communities and sharing know-how",
+      "strand": "learning"
+    },
+    {
+      "id": "learning.b",
+      "name": "Skills and training",
+      "strand": "learning"
+    },
+    {
+      "id": "business.a",
+      "name": "Circular business models",
+      "strand": "business"
+    },
+    {
+      "id": "business.b",
+      "name": "Collaboration and measuring impact",
+      "strand": "business"
+    },
+    {
+      "id": "legislation.a",
+      "name": "Following new rules",
+      "strand": "legislation"
+    },
+    {
+      "id": "legislation.b",
+      "name": "Acting on rules",
+      "strand": "legislation"
+    },
+    {
+      "id": "digital.a",
+      "name": "Access to digital tools",
+      "strand": "digital"
+    },
+    {
+      "id": "digital.b",
+      "name": "Data and digital platforms",
+      "strand": "digital"
+    },
+    {
+      "id": "heritage.a",
+      "name": "Heritage as a source of innovation",
+      "strand": "heritage"
+    },
+    {
+      "id": "heritage.b",
+      "name": "Passing on craft knowledge",
+      "strand": "heritage"
+    },
+    {
+      "id": "ethics.a",
+      "name": "Fair use and fair terms",
+      "strand": "ethics"
+    },
+    {
+      "id": "ethics.b",
+      "name": "Inclusion and participation",
+      "strand": "ethics"
+    }
+  ]
+}

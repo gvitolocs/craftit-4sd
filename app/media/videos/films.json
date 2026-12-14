@@ -1,0 +1,89 @@
+{
+  "films": [
+    {
+      "id": "intro",
+      "name": "From fibre to garment",
+      "version": "v16",
+      "mp4": "videos/intro-v16.mp4",
+      "webm": "videos/intro-v16.webm",
+      "posterFirst": "videos/frame-0.webp"
+    },
+    {
+      "id": "intro-learning",
+      "name": "Studio to Learning",
+      "version": "v2",
+      "from": "intro",
+      "to": "learning",
+      "mp4": "videos/intro-learning-v2.mp4",
+      "webm": "videos/intro-learning-v2.webm",
+      "posterFirst": "videos/intro.webp",
+      "posterLast": "videos/learning.webp"
+    },
+    {
+      "id": "learning-business",
+      "name": "Learning to Business",
+      "version": "v2",
+      "from": "learning",
+      "to": "business",
+      "mp4": "videos/learning-business-v2.mp4",
+      "webm": "videos/learning-business-v2.webm",
+      "posterFirst": "videos/learning.webp",
+      "posterLast": "videos/business.webp"
+    },
+    {
+      "id": "business-legislation",
+      "name": "Business to Legislation",
+      "version": "v2",
+      "from": "business",
+      "to": "legislation",
+      "mp4": "videos/business-legislation-v2.mp4",
+      "webm": "videos/business-legislation-v2.webm",
+      "posterFirst": "videos/business.webp",
+      "posterLast": "videos/legislation.webp"
+    },
+    {
+      "id": "legislation-digital",
+      "name": "Legislation to Digital",
+      "version": "v3",
+      "from": "legislation",
+      "to": "digital",
+      "mp4": "videos/legislation-digital-v2.mp4",
+      "webm": "videos/legislation-digital-v2.webm",
+      "posterFirst": "videos/legislation.webp",
+      "posterLast": "videos/digital.webp"
+    },
+    {
+      "id": "digital-heritage",
+      "name": "Digital to Heritage",
+      "version": "v6",
+      "from": "digital",
+      "to": "heritage",
+      "mp4": "videos/digital-heritage-v2.mp4",
+      "webm": "videos/digital-heritage-v2.webm",
+      "posterFirst": "videos/digital.webp",
+      "posterLast": "videos/heritage.webp"
+    },
+    {
+      "id": "heritage-ethics",
+      "name": "Heritage to Ethics",
+      "version": "v2",
+      "from": "heritage",
+      "to": "ethics",
+      "mp4": "videos/heritage-ethics-v2.mp4",
+      "webm": "videos/heritage-ethics-v2.webm",
+      "posterFirst": "videos/heritage.webp",
+      "posterLast": "videos/ethics.webp"
+    },
+    {
+      "id": "ethics-results",
+      "name": "Ethics to Results",
+      "version": "v2",
+      "from": "ethics",
+      "to": "results",
+      "mp4": "videos/ethics-results-v2.mp4",
+      "webm": "videos/ethics-results-v2.webm",
+      "posterFirst": "videos/ethics.webp",
+      "posterLast": "videos/results.webp"
+    }
+  ]
+}

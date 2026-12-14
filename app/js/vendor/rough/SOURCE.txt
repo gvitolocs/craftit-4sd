@@ -1,0 +1,1 @@
+Rough.js 4.6.6, from the npm registry (package roughjs, tarball sha256 373873b2c3f1b7ddba878525c774816057c5818029780c7fba081f06018ba78c). MIT, see LICENSE.

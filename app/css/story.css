@@ -1,0 +1,176 @@
+/**
+ * The picture story: the marks on the photograph and the story's own line in the caption.
+ *
+ * This file is separate from style.css on purpose, so the story can be switched off by dropping the link.
+ * Nothing here moves the photograph: the camera writes `translate` and `scale` on the <img> itself, which
+ * compose with the Stage's own `transform` slide instead of fighting it.
+ */
+
+/* Above the photograph (z-index -3) and the scrim (-2), below the glass card (8) and any sticker layer. */
+.story-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  contain: layout style;
+}
+.story-layer.is-on {
+  opacity: 1;
+}
+
+/* A mark sits with its origin on the spot, so everything inside it is measured from there. */
+.story-mark {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.story-mark.is-on {
+  opacity: 1;
+}
+
+/* The ring: 14 px across, a 2 px stroke with 1 px of ink around it, so it reads on the pale and on the dark
+   part of the same photograph. White for what can be seen, gold for what the visitor said. */
+.story-ring {
+  position: absolute;
+  z-index: 2;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--mark, #fff);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(11, 28, 45, 0.75);
+}
+
+/* The line from ring to chip, and the film's one line between two spots. */
+.story-stem {
+  position: absolute;
+  z-index: 1;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 28, 45, 0.75);
+  opacity: 0.85;
+  transform-origin: 0 50%;
+}
+
+/* The words sit on a chip of the caption card's own glass, so they read at a glance on any photograph. The ink is
+   written here and not taken from --ink: on the assessment stage that variable is the white of the frosted panels, and
+   this chip is the other way round — navy words on a light chip — whatever the stage around it is painted. */
+.story-chip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  /* The mark is a point, so a chip that may wrap has to be measured against its own text, not against nothing. */
+  width: max-content;
+  white-space: normal;
+  max-width: 240px;
+  color: #0b1c2d;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 8px 20px rgba(11, 28, 45, 0.22);
+}
+.story-chip.is-told {
+  border-left: 3px solid var(--gold, #d9b13b);
+}
+.story-chip.is-told .story-label {
+  font-weight: 600;
+}
+
+/* A told chip starts with its stop's shape, in the stop's own colour. */
+.story-shape {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--mark-color, var(--strand, #d9b13b));
+}
+.story-shape .shape {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* The story's sentence, one small line under the photograph's own caption. The glow needs solid ink to sit behind, so
+   the line steps down in size and weight only: a faded navy would lose its edge to the bloom. */
+.stage-caption .story-line {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--caption-ink, #fff);
+  max-width: 30ch;
+}
+
+/* Where the photograph came from: a smaller line under the story's own sentence, and a real link. */
+.stage-caption .story-source {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--caption-ink, #fff);
+  max-width: 46ch;
+}
+.stage-caption .story-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: currentColor;
+}
+.stage-caption .story-source a:hover {
+  color: var(--sky, #8ec5ea);
+  text-decoration-color: currentColor;
+}
+
+/* Phones: the story is the line and a plain push-in only; there is no room for marks. */
+@media (max-width: 760px) {
+  .story-layer {
+    display: none;
+  }
+  .stage-caption .story-source {
+    display: none;
+  }
+  .jr[data-mode="travel"] .stage-caption .story-line {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--caption-ink, #fff);
+  }
+}
+
+/* The stored choice, not the device alone: `reduce` in `data-motion` stops the cross-fade wherever it was set, and
+   `full` lets it run even on a device that asks for calm. With no attribute at all the device query decides. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .story-layer,
+  :root:not([data-motion='full']) .story-mark {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion='reduce'] .story-layer,
+  :root[data-motion='reduce'] .story-mark {
+    transition: none;
+  }
+}
+
+/* On paper the photograph is always shown whole, and nothing is drawn on it. */
+@media print {
+  .jr-media img {
+    translate: none !important;
+    scale: none !important;
+  }
+  .story-layer {
+    display: none !important;
+  }
+}

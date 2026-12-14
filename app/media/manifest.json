@@ -1,0 +1,132 @@
+{
+  "intro": {
+    "webm": null,
+    "mp4": null,
+    "posterFirst": null,
+    "posterLast": {
+      "avif": "intro-last.avif",
+      "webp": "intro-last.webp"
+    },
+    "duration": null
+  },
+  "strands": {
+    "learning": {
+      "wide": {
+        "avif": "strand-learning.avif",
+        "webp": "strand-learning.webp"
+      },
+      "portrait": {
+        "avif": "strand-learning-portrait.avif",
+        "webp": "strand-learning-portrait.webp"
+      },
+      "alt": "Participants working at long tables in a bright maker space during a CRAFT-IT workshop",
+      "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2025/06/Imagen-1-1.png"
+    },
+    "business": {
+      "wide": {
+        "avif": "strand-business.avif",
+        "webp": "strand-business.webp"
+      },
+      "portrait": {
+        "avif": "strand-business-portrait.avif",
+        "webp": "strand-business-portrait.webp"
+      },
+      "alt": "Felted garments, boots and knitwear from the mask-inspired collection hanging on a rail",
+      "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2026/06/Imagen-10.jpg"
+    },
+    "legislation": {
+      "wide": {
+        "avif": "strand-legislation.avif",
+        "webp": "strand-legislation.webp"
+      },
+      "portrait": {
+        "avif": "strand-legislation-portrait.avif",
+        "webp": "strand-legislation-portrait.webp"
+      },
+      "alt": "Paperwork, patterns and denim samples on a worktable",
+      "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2024/02/IMG_3406-1-min.jpg"
+    },
+    "digital": {
+      "wide": {
+        "avif": "strand-digital.avif",
+        "webp": "strand-digital.webp"
+      },
+      "portrait": {
+        "avif": "strand-digital-portrait.avif",
+        "webp": "strand-digital-portrait.webp"
+      },
+      "alt": "Prusa 3D printer printing a white textile-like lattice next to a laptop with the 3D model",
+      "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2025/06/image-1.png"
+    },
+    "heritage": {
+      "wide": {
+        "avif": "strand-heritage.avif",
+        "webp": "strand-heritage.webp"
+      },
+      "portrait": {
+        "avif": "strand-heritage-portrait.avif",
+        "webp": "strand-heritage-portrait.webp"
+      },
+      "alt": "Hand-woven wool tapestry in grey and cream with numbered sample tags pinned along the edge",
+      "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2025/12/cover-photo-scaled.jpg"
+    },
+    "ethics": {
+      "wide": {
+        "avif": "strand-ethics.avif",
+        "webp": "strand-ethics.webp"
+      },
+      "portrait": {
+        "avif": "strand-ethics-portrait.avif",
+        "webp": "strand-ethics-portrait.webp"
+      },
+      "alt": "Project partners at tables in a meeting room in Oulu, listening to a speaker beside a flip chart",
+      "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2025/12/DSC07209-1-scaled.jpg"
+    }
+  },
+  "results": {
+    "wide": {
+      "avif": "results.avif",
+      "webp": "results.webp"
+    },
+    "portrait": {
+      "avif": "results-portrait.avif",
+      "webp": "results-portrait.webp"
+    },
+    "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
+    "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2026/06/image-2.png"
+  },
+  "playbook": {
+    "stop-1": {
+      "wide": {
+        "jpg": "playbook/photo-dress-forms.jpg"
+      },
+      "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
+      "sourceUrl": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/",
+      "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
+    },
+    "stop-2": {
+      "wide": {
+        "jpg": "playbook/photo-nfc-workshop.jpg"
+      },
+      "alt": "Participants working at long tables in a bright maker space during a CRAFT-IT workshop",
+      "sourceUrl": "https://craft-it4sd.eu/digital-carriers-putting-nfc-into-action-to-explore-and-unlock-value-creation-potentials/",
+      "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
+    },
+    "stop-3": {
+      "wide": {
+        "jpg": "playbook/photo-printer.jpg"
+      },
+      "alt": "Prusa 3D printer printing a white textile-like lattice next to a laptop with the 3D model",
+      "sourceUrl": "https://craft-it4sd.eu/can-we-train-future-artisans-to-bring-sustainable-solutions-to-creative-communities/",
+      "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
+    },
+    "stop-4": {
+      "wide": {
+        "jpg": "playbook/photo-oulu-plenary.jpg"
+      },
+      "alt": "Project partners at tables in a meeting room in Oulu, listening to a speaker beside a flip chart",
+      "sourceUrl": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/",
+      "credit": "CRAFT-IT4SD · photo: Tommi Karjalaine, OAMK"
+    }
+  }
+}

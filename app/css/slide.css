@@ -1,0 +1,31 @@
+/* The slide-in of js/slide.js: the hidden state and the title's line masks, and nothing else. The hidden state
+   is a class the script adds, so a page with no script — or with reduced motion, or in print — shows its text. */
+
+/* An item that has not come in yet: it sits where the reveal starts from (24 px down, the rise of reveal() in
+   motion.js) and is transparent, so the animation has nothing to undo when it runs. */
+[data-slide=''].slide-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* A title's lines: one mask per line, cut at the <br> wraps already in the markup. The line is a block, so the
+   108% that hides it is measured against the line itself and not against the heading. */
+.slide-line {
+  display: block;
+  overflow: hidden;
+}
+.slide-line-i {
+  display: block;
+}
+.slide-pending .slide-line-i {
+  transform: translateY(108%);
+}
+
+/* Print: the words are on the paper whether or not anyone ever scrolled to them. */
+@media print {
+  [data-slide=''].slide-pending,
+  .slide-pending .slide-line-i {
+    opacity: 1;
+    transform: none;
+  }
+}

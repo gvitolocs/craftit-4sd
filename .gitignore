@@ -1,0 +1,24 @@
+recon/mirror/
+recon/mirror.log
+recon/page_*.html
+# Model-checking scratch: TLC's and tlaplusplus' state dumps and counterexample traces.
+states/
+*_TTrace_*
+.TLC-sequence
+tools/*/target/
+tools/*/target-*/
+/target/
+node_modules/
+.vercel/
+.playwright-cli/
+admin/Giuseppe_Vitolo_worktime_*.xlsx
+# Offload directories under work/, symlinked to another disk: no trailing slash, so git
+# matches the symlink itself and not only a real directory of that name.
+work/media
+work/review-shots/*
+!work/review-shots/*.mjs
+work/verify-fixtures
+work/resource-corpus
+work/classifier-benchmark
+work/resource-embeddings
+work/logs

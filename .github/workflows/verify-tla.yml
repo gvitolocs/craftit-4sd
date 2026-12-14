@@ -1,0 +1,133 @@
+name: verify-tla
+
+# Model-checks the TLA+ specs in specs/, twice over: the FIXED configuration has to hold
+# and the BUGGY configuration has to fail. The bug-finding half is the point - a spec that
+# passes both has stopped describing the code.
+#
+# Every branch runs this on push. A proof/<property> branch runs only the one spec its name
+# names, so pinning or re-checking a single property still verifies it; any other branch
+# (main included) runs all five. Java TLC is not built here - compiling tlaplus with ant is
+# the slow half of the pipeline - so run it locally with scripts/verify.sh -java.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    paths:
+      - specs/**
+      - scripts/verify.sh
+      - .github/workflows/verify-tla.yml
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: which spec to check
+        type: choice
+        default: all
+        options:
+          - all
+          - FilmStageLifecycle
+          - EditionStorageIsolation
+          - MobileMapSheetVisibility
+          - AdaptiveJourneyRouting
+          - ResourceRankingDeterminism
+      secs:
+        description: per-run timeout in seconds
+        type: string
+        default: '120'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-tla-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The checker is built once for all five specs and handed to the matrix as an artifact.
+  # cargo's target dir is cached, so a branch that only touches the specs rebuilds in seconds.
+  build:
+    name: build tlaplusplus
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Pin the ref to a release tag if the specs ever depend on a parser fix.
+      - uses: actions/checkout@v5
+        with:
+          repository: zoratu/tlaplusplus
+          path: tlaplusplus-src
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tlaplusplus-src
+
+      - name: build
+        run: |
+          cargo build --release --bin tlaplusplus --manifest-path tlaplusplus-src/Cargo.toml
+          mkdir -p checkers
+          cp tlaplusplus-src/target/release/tlaplusplus checkers/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checkers
+          path: checkers/
+          retention-days: 7
+
+  check:
+    name: ${{ matrix.spec }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        spec:
+          - FilmStageLifecycle
+          - EditionStorageIsolation
+          - MobileMapSheetVisibility
+          - AdaptiveJourneyRouting
+          - ResourceRankingDeterminism
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkers
+          path: checkers
+
+      # Which of the five this run is about: the hand-started choice wins, then the
+      # proof/<property> branch, and otherwise nothing is selected and all five run.
+      # The branch arrives through env, never pasted into the shell.
+      - name: the spec this run proves
+        id: want
+        env:
+          BRANCH: ${{ github.ref_name }}
+          CHOSEN: ${{ inputs.spec }}
+        run: |
+          case "$BRANCH" in
+            proof/film-stage-lifecycle)        s=FilmStageLifecycle ;;
+            proof/edition-storage-isolation)   s=EditionStorageIsolation ;;
+            proof/mobile-map-sheet-visibility) s=MobileMapSheetVisibility ;;
+            proof/adaptive-journey-routing)    s=AdaptiveJourneyRouting ;;
+            proof/resource-ranking-determinism) s=ResourceRankingDeterminism ;;
+            *)                                 s="" ;;
+          esac
+          if [[ -n "$CHOSEN" && "$CHOSEN" != all ]]; then
+            s="$CHOSEN"
+          fi
+          echo "spec=$s" >> "$GITHUB_OUTPUT"
+
+      - name: run
+        env:
+          SPEC: ${{ matrix.spec }}
+          WANT: ${{ steps.want.outputs.spec }}
+          SECS: ${{ inputs.secs }}
+          TLAPLUSPLUS: ${{ github.workspace }}/checkers/tlaplusplus
+        run: |
+          chmod +x "$TLAPLUSPLUS"
+          if [[ -n "$WANT" && "$WANT" != "$SPEC" ]]; then
+            echo "$SPEC: another spec is the business of $WANT"
+            exit 0
+          fi
+          bash scripts/verify.sh "$SPEC"

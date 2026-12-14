@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" aria-hidden="true">
+  <!-- chair with arm rail, flat side view -->
+  <rect x="84" y="12" width="10" height="138" fill="#0b1c2d"/>
+  <rect x="28" y="60" width="56" height="8" fill="#0b1c2d"/>
+  <rect x="28" y="68" width="8" height="16" fill="#0b1c2d"/>
+  <rect x="26" y="84" width="68" height="11" fill="#8ec5ea"/>
+  <rect x="28" y="95" width="10" height="55" fill="#0b1c2d"/>
+  <rect x="38" y="120" width="46" height="8" fill="#0b1c2d"/>
+</svg>
