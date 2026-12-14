@@ -41,7 +41,7 @@ tmo=; command -v timeout > /dev/null && tmo="timeout $secs"
 # --- which checker -------------------------------------------------------------
 rust_bin=""
 if ((java_only == 0)); then
-  if [[ -n "${TLAPLUSPLUS:-}" ]] && "$TLAPLUSPLUS" --version > /dev/null 2>&1; then
+  if [[ -n "${TLAPLUSPLUS:-}" ]] && [[ -x "$TLAPLUSPLUS" ]]; then
     rust_bin="$TLAPLUSPLUS"
   elif command -v tlaplusplus > /dev/null 2>&1; then
     rust_bin=$(command -v tlaplusplus)
