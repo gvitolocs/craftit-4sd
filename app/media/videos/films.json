@@ -44,7 +44,7 @@
     {
       "id": "legislation-digital",
       "name": "Legislation to Digital",
-      "version": "v3",
+      "version": "v4",
       "from": "legislation",
       "to": "digital",
       "mp4": "videos/legislation-digital-v2.mp4",
