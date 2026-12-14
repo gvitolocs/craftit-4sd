@@ -29,6 +29,11 @@
 
   With namespaced keys the two editions cannot see each other and the tool keeps its own
   saved visit.
+
+  Shape of the state: the two localStorage entries are one function per key, each indexed
+  by the edition that owns the slot, and the in-flight write is two plain values rather
+  than a record. That keeps every read, write and type test a checker has to do on this
+  model an ordinary function of one string argument.
 *)
 
 EXTENDS Integers, FiniteSets
@@ -46,15 +51,23 @@ Bases == {"journey", "share"}
 
 NoVal == "none"
 Val == {NoVal} \cup Editions
-(* The in-flight write, and the idle stand-in for "no write". Idle keeps the record's shape:
-   TLC will not compare a record with a string, and TypeOK's set holds both cases. *)
-NoBusy == [tab |-> "none", base |-> "none"]
+NoBusy == "none"
+Tabs == {NoBusy} \cup Editions
+BaseStates == {NoBusy} \cup Bases
 Screens == {"intro", "resume", "journey", "saving", "failed"}
 Flags == {"on", "off"}
 
-VARIABLES local, sess, screen, blocked, flips, busy
+VARIABLES localJourney, localShare, sess, screen, blocked, flips, busyTab, busyBase
 
-vars == <<local, sess, screen, blocked, flips, busy>>
+(* localJourney : craftit.journey.v1, per edition
+   localShare   : craftit.share.v1, per edition
+   sess         : visit.js's sessionStorage mark, per tab
+   screen       : what the tab shows: intro, the resume link, the journey, or saving
+   blocked      : the tabs whose storage the browser refuses
+   flips        : how often that setting has been changed, capped by MaxFlips
+   busyTab      : the tab with a write in flight, or NoBusy
+   busyBase     : which entry that write is going to, or NoBusy *)
+vars == <<localJourney, localShare, sess, screen, blocked, flips, busyTab, busyBase>>
 
 (* Which storage slot a write by edition e goes to. The fixed model gives each edition
    its own namespaced slot; the buggy build addresses the original's slot whatever
@@ -62,34 +75,46 @@ vars == <<local, sess, screen, blocked, flips, busy>>
 Slot(e) == IF NamespaceVideoKeys THEN e ELSE "tool"
 
 Init ==
-  /\ local = [p \in Bases \X Editions |-> NoVal]
+  /\ localJourney = [e \in Editions |-> NoVal]
+  /\ localShare = [e \in Editions |-> NoVal]
   /\ sess = [e \in Editions |-> "off"]
   /\ screen = [e \in Editions |-> "intro"]
   /\ blocked = {}
   /\ flips = 0
-  /\ busy = NoBusy
+  /\ busyTab = NoBusy
+  /\ busyBase = NoBusy
 
 (* A write begins: localStorage.setItem, then the sessionStorage mark of visit.js. One
    write is in flight at a time (the tool saves synchronously, one answer at a time). *)
 StartSave(e, b) ==
-  /\ busy = NoBusy
-  /\ busy' = [tab |-> e, base |-> b]
+  /\ busyTab = NoBusy
+  /\ busyBase = NoBusy
+  /\ busyTab' = e
+  /\ busyBase' = b
   /\ screen' = [screen EXCEPT ![e] = "saving"]
-  /\ UNCHANGED <<local, sess, blocked, flips>>
+  /\ UNCHANGED <<localJourney, localShare, sess, blocked, flips>>
 
 (* The write lands. A blocked storage swallows it - the try/catch of app.js's save() and
    visit.js's setActive() - and the in-memory journey is unaffected. *)
 FinishSave ==
-  /\ busy # NoBusy
-  /\ local' = IF busy.tab \in blocked
-              THEN local
-              ELSE [local EXCEPT ![<<busy.base, Slot(busy.tab)>>] = busy.tab]
-  /\ sess' = IF /\ busy.base = "journey"
-                /\ busy.tab \notin blocked
-             THEN [sess EXCEPT ![busy.tab] = "on"]
+  /\ busyTab # NoBusy
+  /\ localJourney' =
+       IF /\ busyBase = "journey"
+          /\ busyTab \notin blocked
+       THEN [localJourney EXCEPT ![Slot(busyTab)] = busyTab]
+       ELSE localJourney
+  /\ localShare' =
+       IF /\ busyBase = "share"
+          /\ busyTab \notin blocked
+       THEN [localShare EXCEPT ![Slot(busyTab)] = busyTab]
+       ELSE localShare
+  /\ sess' = IF /\ busyBase = "journey"
+                /\ busyTab \notin blocked
+             THEN [sess EXCEPT ![busyTab] = "on"]
              ELSE sess
-  /\ screen' = [screen EXCEPT ![busy.tab] = "journey"]
-  /\ busy' = NoBusy
+  /\ screen' = [screen EXCEPT ![busyTab] = "journey"]
+  /\ busyTab' = NoBusy
+  /\ busyBase' = NoBusy
   /\ UNCHANGED <<blocked, flips>>
 
 (* A reload of the tab. resumableIds() needs this tab's own sessionStorage mark AND the
@@ -100,9 +125,9 @@ Reload(e) ==
   /\ screen' = [screen EXCEPT ![e] =
                   IF e \in blocked THEN "intro"
                   ELSE IF /\ sess[e] = "on"
-                       /\ local[<<"journey", e>>] # NoVal
+                       /\ localJourney[e] # NoVal
                   THEN "resume" ELSE "intro"]
-  /\ UNCHANGED <<local, sess, blocked, flips, busy>>
+  /\ UNCHANGED <<localJourney, localShare, sess, blocked, flips, busyTab, busyBase>>
 
 (* A second tab on the same page: localStorage is shared, sessionStorage is not, so a
    new visit opens on the intro with a "Continue" link rather than on the answers
@@ -110,19 +135,19 @@ Reload(e) ==
 NewTab(e) ==
   /\ sess' = [sess EXCEPT ![e] = "off"]
   /\ screen' = [screen EXCEPT ![e] = "intro"]
-  /\ UNCHANGED <<local, blocked, flips, busy>>
+  /\ UNCHANGED <<localJourney, localShare, blocked, flips, busyTab, busyBase>>
 
 Block(e) ==
   /\ e \notin blocked
   /\ flips < MaxFlips
   /\ blocked' = blocked \cup {e}
   /\ flips' = flips + 1
-  /\ UNCHANGED <<local, sess, screen, busy>>
+  /\ UNCHANGED <<localJourney, localShare, sess, screen, busyTab, busyBase>>
 
 Unblock(e) ==
   /\ e \in blocked
   /\ blocked' = blocked \ {e}
-  /\ UNCHANGED <<local, sess, screen, flips, busy>>
+  /\ UNCHANGED <<localJourney, localShare, sess, screen, flips, busyTab, busyBase>>
 
 Next ==
   \/ \E e \in Editions, b \in Bases : StartSave(e, b)
@@ -135,24 +160,27 @@ Next ==
 (* --- Safety --- *)
 
 TypeOK ==
-  /\ local \in [Bases \X Editions -> Val]
+  /\ localJourney \in [Editions -> Val]
+  /\ localShare \in [Editions -> Val]
   /\ sess \in [Editions -> Flags]
   /\ screen \in [Editions -> Screens]
   /\ blocked \subseteq Editions
   /\ flips \in 0..MaxFlips
-  /\ busy \in {NoBusy} \cup [tab: Editions, base: Bases]
+  /\ busyTab \in Tabs
+  /\ busyBase \in BaseStates
 
 (* Every stored entry says which edition wrote it, and that edition owns the slot. The
    video pilot overwriting craftit.journey.v1 is what makes this fail. *)
 NoCrossEditionContamination ==
-  \A b \in Bases : \A e \in Editions : local[<<b, e>>] # NoVal => local[<<b, e>>] = e
+  /\ \A e \in Editions : localJourney[e] # NoVal => localJourney[e] = e
+  /\ \A e \in Editions : localShare[e] # NoVal => localShare[e] = e
 
 (* /self-assessment-tool only offers to resume a visit the tool itself saved: a resume
    state built from the video pilot's answers is the spurious "Continue my saved visit". *)
 OriginalResumeOnlyFromOriginalVisit ==
   screen["tool"] = "resume"
-    => (/\ local[<<"journey", "tool">>] # NoVal
-        /\ local[<<"journey", "tool">>] = "tool")
+    => (/\ localJourney["tool"] # NoVal
+        /\ localJourney["tool"] = "tool")
 
 (* Every read and write in the model goes through the guarded paths of app.js (the
    storage() helper and save()'s try/catch) and visit.js (setActive, resumableIds), so a
@@ -177,7 +205,8 @@ Fair == Wf(FinishSave)
 
 Spec == Init /\ [][Next]_vars /\ Fair
 
-SavesSettle == []<>(busy = NoBusy /\ screen["tool"] # "saving")
+SavesSettle ==
+  []<>(busyTab = NoBusy /\ busyBase = NoBusy /\ screen["tool"] # "saving")
 
 Property == SavesSettle
 

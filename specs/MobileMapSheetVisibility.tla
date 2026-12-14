@@ -76,6 +76,21 @@ VARIABLES mode, chosen, sheetClass, sheetOpen, prevFocus, focus, leak, scrollY, 
    globeY     : the globe's rotation, which only a drag on the map may change *)
 vars == <<mode, chosen, sheetClass, sheetOpen, prevFocus, focus, leak, scrollY, globeY>>
 
+(* What the two viewport-driven actions decide, as plain functions of the state: while
+   these decisions sat in a LET block wrapped around the primed assignments, tlaplusplus
+   gave Choose and Rotate no successors at all, so they are spelled out here instead. *)
+
+(* The element that had the focus when the card was opened: the focus itself with no sheet
+   up, sheetFrom once there is one (main.js:453-456). *)
+Origin == IF ~sheetClass THEN focus ELSE prevFocus
+
+(* Whether the card carries the sheet class after the viewport becomes m. With a resize
+   listener syncSheet() re-decides from the new viewport; without one the class simply
+   stays where the last pick left it. *)
+UpAfter(m) == IF SyncOnResize THEN chosen # NoPlace /\ SheetMode(m) ELSE sheetClass
+GoesDown(m) == sheetClass /\ ~UpAfter(m)
+ComesUp(m) == ~sheetClass /\ UpAfter(m)
+
 Init ==
   /\ mode = "desktop"
   /\ chosen = NoPlace
@@ -93,17 +108,16 @@ Init ==
 Choose(p) ==
   /\ p \in Places
   /\ p # chosen
-  /\ LET wants == SheetMode(mode)
-         from == IF ~sheetClass THEN focus ELSE prevFocus
-     IN  /\ chosen' = p
-         /\ sheetClass' = wants
-         /\ sheetOpen' = wants
-         /\ prevFocus' = IF wants THEN from ELSE "none"
-         /\ focus' = IF wants THEN "sheetClose"
-                     ELSE IF sheetClass /\ from # "none" THEN from ELSE focus
-         /\ leak' = IF ~wants THEN FALSE ELSE leak
-         /\ scrollY' = IF wants THEN 0 ELSE scrollY
-         /\ UNCHANGED <<mode, globeY>>
+  /\ chosen' = p
+  /\ sheetClass' = SheetMode(mode)
+  /\ sheetOpen' = SheetMode(mode)
+  /\ prevFocus' = IF SheetMode(mode) THEN Origin ELSE "none"
+  /\ focus' = IF SheetMode(mode)
+              THEN "sheetClose"
+              ELSE IF sheetClass /\ Origin # "none" THEN Origin ELSE focus
+  /\ leak' = IF ~SheetMode(mode) THEN FALSE ELSE leak
+  /\ scrollY' = IF SheetMode(mode) THEN 0 ELSE scrollY
+  /\ UNCHANGED <<mode, globeY>>
 
 (* Close, Escape (main.js:543-545) or picking nothing: the sheet comes down and the
    focus goes back to whatever opened it (main.js:445-451). *)
@@ -142,21 +156,18 @@ DragMap ==
 Rotate(m) ==
   /\ m \in Modes
   /\ m # mode
-  /\ LET up == IF SyncOnResize THEN chosen # NoPlace /\ SheetMode(m) ELSE sheetClass
-         goesDown == sheetClass /\ ~up
-         comesUp == ~sheetClass /\ up
-     IN  /\ mode' = m
-         /\ sheetClass' = up
-         /\ sheetOpen' = up
-         /\ prevFocus' = IF comesUp THEN focus
-                         ELSE IF goesDown THEN "none"
-                         ELSE prevFocus
-         /\ focus' = IF comesUp THEN "sheetClose"
-                     ELSE IF goesDown /\ prevFocus # "none" THEN prevFocus
-                     ELSE focus
-         /\ leak' = IF goesDown THEN FALSE ELSE leak
-         /\ scrollY' = IF comesUp THEN 0 ELSE scrollY
-         /\ UNCHANGED <<chosen, globeY>>
+  /\ mode' = m
+  /\ sheetClass' = UpAfter(m)
+  /\ sheetOpen' = UpAfter(m)
+  /\ prevFocus' = IF ComesUp(m) THEN focus
+                  ELSE IF GoesDown(m) THEN "none"
+                  ELSE prevFocus
+  /\ focus' = IF ComesUp(m) THEN "sheetClose"
+              ELSE IF GoesDown(m) /\ prevFocus # "none" THEN prevFocus
+              ELSE focus
+  /\ leak' = IF GoesDown(m) THEN FALSE ELSE leak
+  /\ scrollY' = IF ComesUp(m) THEN 0 ELSE scrollY
+  /\ UNCHANGED <<chosen, globeY>>
 
 Next ==
   \/ Choose("flanders") \/ Choose("skane") \/ Choose("estonia")
