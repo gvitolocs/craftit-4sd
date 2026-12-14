@@ -64,7 +64,7 @@ test('video journey has one intro and a film for each forward change', async () 
 test('each forward film joins two of the cohesive keyframes, and both are the stills on screen', async () => {
   const films = (await readFilms()).filter((film) => film.from);
   assert.equal(films.length, 7, 'seven forward films');
-  assert.deepEqual(films.map((film) => film.version), ['v2', 'v2', 'v2', 'v3', 'v6', 'v2', 'v2']);
+  assert.deepEqual(films.map((film) => film.version), ['v2', 'v2', 'v2', 'v3', 'v7', 'v2', 'v2']);
 
   for (const film of films) {
     // The clip opens on the still the reader is leaving and ends on the one they arrive at: that is the whole seam.

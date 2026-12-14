@@ -55,7 +55,7 @@
     {
       "id": "digital-heritage",
       "name": "Digital to Heritage",
-      "version": "v6",
+      "version": "v7",
       "from": "digital",
       "to": "heritage",
       "mp4": "videos/digital-heritage-v2.mp4",
