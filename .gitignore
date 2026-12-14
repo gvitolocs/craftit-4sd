@@ -22,3 +22,4 @@ work/resource-corpus
 work/classifier-benchmark
 work/resource-embeddings
 work/logs
+.tlapp/

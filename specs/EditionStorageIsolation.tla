@@ -98,20 +98,15 @@ StartSave(e, b) ==
    visit.js's setActive() - and the in-memory journey is unaffected. *)
 FinishSave ==
   /\ busyTab # NoBusy
-  /\ localJourney' =
-       IF /\ busyBase = "journey"
-          /\ busyTab \notin blocked
-       THEN [localJourney EXCEPT ![Slot(busyTab)] = busyTab]
-       ELSE localJourney
-  /\ localShare' =
-       IF /\ busyBase = "share"
-          /\ busyTab \notin blocked
-       THEN [localShare EXCEPT ![Slot(busyTab)] = busyTab]
-       ELSE localShare
-  /\ sess' = IF /\ busyBase = "journey"
-                /\ busyTab \notin blocked
-             THEN [sess EXCEPT ![busyTab] = "on"]
-             ELSE sess
+  /\ localJourney' = (IF (busyBase = "journey" /\ busyTab \notin blocked)
+                     THEN [localJourney EXCEPT ![Slot(busyTab)] = busyTab]
+                     ELSE localJourney)
+  /\ localShare' = (IF (busyBase = "share" /\ busyTab \notin blocked)
+                    THEN [localShare EXCEPT ![Slot(busyTab)] = busyTab]
+                    ELSE localShare)
+  /\ sess' = (IF (busyBase = "journey" /\ busyTab \notin blocked)
+              THEN [sess EXCEPT ![busyTab] = "on"]
+              ELSE sess)
   /\ screen' = [screen EXCEPT ![busyTab] = "journey"]
   /\ busyTab' = NoBusy
   /\ busyBase' = NoBusy
@@ -123,10 +118,11 @@ FinishSave ==
 Reload(e) ==
   /\ screen[e] # "saving"
   /\ screen' = [screen EXCEPT ![e] =
-                  IF e \in blocked THEN "intro"
-                  ELSE IF /\ sess[e] = "on"
-                       /\ localJourney[e] # NoVal
-                  THEN "resume" ELSE "intro"]
+                  (IF e \in blocked
+                   THEN "intro"
+                   ELSE (IF (sess[e] = "on" /\ localJourney[e] # NoVal)
+                            THEN "resume"
+                            ELSE "intro"))]
   /\ UNCHANGED <<localJourney, localShare, sess, blocked, flips, busyTab, busyBase>>
 
 (* A second tab on the same page: localStorage is shared, sessionStorage is not, so a

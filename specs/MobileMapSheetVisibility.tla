@@ -91,6 +91,20 @@ UpAfter(m) == IF SyncOnResize THEN chosen # NoPlace /\ SheetMode(m) ELSE sheetCl
 GoesDown(m) == sheetClass /\ ~UpAfter(m)
 ComesUp(m) == ~sheetClass /\ UpAfter(m)
 
+(* The two focus decisions, likewise: a top-level definition may spread an IF over lines,
+   an action's conjunction list must not. *)
+FocusOnChoose ==
+  IF SheetMode(mode)
+  THEN "sheetClose"
+  ELSE IF sheetClass /\ Origin # "none" THEN Origin ELSE focus
+
+OriginOnRotate(m) ==
+  IF ComesUp(m) THEN focus ELSE (IF GoesDown(m) THEN "none" ELSE prevFocus)
+
+FocusOnRotate(m) ==
+  IF ComesUp(m) THEN "sheetClose"
+  ELSE (IF GoesDown(m) /\ prevFocus # "none" THEN prevFocus ELSE focus)
+
 Init ==
   /\ mode = "desktop"
   /\ chosen = NoPlace
@@ -111,12 +125,10 @@ Choose(p) ==
   /\ chosen' = p
   /\ sheetClass' = SheetMode(mode)
   /\ sheetOpen' = SheetMode(mode)
-  /\ prevFocus' = IF SheetMode(mode) THEN Origin ELSE "none"
-  /\ focus' = IF SheetMode(mode)
-              THEN "sheetClose"
-              ELSE IF sheetClass /\ Origin # "none" THEN Origin ELSE focus
-  /\ leak' = IF ~SheetMode(mode) THEN FALSE ELSE leak
-  /\ scrollY' = IF SheetMode(mode) THEN 0 ELSE scrollY
+  /\ prevFocus' = (IF SheetMode(mode) THEN Origin ELSE "none")
+  /\ focus' = FocusOnChoose
+  /\ leak' = (IF ~SheetMode(mode) THEN FALSE ELSE leak)
+  /\ scrollY' = (IF SheetMode(mode) THEN 0 ELSE scrollY)
   /\ UNCHANGED <<mode, globeY>>
 
 (* Close, Escape (main.js:543-545) or picking nothing: the sheet comes down and the
@@ -159,14 +171,10 @@ Rotate(m) ==
   /\ mode' = m
   /\ sheetClass' = UpAfter(m)
   /\ sheetOpen' = UpAfter(m)
-  /\ prevFocus' = IF ComesUp(m) THEN focus
-                  ELSE IF GoesDown(m) THEN "none"
-                  ELSE prevFocus
-  /\ focus' = IF ComesUp(m) THEN "sheetClose"
-              ELSE IF GoesDown(m) /\ prevFocus # "none" THEN prevFocus
-              ELSE focus
-  /\ leak' = IF GoesDown(m) THEN FALSE ELSE leak
-  /\ scrollY' = IF ComesUp(m) THEN 0 ELSE scrollY
+  /\ prevFocus' = OriginOnRotate(m)
+  /\ focus' = FocusOnRotate(m)
+  /\ leak' = (IF GoesDown(m) THEN FALSE ELSE leak)
+  /\ scrollY' = (IF ComesUp(m) THEN 0 ELSE scrollY)
   /\ UNCHANGED <<chosen, globeY>>
 
 Next ==
