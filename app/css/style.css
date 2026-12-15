@@ -5539,11 +5539,12 @@ a.brand img,
 .glass-dialog :focus-visible {
   outline: 3px solid var(--frost-ring);
 }
-/* The prompts and headings the journey moves focus to programmatically carry tabindex="-1"; a ring on a click or a
-   script focus is noise, the same element focused by keyboard is not. */
-.jr-q-prompt[tabindex="-1"]:focus:not(:focus-visible),
-.jr-intro h1[tabindex="-1"]:focus:not(:focus-visible),
-.result-focus h1[tabindex="-1"]:focus:not(:focus-visible) {
+/* The prompts and headings the journey moves focus to programmatically carry tabindex="-1"; a ring on them is noise.
+   Chromium treats a programmatic .focus() on a fresh reload, before any pointer click, as :focus-visible, so the
+   suppression must be unconditional here. Interactive controls keep their full :focus-visible outlines. */
+.jr-q-prompt[tabindex="-1"]:focus,
+.jr-intro h1[tabindex="-1"]:focus,
+.result-focus h1[tabindex="-1"]:focus {
   outline: none;
 }
 

@@ -260,10 +260,11 @@ test('the animated edition never fetches the picture story the keyframes have no
 });
 
 test('a restart clears its hash, and the answers land with the heading instead of an empty glass box', async () => {
-  const [appSource, panelSource, cssSource] = await Promise.all([
+  const [appSource, panelSource, cssSource, reportSource] = await Promise.all([
     readFile(new URL('../js/app.js', import.meta.url), 'utf8'),
     readFile(new URL('../js/journey/panel.js', import.meta.url), 'utf8'),
     readFile(new URL('../css/style.css', import.meta.url), 'utf8'),
+    readFile(new URL('../js/journey/report.js', import.meta.url), 'utf8'),
   ]);
 
   // Restarting leaves the report it came from, so its #report hash leaves with it: kept in the URL the browser would
@@ -283,11 +284,22 @@ test('a restart clears its hash, and the answers land with the heading instead o
   );
   assert.equal(panelSource.includes('380 + index * 85'), false, 'the empty-box delay is gone');
 
-  // The two sheet rules the journey leans on: a scrollbar tinted to the strand rather than the browser default, and no
-  // ring on a heading the journey focuses itself (the question prompt is focused on every reveal).
+  // The sheet rules the journey leans on: a scrollbar tinted to the strand rather than the browser default, and no
+  // ring on a heading the journey focuses itself (the question prompt is focused on every reveal). Chromium treats a
+  // programmatic focus on a fresh reload as :focus-visible, so the suppression is unconditional on the tabindex="-1"
+  // landmarks only.
   assert.ok(cssSource.includes('scrollbar-color'), 'the scrollbar is tinted by the sheet');
   assert.ok(
-    cssSource.includes(':focus:not(:focus-visible)'),
+    cssSource.includes('.jr-q-prompt[tabindex="-1"]:focus'),
     'a programmatically focused heading shows no focus ring',
   );
+  assert.equal(
+    cssSource.includes('.jr-q-prompt[tabindex="-1"]:focus:not(:focus-visible)'),
+    false,
+    'the suppressed focus ring is not gated on :focus-visible',
+  );
+
+  // Side radar labels align outward so a label at score 100 never crosses back over the vertex icons.
+  assert.match(reportSource, /isRight \? 'start' : 'end'/, 'side radar labels anchor away from the polygon');
+  assert.match(reportSource, /text-anchor="\$\{anchor\}"/, 'the radar label carries the computed anchor');
 });

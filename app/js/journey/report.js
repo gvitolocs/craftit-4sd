@@ -28,9 +28,8 @@ const BAND_TEXT = {
   advanced: 'Advanced · embedded across the ecosystem, continuously improved and a driver of innovation.',
 };
 
-const RADAR_CENTER = { x: 250, y: 240 };
-const GRID_RADIUS = 172;
-const LABEL_RADIUS = 216;
+const RADAR_CENTER = { x: 260, y: 240 };
+const GRID_RADIUS = 148;
 
 function focusItem(strands, scoresById, id) {
   const index = strands.findIndex((strand) => strand.id === id);
@@ -85,12 +84,18 @@ function radar(strands, scoresById) {
   const axes = strands
     .map((strand, index) => {
       const [x, y] = point(index, GRID_RADIUS);
-      const [labelX, labelY] = point(index, LABEL_RADIUS);
+      const isTop = index === 0;
+      const isBottom = index === 3;
+      const isRight = index === 1 || index === 2;
+      // Outward-aligned anchors so a label at score 100 never crosses back over the vertex icon.
+      const anchor = isTop || isBottom ? 'middle' : isRight ? 'start' : 'end';
+      const labelX = isTop || isBottom ? x : isRight ? x + 16 : x - 16;
+      const labelY = isTop ? y - 24 : isBottom ? y + 30 : y + 5;
       const score = scoresById[strand.id] ?? '–';
       return (
         `<path d="M${RADAR_CENTER.x} ${RADAR_CENTER.y}L${x} ${y}" class="radar-grid"/>` +
-        `<text x="${labelX}" y="${labelY}" text-anchor="middle">` +
-        `${esc(LABELS[index])}<tspan class="radar-score" dx="6">${esc(score)}</tspan></text>`
+        `<text x="${labelX}" y="${labelY}" text-anchor="${anchor}">` +
+        `${esc(LABELS[index])}<tspan class="radar-score" dx="5">${esc(score)}</tspan></text>`
       );
     })
     .join('');
@@ -112,8 +117,8 @@ function radar(strands, scoresById) {
     .join(', ');
 
   return (
-    `<svg class="radar" viewBox="0 0 500 480" role="img" aria-label="Scores by area: ${esc(label)}">` +
-    '<defs><clipPath id="radar-draw"><rect class="radar-wipe" x="0" y="0" width="500" height="480"/></clipPath></defs>' +
+    `<svg class="radar" viewBox="0 0 520 480" role="img" aria-label="Scores by area: ${esc(label)}">` +
+    '<defs><clipPath id="radar-draw"><rect class="radar-wipe" x="0" y="0" width="520" height="480"/></clipPath></defs>' +
     grid +
     axes +
     `<g class="radar-polygon" clip-path="url(#radar-draw)"><polygon points="${polygonPoints(
