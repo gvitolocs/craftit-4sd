@@ -22,7 +22,9 @@
 
    Contrast. Body text is ink rgb(29,29,27) on white or paper cards, never set small on a colour
    band: on the yellow band ink measures 9.4:1, on the blue 5.6:1, on the green 4.9:1. Large band
-   headings are white, as the house style asks. The two small texts that have to sit on a band — the
+   headings are white, as the house style asks — except on the two light slabs, the orange and the
+   yellow, where white falls to about 2:1 and those headings take ink instead. The two small texts
+   that have to sit on a band — the
    kicker and the chapter line — are set as ink on a paper chip, so they keep 11:1 or better on all
    five colours. */
 
@@ -194,6 +196,99 @@ button:focus-visible,
 }
 
 /* ------------------------------------------------------------------ */
+/* The station jump bar                                                 */
+/* ------------------------------------------------------------------ */
+
+/* One tidy row of anchors held to the same 1200 px measure as the rest of the page, the paper carried
+   full width so a band never shows through beside the bar. The links run sideways rather than wrapping:
+   a sticky bar of three rows would spend a phone's whole screen before the report began. The vertical
+   padding is the room the focus ring needs, since a scroll container clips at its own edge. */
+.b-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.4vw, 26px);
+  padding: 8px max(var(--gutter), calc((100% - var(--maxw)) / 2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.b-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.b-nav-brand {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The lockup is two stacked lines, so its own ratio is nothing like the 120 x 44 the markup reserves:
+   the height is set here and `contain` keeps the letters undistorted at whatever width that leaves. */
+.b-nav-brand img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.b-nav-links {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.4vw, 16px);
+}
+
+.b-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.b-nav-back {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .b-nav-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .b-nav-back:hover {
+    background: var(--ink);
+    color: var(--card);
+  }
+}
+
+/* Every anchor the bar points at has to land below it rather than under it. */
+.band,
+.b-table {
+  scroll-margin-top: 68px;
+}
+
+/* ------------------------------------------------------------------ */
 /* Shared type                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -271,8 +366,9 @@ button:focus-visible,
 }
 
 /* The headline and the paper shapes share this row, and the photograph lies below it, so a shape can
-   never come to rest on the photograph or on the words. From 1300 px the shapes stand in a column of
-   their own beside the headline; below it that column is left out and the headline takes the width. */
+   never come to rest on the photograph or on the words. From 1100 px — a standard laptop — the shapes
+   stand in a column of their own beside the headline; below it that column is left out and the headline
+   takes the width. */
 .b-open-top {
   max-width: var(--maxw);
   margin-inline: auto;
@@ -289,7 +385,7 @@ button:focus-visible,
   display: none;
 }
 
-@media (min-width: 1300px) {
+@media (min-width: 1100px) {
   .b-open-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(64px, 7vw, 104px);
@@ -370,6 +466,22 @@ button:focus-visible,
   margin-inline: auto;
   padding-inline: var(--gutter);
   margin-bottom: 12px;
+}
+
+/* The one line that says the tabletop is meant for the hand. It describes the drag, so a page in still
+   mode — where nothing moves and nothing can be dragged — leaves it out, and paper never needs telling. */
+.b-table-hint {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  margin-bottom: clamp(16px, 3.4vw, 28px);
+  padding-inline: var(--gutter);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+html.still .b-table-hint {
+  display: none;
 }
 
 /* The tabletop: one flex row of tools standing on its bottom rule, wrapping to more rows when the width
@@ -564,25 +676,28 @@ html.motion .b-dropped > .b-obj {
 
 /* The cut is a strip of the page colour across the top and the bottom of the slab. Both are cut on
    the same diagonal, so two bands side by side leave a constant paper gutter between them and the
-   slab reads as one sheared piece of paper. */
+   slab reads as one sheared piece of paper. The strip is two pixels taller than the slant and set a
+   pixel past the edge on the side that meets the slab: at an exact fit the diagonal of the cut and the
+   diagonal of the slab are two separate antialiased edges, and a hairline of slab colour reads between
+   them. Overlapping kills it at every device pixel ratio. */
 .band::before,
 .band::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  height: var(--slant);
+  height: calc(var(--slant) + 2px);
   background-color: var(--cut);
   pointer-events: none;
 }
 
 .band::before {
-  top: 0;
+  top: -1px;
   clip-path: polygon(0 0, 100% 0, 100% 30%, 0 100%);
 }
 
 .band::after {
-  bottom: 0;
+  bottom: -1px;
   clip-path: polygon(0 100%, 100% 30%, 100% 100%);
 }
 
@@ -606,6 +721,15 @@ html.motion .b-dropped > .b-obj {
 .band .b-h,
 .band .b-title {
   color: var(--card);
+}
+
+/* White on the two light slabs is not a heading, it is a smudge: 2.1:1 on the orange and 1.9:1 on the
+   yellow. Ink on those two measures 8:1 and 9.4:1, so the house style keeps its white where the colour
+   is dark enough to carry it and these two go to ink instead. */
+.band--digital .b-h,
+.band--heritage .b-h,
+.band--learning .b-h {
+  color: var(--ink);
 }
 
 /* The two small texts a band carries go on a paper chip, in ink. fit-content keeps the chip tight,
@@ -643,8 +767,11 @@ html.motion .b-dropped > .b-obj {
   margin-bottom: 12px;
 }
 
+/* The chapter titles run long — Station 4's is eighty-nine capitals — and at the 9.6 vw the page's other
+   headlines use the longest of them came down in four lines beside a three-line stage. This measure keeps
+   every chapter to two or three lines across the station width. */
 .b-station-head .b-h {
-  font-size: clamp(30px, 9.6vw, 64px);
+  font-size: clamp(30px, 4.2vw, 56px);
   margin-bottom: 14px;
 }
 
@@ -698,7 +825,8 @@ html.motion .b-dropped > .b-obj {
   --b-dur: 760ms;
 }
 
-/* The body: five cards of the report, one column on a phone, two where they read side by side. */
+/* The body: five cards of the report, one to a row at every width. A card is only ever as tall as its own
+   words, so no band colour is left standing empty beside a shorter neighbour. */
 .b-station-body {
   display: grid;
   gap: clamp(16px, 3vw, 26px);
@@ -762,7 +890,8 @@ html.motion .b-dropped > .b-obj {
   transform: rotate(45deg);
 }
 
-/* Why it matters: the prose, full width on a phone and across both columns when there are two.
+/* Why it matters: the prose, one measure on a phone and two on a wide window, where the paragraphs run on
+   into each other's column rather than leaving a card half empty.
    The floor is 16 px: the clamp only ever came down to 15 px on a narrow window, which is below the
    size this page's body text is read at. */
 .b-why p {
@@ -988,8 +1117,13 @@ button.b-tag[aria-expanded="true"]::after {
   rotate: 1deg;
 }
 
+/* Width first, height left to the picture, so a print keeps its own measure instead of a height written
+   down here. With width and height attributes on the img this is also what lets the browser reserve the
+   photograph's space before the file arrives; without them the box simply takes its natural ratio. */
 .b-print img {
   width: 100%;
+  height: auto;
+  display: block;
 }
 
 .b-print figcaption {
@@ -1107,13 +1241,18 @@ button.b-tag[aria-expanded="true"]::after {
 /* The foot                                                             */
 /* ------------------------------------------------------------------ */
 
+/* The foot is not slid in: it is the last thing on the page, and a reveal that only fires when an element's
+   top crosses 88% of the viewport can never fire for a short block sitting at the very bottom of the
+   document. It is plain, always-visible markup. */
 .b-foot {
   max-width: var(--maxw);
   margin-inline: auto;
   padding: clamp(28px, 6vw, 56px) var(--gutter) clamp(40px, 8vw, 72px);
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: flex-start;
+  gap: clamp(20px, 4vw, 48px);
+  border-top: 2px solid var(--line);
 }
 
 .b-foot a {
@@ -1129,6 +1268,27 @@ button.b-tag[aria-expanded="true"]::after {
   text-transform: uppercase;
 }
 
+/* The funding acknowledgement: the emblem at a fixed height so the grant number never decides how much
+   room the foot takes, and the disclaimer held to a measure it can be read down. */
+.b-eu {
+  flex: 1 1 340px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  max-width: 78ch;
+}
+
+.b-eu img {
+  height: 36px;
+  width: auto;
+}
+
+.b-eu p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .b-foot a:hover {
     transform: translateY(-2px);
@@ -1136,8 +1296,9 @@ button.b-tag[aria-expanded="true"]::after {
 }
 
 /* ------------------------------------------------------------------ */
-/* Wide windows: two columns where the report reads that way, the bands  */
-/* still full width, the content never past 1200 px.                    */
+/* Wide windows: the bands still full width, the content never past      */
+/* 1200 px, and each section of the report filling that measure with     */
+/* its own items set in columns.                                         */
 /* ------------------------------------------------------------------ */
 
 @media (min-width: 700px) {
@@ -1147,12 +1308,42 @@ button.b-tag[aria-expanded="true"]::after {
 }
 
 @media (min-width: 900px) {
-  .b-station-body {
+  /* The five sections of a chapter each take the station's whole measure. Setting them side by side left
+     the shorter half of every pair standing beside a column of bare band colour — between a nine-line
+     "What CRAFT-IT4SD did" and a two-line "What transfers" that void ran past a thousand pixels, and the
+     audit found the same hole in all five stations. The balance is made inside each section instead: one
+     full-width card, its own items in two columns. */
+  .b-tags {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(26px, 3vw, 44px);
+    align-items: start;
   }
 
-  .b-why {
-    grid-column: 1 / -1;
+  .b-transfer ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .b-steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .b-res ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  /* Prose is the one case a grid gets wrong: two paragraphs of unequal length leave the same void inside
+     the card. Columns of text run on and fill the measure instead. */
+  .b-why .b-sec-body > div {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .b-why .b-sec-body p {
+    break-inside: avoid;
   }
 
   .b-open-text {
@@ -1162,6 +1353,12 @@ button.b-tag[aria-expanded="true"]::after {
 
 @media (min-width: 1100px) {
   .b-cards ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* A resource row is three lines of small text, so it can carry a third column without one card running
+     away from its neighbours. */
+  .b-res ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -1317,6 +1514,8 @@ html[data-motion="reduce"] body *::after {
   .b-shape,
   .b-table-stage,
   .b-stage,
+  .b-nav,
+  .b-table-hint,
   .pilot-bar {
     display: none;
   }

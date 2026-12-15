@@ -39,10 +39,7 @@ const OBJECT_BOX = {
 const SQUARE = [240, 240];
 
 /** A print lies on the table after these stations (counted from one), from the photo keyed to it. */
-const PRINTS = { 2: 'stop-2', 4: 'stop-3', 5: 'stop-4' };
-
-/** A tag reads at a glance, so a case with neither ecosystem nor partner is named by the opening of its own text. */
-const LABEL_MAX = 42;
+const PRINTS = { 1: 'stop-1', 2: 'stop-2', 4: 'stop-3', 5: 'stop-4' };
 
 const items = (value) => (Array.isArray(value) ? value.filter((one) => one !== null && one !== undefined) : []);
 
@@ -198,6 +195,7 @@ function tableSection(list) {
   const section = markGroup(el('section', 'b-table'));
   section.id = 'table';
   section.append(mark(el('h2', 'b-h', 'On the table'), 'title'));
+  section.append(mark(el('p', 'b-table-hint', 'Drag any object across the bench — let go and it glides back.')));
 
   const stage = el('div', 'b-table-stage');
   const names = el('ul', 'b-table-list');
@@ -253,14 +251,11 @@ function whyGroup(key, list) {
   return group(key, 'why', 'Why it matters', rows.length, held);
 }
 
-function caseLabel(item) {
+function caseLabel(item, index) {
   const where = [words(item?.ecosystem), words(item?.partner)].filter(Boolean).join(' · ');
   if (where) return where;
-  const text = words(item?.text);
-  if (text.length <= LABEL_MAX) return text;
-  const head = text.slice(0, LABEL_MAX);
-  const cut = head.lastIndexOf(' ');
-  return `${cut > 20 ? head.slice(0, cut) : head}…`;
+  const page = pageOf(item?.page);
+  return page ? `Consortium · Case ${index + 1} · ${page}` : `Consortium · Case ${index + 1}`;
 }
 
 function didGroup(key, list) {
@@ -269,7 +264,7 @@ function didGroup(key, list) {
 
   const tags = el('ul', 'b-tags');
   rows.forEach((row, index) => {
-    const button = el('button', 'b-tag', caseLabel(row));
+    const button = el('button', 'b-tag', caseLabel(row, index));
     button.type = 'button';
     button.setAttribute('aria-expanded', 'true');
     button.setAttribute('aria-controls', `case-${key}-${index + 1}`);

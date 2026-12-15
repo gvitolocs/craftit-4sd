@@ -1,9 +1,10 @@
 /**
  * The playbook data file: five strands and no sixth, every item on a page of the
  * PDF, every resource id resolved, and nothing pointing at the self-assessment
- * tool or at the map of replication. The last two tests read the bench: a station
- * per strand with a chapter title, a step and its cases, and a credit on every
- * photograph the page may show.
+ * tool or at the map of replication. The last tests read the bench and the page
+ * around it: a station per strand with a chapter title, a step and its cases, a
+ * credit and an intrinsic size on every photograph, the EU emblem in a footer the
+ * slide-in cannot hide, and a print after stations 1, 2, 4 and 5.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -241,4 +242,43 @@ test('every photograph in playbook-photos.json is on disk, and no two stops shar
   }
   assert.deepEqual(missing, [], `every photograph the page may show is on disk: ${missing.join('; ')}`);
   assert.equal(new Set(heads).size, 5, 'each of the five entries shows its own photograph');
+});
+
+/** A polaroid that loads without its intrinsic size moves the page under the reader as it arrives. */
+test('every photograph in playbook-photos.json carries a positive integer width and height', async () => {
+  const photos = await load('../data/playbook-photos.json');
+  const sized = (photo) =>
+    Number.isInteger(photo?.width) && photo.width > 0 && Number.isInteger(photo?.height) && photo.height > 0;
+  const bare = Object.entries(photos)
+    .filter(([, photo]) => !sized(photo))
+    .map(([key]) => key);
+  assert.deepEqual(bare, [], `these photographs hold no intrinsic size, so they shift the page: ${bare.join(', ')}`);
+});
+
+test('the footer shows the EU emblem, and the slide-in cannot leave it invisible', async () => {
+  const html = await readFile(path.join(here, '../playbook.html'), 'utf8');
+  assert.match(html, /eu-funded\.webp/, 'the page carries the EU funding emblem');
+  const foot = html
+    .match(/<[a-z][^>]*>/gi)
+    .find((tag) => /\bclass="[^"]*\bb-foot\b/.test(tag));
+  assert.ok(foot, 'playbook.html has a footer of class .b-foot');
+  /* The slide-in starts an item hidden and waits for data-slide; a footer left out of that group, or one
+     that carries data-slide with nothing to release it, stays hidden for the whole page. */
+  assert.doesNotMatch(foot, /data-slide(?![-\w])/, 'the .b-foot itself is not an animated item');
+});
+
+test('render.js lays a print after stations 1, 2, 4 and 5', async () => {
+  const source = await readFile(path.join(here, '../js/playbook-b/render.js'), 'utf8');
+  const declared = source.match(/const PRINTS = \{([^}]+)\};/);
+  assert.ok(declared, 'render.js declares the PRINTS map');
+  const prints = Object.fromEntries(
+    declared[1]
+      .split(',')
+      .map((pair) => pair.split(':').map((part) => part.trim().replace(/['"]/g, ''))),
+  );
+  assert.deepEqual(prints, { 1: 'stop-1', 2: 'stop-2', 4: 'stop-3', 5: 'stop-4' });
+  const photos = await load('../data/playbook-photos.json');
+  for (const key of Object.values(prints)) {
+    assert.ok(photos[key], `PRINTS names ${key}, and playbook-photos.json holds it`);
+  }
 });

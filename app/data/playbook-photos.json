@@ -11,24 +11,32 @@
   },
   "stop-1": {
     "file": "media/playbook/photo-craft-exhibition.jpg",
+    "width": 1000,
+    "height": 815,
     "alt": "CRAFT-IT4SD partners visiting a craft design exhibition with wooden showcase displays",
     "credit": "CRAFT-IT4SD",
     "sourceUrl": "https://craft-it4sd.eu/about/"
   },
   "stop-2": {
     "file": "media/playbook/photo-oulu-workshop.jpg",
+    "width": 1600,
+    "height": 1067,
     "alt": "Workshop participant writing notes on social cohesion, wellbeing and resource sharing during the Oulu plenary",
     "credit": "CRAFT-IT4SD · photo: Tommi Karjalainen, OAMK",
     "sourceUrl": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/"
   },
   "stop-3": {
     "file": "media/playbook/photo-led-craft.jpg",
+    "width": 1301,
+    "height": 736,
     "alt": "Crafted hat fitted with a glowing programmable LED strip and microcontroller electronics on a workshop table",
     "credit": "CRAFT-IT4SD",
     "sourceUrl": "https://craft-it4sd.eu/bright-ideas-sustainable-led-tech-for-fashion-and-performance/"
   },
   "stop-4": {
     "file": "media/playbook/photo-igualada-plenary.jpg",
+    "width": 1600,
+    "height": 1200,
     "alt": "CRAFT-IT4SD European project partners gathered together beneath the project screen at the Igualada plenary meeting",
     "credit": "CRAFT-IT4SD",
     "sourceUrl": "https://craft-it4sd.eu/craft-it4sd-project-holds-first-plenary-meeting-in-igualada-spain-hosted-by-modacc/"
