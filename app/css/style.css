@@ -412,6 +412,29 @@ button:disabled {
   overflow: visible;
   scrollbar-width: thin;
 }
+/* The scrolls of the dark sheets: the UA's light bar reads as a white stripe on frosted glass at a short window
+   (649x738 intro, 390x844 seat), so the bar is thin, translucent light and edge-to-edge on both engines. */
+.jr-intro,
+.jr-q,
+.jr-panel {
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+.jr-intro::-webkit-scrollbar,
+.jr-q::-webkit-scrollbar,
+.jr-panel::-webkit-scrollbar {
+  width: 6px;
+}
+.jr-intro::-webkit-scrollbar-track,
+.jr-q::-webkit-scrollbar-track,
+.jr-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.jr-intro::-webkit-scrollbar-thumb,
+.jr-q::-webkit-scrollbar-thumb,
+.jr-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+}
 .jr-q-kicker {
   display: flex;
   align-items: center;
@@ -484,7 +507,6 @@ button:disabled {
 }
 .jr-opt:hover {
   border-color: rgba(11, 28, 45, 0.55);
-  transform: translateX(-3px);
 }
 .jr-opt.is-chosen,
 .jr-opt[aria-pressed="true"] {
@@ -5517,6 +5539,13 @@ a.brand img,
 .glass-dialog :focus-visible {
   outline: 3px solid var(--frost-ring);
 }
+/* The prompts and headings the journey moves focus to programmatically carry tabindex="-1"; a ring on a click or a
+   script focus is noise, the same element focused by keyboard is not. */
+.jr-q-prompt[tabindex="-1"]:focus:not(:focus-visible),
+.jr-intro h1[tabindex="-1"]:focus:not(:focus-visible),
+.result-focus h1[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
 
 /* 11 — the caption tile joins the new sheets as far as its own check allows: the same 16 px corner, and nothing else.  */
 /* Its blur, its edge, its shadow, its ink and its shade are read by caption-check.mjs and stay as they are.           */
@@ -5543,6 +5572,20 @@ a.brand img,
   .jr-stage,
   .glass-dialog {
     --frost-tint: 0.82;
+  }
+}
+
+/* 15 — the results on a wide stage: the wash keeps its ink at the two edges and lets the sunlit middle of the
+   atelier tapestry through, and the two sheets are columns of a fixed measure pushed apart to the same middle. The
+   phone and the tablet keep the stacked flow of the rules above. */
+@media (min-width: 960px) {
+  .jr[data-mode="results"] .jr-scrim {
+    background: linear-gradient(90deg, rgba(11, 28, 45, 0.72) 0%, rgba(11, 28, 45, 0.42) 50%, rgba(11, 28, 45, 0.68) 100%);
+  }
+  .jr-results {
+    grid-template-columns: minmax(280px, 420px) minmax(280px, 440px);
+    justify-content: space-between;
+    gap: 4vw;
   }
 }
 
@@ -5598,7 +5641,11 @@ body.gateway h3 {
   line-height: 0.94;
 }
 body.gateway .gw-intro h1 {
-  font-size: clamp(40px, 7.4vw, 80px);
+  /* 7.4vw on the shared 0.94 line clipped the last row of the seven-door headline at a 649px window: smaller type, a
+     taller line and a hair of padding for the descenders. */
+  font-size: clamp(32px, 6.2vw, 76px);
+  line-height: 1.06;
+  padding-bottom: 0.06em;
 }
 body.gateway .gw-card h2 {
   font-size: clamp(26px, 4.1vw, 59px);

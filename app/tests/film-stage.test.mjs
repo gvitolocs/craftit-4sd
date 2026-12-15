@@ -258,3 +258,36 @@ test('the animated edition never fetches the picture story the keyframes have no
   assert.match(appSource, /videoEdition \? 'CRAFT-IT4SD · Animated edition' : 'Photos: CRAFT-IT4SD'/);
   assert.match(appSource, /insertAdjacentHTML\(\s*'beforeend',\s*'<a href="\/self-assessment-video">Animated edition<\/a>',\s*\)/, 'the tool bar offers the switch');
 });
+
+test('a restart clears its hash, and the answers land with the heading instead of an empty glass box', async () => {
+  const [appSource, panelSource, cssSource] = await Promise.all([
+    readFile(new URL('../js/app.js', import.meta.url), 'utf8'),
+    readFile(new URL('../js/journey/panel.js', import.meta.url), 'utf8'),
+    readFile(new URL('../css/style.css', import.meta.url), 'utf8'),
+  ]);
+
+  // Restarting leaves the report it came from, so its #report hash leaves with it: kept in the URL the browser would
+  // still offer to jump back to a section that is no longer on the page.
+  assert.match(
+    appSource,
+    /if \(location\.hash\) history\.replaceState\(null, '', location\.pathname \+ location\.search\);/,
+    'a restart clears the report hash from the URL',
+  );
+
+  // The answers used to wait 380 ms behind the question heading, which left the glass sitting empty and dark for most
+  // of a second on every question. They now start close behind it.
+  assert.match(
+    panelSource,
+    /delay: Math\.min\(120 \+ index \* 45, 120 \+ OPTION_STAGGER_BUDGET\)/,
+    'the answers start close behind the heading',
+  );
+  assert.equal(panelSource.includes('380 + index * 85'), false, 'the empty-box delay is gone');
+
+  // The two sheet rules the journey leans on: a scrollbar tinted to the strand rather than the browser default, and no
+  // ring on a heading the journey focuses itself (the question prompt is focused on every reveal).
+  assert.ok(cssSource.includes('scrollbar-color'), 'the scrollbar is tinted by the sheet');
+  assert.ok(
+    cssSource.includes(':focus:not(:focus-visible)'),
+    'a programmatically focused heading shows no focus ring',
+  );
+});

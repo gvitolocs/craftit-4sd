@@ -5,9 +5,9 @@
  * term rather than two separate words.
  *
  * Timing budget (measured from the answer click):
- * - word reveal: about 1 s, however long the prompt;
- * - answers: follow the words, staggered, fully visible by about 1.3 s;
- * - the hint slides in from the side at about 0.5 s;
+ * - word reveal: about 0.6 s, however long the prompt;
+ * - answers: start with the heading at 0.12 s, fully visible by about 0.7 s;
+ * - the hint slides in from the side at 0.2 s;
  * - the outgoing question clears in about 280 ms.
  */
 
@@ -23,12 +23,12 @@ const STICKER_HOLD = 520;
 /** The seat question has no stop yet: its hand holds the gold asterisk. */
 const SEAT_HAND = { shape: 'asterisk', color: '#d9b13b' };
 
-const WORD_DURATION = 620;
-const WORD_STAGGER_BUDGET = 420;
-const OPTION_DURATION = 560;
-const OPTION_STAGGER_BUDGET = 340;
-const HINT_DURATION = 480;
-const HINT_DELAY = 450;
+const WORD_DURATION = 400;
+const WORD_STAGGER_BUDGET = 220;
+const OPTION_DURATION = 360;
+const OPTION_STAGGER_BUDGET = 200;
+const HINT_DURATION = 360;
+const HINT_DELAY = 200;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -147,7 +147,10 @@ function revealPrompt(promptEl, emphasis) {
   });
 }
 
-/** Bring the answer buttons in quickly; they are clickable while they settle. */
+/**
+ * Bring the answer buttons in quickly; they are clickable while they settle. They start at 120 ms, close behind the
+ * question heading, so the glass never sits empty and dark for a beat before the answers land in it.
+ */
 function revealOptions(panelEl) {
   if (motionOff()) return;
   const options = [...panelEl.querySelectorAll('.jr-opt')];
@@ -156,7 +159,7 @@ function revealOptions(panelEl) {
       [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
       {
         duration: OPTION_DURATION,
-        delay: Math.min(380 + index * 85, 380 + OPTION_STAGGER_BUDGET),
+        delay: Math.min(120 + index * 45, 120 + OPTION_STAGGER_BUDGET),
         easing: EASE.out,
         fill: 'backwards',
       },

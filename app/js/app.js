@@ -274,7 +274,9 @@ async function init() {
       if (!state.history.length) {
         started = false;
         setActive(storage('sessionStorage'), false);
-        await panel.hide();
+        // Returning to the intro: the question is already done, so the panel is emptied here rather than left to
+        // fade out an empty stage before the intro can take its place.
+        $('#panel').replaceChildren();
         render();
       } else {
         state = undo(bank, state);
@@ -361,6 +363,9 @@ async function init() {
         save();
         started = false;
         setActive(storage('sessionStorage'), false);
+        // A restart leaves the report it came from, so the #report hash goes with it: left in place it would make the
+        // browser offer to jump back to a section that is no longer on the page.
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
         window.scrollTo(0, 0);
         render();
       },
