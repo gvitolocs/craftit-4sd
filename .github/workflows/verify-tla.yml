@@ -30,6 +30,7 @@ on:
           - MobileMapSheetVisibility
           - AdaptiveJourneyRouting
           - ResourceRankingDeterminism
+          - MaxScoreReachability
       secs:
         description: per-run timeout in seconds
         type: string
@@ -88,6 +89,7 @@ jobs:
           - MobileMapSheetVisibility
           - AdaptiveJourneyRouting
           - ResourceRankingDeterminism
+          - MaxScoreReachability
     steps:
       - uses: actions/checkout@v5
 
@@ -111,6 +113,7 @@ jobs:
             proof/mobile-map-sheet-visibility) s=MobileMapSheetVisibility ;;
             proof/adaptive-journey-routing)    s=AdaptiveJourneyRouting ;;
             proof/resource-ranking-determinism) s=ResourceRankingDeterminism ;;
+            proof/max-score-reachability)       s=MaxScoreReachability ;;
             *)                                 s="" ;;
           esac
           if [[ -n "$CHOSEN" && "$CHOSEN" != all ]]; then

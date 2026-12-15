@@ -22,7 +22,8 @@ repo=$(cd "$here/.." && pwd)
 cd "$repo"
 
 all=(FilmStageLifecycle EditionStorageIsolation MobileMapSheetVisibility
-     AdaptiveJourneyRouting ResourceRankingDeterminism)
+     AdaptiveJourneyRouting ResourceRankingDeterminism
+     MaxScoreReachability)
 java_only=0
 want=()
 

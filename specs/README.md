@@ -91,3 +91,7 @@ Both checkers are run without a deadlock requirement (`--allow-deadlock`, and Ja
 do, and that is the point of it: in `ResourceRankingDeterminism` a stop whose cards are all
 chosen and whose rerank budget is spent is a finished report. The other four keep an action -
 a tap, a reload, a new visit - enabled in every state.
+
+## `MaxScoreReachability` (`proof/max-score-reachability`)
+
+Proves across all 6 desks (`make`, `business`, `learn`, `support`, `policy`, `research`) and all 4 scopes that the 16-step `embedded` (`strength = 3`) reply path triggers the 2 follow-ups (`learning.proof`, `business.proof`), honors `maxFollowups = 2`, assesses every strand, and scores **100 in all 6 categories** (`FIXED=pass`), while the negated reachability invariant `NoPerfectAllSixWitness` is refuted by a concrete 16-step witness trace (`BUGGY=violation`).
