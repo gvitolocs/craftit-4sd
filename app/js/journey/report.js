@@ -28,8 +28,8 @@ const BAND_TEXT = {
   advanced: 'Advanced · embedded across the ecosystem, continuously improved and a driver of innovation.',
 };
 
-const RADAR_CENTER = { x: 260, y: 240 };
-const GRID_RADIUS = 148;
+const RADAR_CENTER = { x: 280, y: 240 };
+const GRID_RADIUS = 138;
 
 function focusItem(strands, scoresById, id) {
   const index = strands.findIndex((strand) => strand.id === id);
@@ -89,7 +89,7 @@ function radar(strands, scoresById) {
       const isRight = index === 1 || index === 2;
       // Outward-aligned anchors so a label at score 100 never crosses back over the vertex icon.
       const anchor = isTop || isBottom ? 'middle' : isRight ? 'start' : 'end';
-      const labelX = isTop || isBottom ? x : isRight ? x + 16 : x - 16;
+      const labelX = isTop || isBottom ? x : isRight ? x + 15 : x - 15;
       const labelY = isTop ? y - 24 : isBottom ? y + 30 : y + 5;
       const score = scoresById[strand.id] ?? '–';
       return (
@@ -117,8 +117,8 @@ function radar(strands, scoresById) {
     .join(', ');
 
   return (
-    `<svg class="radar" viewBox="0 0 520 480" role="img" aria-label="Scores by area: ${esc(label)}">` +
-    '<defs><clipPath id="radar-draw"><rect class="radar-wipe" x="0" y="0" width="520" height="480"/></clipPath></defs>' +
+    `<svg class="radar" viewBox="0 0 560 480" role="img" aria-label="Scores by area: ${esc(label)}">` +
+    '<defs><clipPath id="radar-draw"><rect class="radar-wipe" x="0" y="0" width="560" height="480"/></clipPath></defs>' +
     grid +
     axes +
     `<g class="radar-polygon" clip-path="url(#radar-draw)"><polygon points="${polygonPoints(
@@ -432,7 +432,7 @@ function animateResults(resultEl) {
 
   resultEl
     .querySelector('.radar-wipe')
-    .animate([{ transform: 'translateX(-500px)' }, { transform: 'translateX(0)' }], {
+    .animate([{ transform: 'translateX(-560px)' }, { transform: 'translateX(0)' }], {
       duration: 1400,
       delay: 350,
       easing: EASE.out,

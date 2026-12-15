@@ -778,7 +778,7 @@ button:disabled {
   stroke-width: 1;
 }
 .radar-polygon {
-  transform-origin: 250px 240px;
+  transform-origin: 280px 240px;
 }
 .radar-polygon polygon {
   fill: rgba(11, 28, 45, 0.2);
