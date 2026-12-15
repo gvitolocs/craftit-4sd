@@ -7,6 +7,12 @@
       "avif": "intro-last.avif",
       "webp": "intro-last.webp"
     },
+    "portrait": {
+      "avif": "intro-portrait.avif",
+      "webp": "intro-portrait.webp"
+    },
+    "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
+    "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2026/06/image-2.png",
     "duration": null
   },
   "strands": {
@@ -92,41 +98,41 @@
       "avif": "results-portrait.avif",
       "webp": "results-portrait.webp"
     },
-    "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
-    "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2026/06/image-2.png"
+    "alt": "Large hand-crafted collaborative textile tapestry displayed on a gallery frame alongside craft research studies",
+    "sourceUrl": "https://craft-it4sd.eu/wp-content/uploads/2024/02/IMG_3312-min-min.jpg"
   },
   "playbook": {
     "stop-1": {
       "wide": {
-        "jpg": "playbook/photo-dress-forms.jpg"
+        "jpg": "playbook/photo-craft-exhibition.jpg"
       },
-      "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
-      "sourceUrl": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/",
+      "alt": "CRAFT-IT4SD partners visiting a craft design exhibition with wooden showcase displays",
+      "sourceUrl": "https://craft-it4sd.eu/about/",
       "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
     },
     "stop-2": {
       "wide": {
-        "jpg": "playbook/photo-nfc-workshop.jpg"
+        "jpg": "playbook/photo-oulu-workshop.jpg"
       },
-      "alt": "Participants working at long tables in a bright maker space during a CRAFT-IT workshop",
-      "sourceUrl": "https://craft-it4sd.eu/digital-carriers-putting-nfc-into-action-to-explore-and-unlock-value-creation-potentials/",
-      "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
+      "alt": "Workshop participant writing notes on social cohesion, wellbeing and resource sharing during the Oulu plenary",
+      "sourceUrl": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/",
+      "credit": "CRAFT-IT4SD · photo: Tommi Karjalainen, OAMK"
     },
     "stop-3": {
       "wide": {
-        "jpg": "playbook/photo-printer.jpg"
+        "jpg": "playbook/photo-led-craft.jpg"
       },
-      "alt": "Prusa 3D printer printing a white textile-like lattice next to a laptop with the 3D model",
-      "sourceUrl": "https://craft-it4sd.eu/can-we-train-future-artisans-to-bring-sustainable-solutions-to-creative-communities/",
+      "alt": "Crafted hat fitted with a glowing programmable LED strip and microcontroller electronics on a workshop table",
+      "sourceUrl": "https://craft-it4sd.eu/bright-ideas-sustainable-led-tech-for-fashion-and-performance/",
       "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
     },
     "stop-4": {
       "wide": {
-        "jpg": "playbook/photo-oulu-plenary.jpg"
+        "jpg": "playbook/photo-igualada-plenary.jpg"
       },
-      "alt": "Project partners at tables in a meeting room in Oulu, listening to a speaker beside a flip chart",
-      "sourceUrl": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/",
-      "credit": "CRAFT-IT4SD · photo: Tommi Karjalaine, OAMK"
+      "alt": "Project partners gathered beneath the project screen at the first CRAFT-IT4SD plenary meeting in Igualada",
+      "sourceUrl": "https://craft-it4sd.eu/craft-it4sd-project-holds-first-plenary-meeting-in-igualada-spain-hosted-by-modacc/",
+      "credit": "rights not cleared (CRAFT-IT4SD to confirm)"
     }
   }
 }

@@ -31,9 +31,9 @@ export class Stage {
 
   entryFor(key) {
     if (key === 'intro') {
-      if (!this.manifest.results) return null;
-      const poster = this.manifest.intro?.posterLast;
-      return { ...this.manifest.results, wide: poster || this.manifest.results.wide };
+      const { intro, results } = this.manifest;
+      if (!intro?.posterLast) return results || null;
+      return { ...intro, wide: intro.posterLast };
     }
     if (key === 'results') return this.manifest.results;
     return this.manifest.strands[key];

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { filmFor, setFilms, fallbackFilms, FilmStage, FILMS_URL } from '../js/journey/film-stage.js';
 import { Stage } from '../js/journey/stage.js';
 
@@ -64,7 +65,7 @@ test('video journey has one intro and a film for each forward change', async () 
 test('each forward film joins two of the cohesive keyframes, and both are the stills on screen', async () => {
   const films = (await readFilms()).filter((film) => film.from);
   assert.equal(films.length, 7, 'seven forward films');
-  assert.deepEqual(films.map((film) => film.version), ['v2', 'v2', 'v2', 'v4', 'v7', 'v2', 'v2']);
+  assert.deepEqual(films.map((film) => film.version), ['v2', 'v2', 'v2', 'v4', 'v7', 'v2', 'v3']);
 
   for (const film of films) {
     // The clip opens on the still the reader is leaving and ends on the one they arrive at: that is the whole seam.
@@ -75,6 +76,20 @@ test('each forward film joins two of the cohesive keyframes, and both are the st
 
   // A poster that names a keyframe is only a promise until the keyframe is there to be shown behind the film.
   for (const key of stops) await checkMedia(`videos/${key}.webp`, `the ${key} keyframe`);
+});
+
+test('the eight stop keyframes are eight different images', async () => {
+  // A duplicated file passes every size and name check above while showing the reader the same still twice, so only
+  // the content can say whether a stop really has an image of its own.
+  const drawn = new Map();
+  for (const key of stops) {
+    const data = await readFile(new URL(`../media/videos/${key}.webp`, import.meta.url));
+    assert.ok(data.length > 0, `videos/${key}.webp is empty`);
+    const hash = createHash('sha256').update(data).digest('hex');
+    assert.equal(drawn.has(hash), false, `videos/${key}.webp is the same image as videos/${drawn.get(hash)}.webp`);
+    drawn.set(hash, key);
+  }
+  assert.equal(drawn.size, stops.length, 'one image per held stop');
 });
 
 test('the films kept in the module are the films in the file, so a first click cannot drop its clip', async () => {

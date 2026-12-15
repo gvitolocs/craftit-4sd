@@ -177,12 +177,12 @@
     "results": {
       "line": "Your ecosystem, read from what you told us.",
       "source": {
-        "title": "Combining craft with digital technologies for sustainability in garment design and consumer approaches",
-        "by": "Danish pilot, VIA University College",
-        "url": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/"
+        "title": "CRAFT-IT4SD collaborative textile exhibition",
+        "by": "CRAFT-IT4SD consortium",
+        "url": "https://craft-it4sd.eu/home/"
       },
       "maxScale": 1.08,
-      "arrive": [{ "id": "three-garments", "at": [44, 50], "scale": 1.08 }],
+      "arrive": [{ "id": "tapestry", "at": [52, 48], "scale": 1.08 }],
       "closer": [],
       "third": [],
       "seen": [],

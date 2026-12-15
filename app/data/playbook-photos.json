@@ -10,27 +10,27 @@
     "sourceUrl": "https://craft-it4sd.eu/tales-from-the-backstage-of-craft-making-making-invisible-work-visible-for-textile-craft-innovation/"
   },
   "stop-1": {
-    "file": "media/playbook/photo-dress-forms.jpg",
-    "alt": "Three dress forms wearing glossy sculptural garments in indigo, turquoise and amber",
+    "file": "media/playbook/photo-craft-exhibition.jpg",
+    "alt": "CRAFT-IT4SD partners visiting a craft design exhibition with wooden showcase displays",
     "credit": "CRAFT-IT4SD",
-    "sourceUrl": "https://craft-it4sd.eu/combining-craft-with-digital-technologies-for-sustainability-in-garment-design-and-consumer-approaches/"
+    "sourceUrl": "https://craft-it4sd.eu/about/"
   },
   "stop-2": {
-    "file": "media/playbook/photo-nfc-workshop.jpg",
-    "alt": "Participants working at long tables in a bright maker space during a CRAFT-IT workshop",
-    "credit": "CRAFT-IT4SD",
-    "sourceUrl": "https://craft-it4sd.eu/digital-carriers-putting-nfc-into-action-to-explore-and-unlock-value-creation-potentials/"
-  },
-  "stop-3": {
-    "file": "media/playbook/photo-printer.jpg",
-    "alt": "Prusa 3D printer printing a white textile-like lattice next to a laptop with the 3D model",
-    "credit": "CRAFT-IT4SD",
-    "sourceUrl": "https://craft-it4sd.eu/can-we-train-future-artisans-to-bring-sustainable-solutions-to-creative-communities/"
-  },
-  "stop-4": {
-    "file": "media/playbook/photo-oulu-plenary.jpg",
-    "alt": "Project partners at tables in a meeting room in Oulu, listening to a speaker beside a flip chart",
+    "file": "media/playbook/photo-oulu-workshop.jpg",
+    "alt": "Workshop participant writing notes on social cohesion, wellbeing and resource sharing during the Oulu plenary",
     "credit": "CRAFT-IT4SD · photo: Tommi Karjalainen, OAMK",
     "sourceUrl": "https://craft-it4sd.eu/remembering-oulu-highlights-from-the-craft-it4sd-plenary-meeting/"
+  },
+  "stop-3": {
+    "file": "media/playbook/photo-led-craft.jpg",
+    "alt": "Crafted hat fitted with a glowing programmable LED strip and microcontroller electronics on a workshop table",
+    "credit": "CRAFT-IT4SD",
+    "sourceUrl": "https://craft-it4sd.eu/bright-ideas-sustainable-led-tech-for-fashion-and-performance/"
+  },
+  "stop-4": {
+    "file": "media/playbook/photo-igualada-plenary.jpg",
+    "alt": "CRAFT-IT4SD European project partners gathered together beneath the project screen at the Igualada plenary meeting",
+    "credit": "CRAFT-IT4SD",
+    "sourceUrl": "https://craft-it4sd.eu/craft-it4sd-project-holds-first-plenary-meeting-in-igualada-spain-hosted-by-modacc/"
   }
 }

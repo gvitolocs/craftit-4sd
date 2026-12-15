@@ -1,0 +1,50 @@
+{
+  "placeholder": false,
+  "provisional": true,
+  "source": "Working draft based on the ecosystem maturity prototype (M. Wurzer); to be confirmed by CRAFT-IT4SD",
+  "scale": [
+    { "value": 1, "label": "Not at all" },
+    { "value": 2, "label": "To a limited extent" },
+    { "value": 3, "label": "To a moderate extent" },
+    { "value": 4, "label": "To a great extent" },
+    { "value": 5, "label": "To a very great extent" },
+    { "value": null, "label": "Don't know" }
+  ],
+  "questions": [
+    { "id": "learning-1", "strand": "learning", "text": "Ecosystem actors actively share knowledge, experiences, and good practices with each other." },
+    { "id": "learning-2", "strand": "learning", "text": "Our ecosystem has a shared understanding of the skills and competencies needed to advance sustainability, innovation, and resilience." },
+    { "id": "learning-3", "strand": "learning", "text": "Actors across our ecosystem have access to opportunities for learning, upskilling, and reskilling." },
+    { "id": "learning-4", "strand": "learning", "text": "Learning opportunities are closely connected to real-world challenges through experimentation, workshops, living labs, or similar practice-based approaches." },
+    { "id": "learning-5", "strand": "learning", "text": "Our ecosystem has established formal structures and processes to support continuous learning and knowledge development." },
+
+    { "id": "business-1", "strand": "business", "text": "Developing sustainable and circular business models, products, services, and value chains is a key priority across our ecosystem." },
+    { "id": "business-2", "strand": "business", "text": "Ecosystem actors share knowledge and learn from each other about sustainability challenges, opportunities, and solutions." },
+    { "id": "business-3", "strand": "business", "text": "Ecosystem actors apply circular economy principles—reduce, reuse, and repair—when developing products, services, and business models." },
+    { "id": "business-4", "strand": "business", "text": "Ecosystem actors collaborate across sectors and value chains to enhance sustainability and circularity." },
+    { "id": "business-5", "strand": "business", "text": "Ecosystem actors measure their sustainability performance and use the results to improve their activities." },
+
+    { "id": "legislation-1", "strand": "legislation", "text": "Ecosystem actors consider regulation when developing their business strategies, rather than treating it only as a compliance requirement." },
+    { "id": "legislation-2", "strand": "legislation", "text": "Actors in our ecosystem keep track of regulatory developments relevant to their activities." },
+    { "id": "legislation-3", "strand": "legislation", "text": "Actors in our ecosystem are able to respond effectively to regulatory changes." },
+    { "id": "legislation-4", "strand": "legislation", "text": "Ecosystem actors collaborate to understand and respond to regulatory developments." },
+    { "id": "legislation-5", "strand": "legislation", "text": "Our ecosystem uses regulatory developments to identify opportunities for innovation and business development." },
+
+    { "id": "digital-1", "strand": "digital", "text": "Actors in our ecosystem have a clear strategy for integrating digital technologies and data." },
+    { "id": "digital-2", "strand": "digital", "text": "Actors in our ecosystem are able to access the digital infrastructure and new technologies they need." },
+    { "id": "digital-3", "strand": "digital", "text": "Actors in our ecosystem have the skills needed to use new technologies and data effectively." },
+    { "id": "digital-4", "strand": "digital", "text": "Ecosystem actors use digital platforms, data, and technologies to collaborate with ecosystem partners." },
+    { "id": "digital-5", "strand": "digital", "text": "Actors in our ecosystem leverage digital technologies and data to innovate and develop new business models." },
+
+    { "id": "heritage-1", "strand": "heritage", "text": "Actors in our ecosystem use craft and cultural traditions as an important source for developing new products, services, or business models." },
+    { "id": "heritage-2", "strand": "heritage", "text": "Ecosystem actors integrate craft and cultural traditions with technological, sustainability, and business developments." },
+    { "id": "heritage-3", "strand": "heritage", "text": "Ecosystem actors are able to access and mobilize the traditional knowledge, skills, and cultural expertise needed for innovation." },
+    { "id": "heritage-4", "strand": "heritage", "text": "Actors in our ecosystem adopt new technologies and business practices in ways that strengthen or complement craft and cultural heritage, rather than replace it." },
+    { "id": "heritage-5", "strand": "heritage", "text": "Actors in our ecosystem use craft and cultural traditions to generate lasting value for themselves, their communities, and their wider environment." },
+
+    { "id": "ethics-1", "strand": "ethics", "text": "Actors in our ecosystem typically consider ethical implications when developing new products, services, and collaborations." },
+    { "id": "ethics-2", "strand": "ethics", "text": "Actors in our ecosystem strive to build fair and mutually beneficial relationships with ecosystem partners." },
+    { "id": "ethics-3", "strand": "ethics", "text": "Actors in our ecosystem actively involve diverse stakeholders, including underrepresented groups, in decision-making and innovation activities." },
+    { "id": "ethics-4", "strand": "ethics", "text": "Actors in our ecosystem usually know how to engage with ethnic and heritage communities in respectful and appropriate ways." },
+    { "id": "ethics-5", "strand": "ethics", "text": "Ecosystem actors seek to ensure that communities contributing cultural knowledge or traditions are appropriately recognized and benefit from their use." }
+  ]
+}

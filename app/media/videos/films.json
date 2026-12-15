@@ -77,7 +77,7 @@
     {
       "id": "ethics-results",
       "name": "Ethics to Results",
-      "version": "v2",
+      "version": "v3",
       "from": "ethics",
       "to": "results",
       "mp4": "videos/ethics-results-v2.mp4",

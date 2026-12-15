@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -212,4 +212,33 @@ test('every photograph in playbook-photos.json names a credit', async () => {
     [],
     `these photographs name no credit, or CRAFT-IT4SD where none is known: ${bare.join(', ')}`,
   );
+});
+
+test('every photograph in playbook-photos.json is on disk, and no two stops share one', async () => {
+  const photos = await load('../data/playbook-photos.json');
+  const appRoot = path.resolve(here, '..');
+  const entries = Object.entries(photos);
+  assert.equal(entries.length, 5, 'the opener and stops 1-4');
+  const missing = [];
+  const heads = entries.map(([key, photo]) => {
+    assert.ok(typeof photo.file === 'string' && photo.file.length > 0, `${key} names a file`);
+    return photo.file;
+  });
+  for (const [key, photo] of entries) {
+    const srcset = String(photo.srcset ?? '')
+      .split(',')
+      .map((part) => part.trim().split(/\s+/)[0])
+      .filter(Boolean);
+    for (const ref of [photo.file, ...srcset].filter(Boolean)) {
+      const full = path.resolve(appRoot, String(ref));
+      assert.ok(full.startsWith(appRoot + path.sep), `${key} stays inside app/: ${ref}`);
+      try {
+        await access(full);
+      } catch {
+        missing.push(`${key}: ${ref}`);
+      }
+    }
+  }
+  assert.deepEqual(missing, [], `every photograph the page may show is on disk: ${missing.join('; ')}`);
+  assert.equal(new Set(heads).size, 5, 'each of the five entries shows its own photograph');
 });
