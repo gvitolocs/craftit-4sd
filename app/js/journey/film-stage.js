@@ -110,14 +110,17 @@ export class FilmStage extends Stage {
     }
     const clip = filmFor(this.key, key);
     this.stopFilm();
-    const ready = super.show(key);
-    if (!clip || motionOff() || navigator.connection?.saveData) return ready;
-    if (key === 'intro' && this.el.closest('#journey').dataset.mode !== 'intro') return ready;
+    const introScreen = key !== 'intro' || this.el.closest('#journey').dataset.mode === 'intro';
+    const playable = Boolean(clip) && !motionOff() && !navigator.connection?.saveData && introScreen;
+    /* A film covers the stop it arrives at, so the still underneath lands without a slide: nothing moves behind the
+       clip, and the clip's own first poster is the pixels the previous stop was already showing. */
+    const ready = super.show(key, { instant: playable });
+    if (!playable) return ready;
     /* The element takes its poster from clip.posterFirst, the keyframe the clip opens on: the layer lands on the
        pixels the stop it left is already showing. */
     const video = introVideo(clip);
     video.classList.add('journey-film');
-    video.style.opacity = '0';
+    video.style.opacity = '1';
 
     let timer;
     const handlers = [];
@@ -147,7 +150,6 @@ export class FilmStage extends Stage {
         clearTimeout(timer);
         timer = setTimeout(finish, RUN_LIMIT);
         this.el.classList.add('showing-film');
-        video.style.opacity = '1';
       },
       { once: true },
     );

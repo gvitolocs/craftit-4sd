@@ -197,6 +197,12 @@ a:focus-visible {
 .gw-grid li:nth-child(5) .gw-card {
   animation-delay: 240ms;
 }
+.gw-grid li:nth-child(6) .gw-card {
+  animation-delay: 300ms;
+}
+.gw-grid li:nth-child(7) .gw-card {
+  animation-delay: 360ms;
+}
 a.gw-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 24px 56px rgba(11, 28, 45, 0.22);

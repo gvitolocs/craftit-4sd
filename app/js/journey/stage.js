@@ -50,7 +50,8 @@ export class Stage {
     if (nextId) warmPicture(this.manifest.strands[nextId]);
   }
 
-  async show(key) {
+  /** `instant` lands the still with no split-wipe: a film that is about to cover it must not slide out from under it. */
+  async show(key, { instant = false } = {}) {
     if (this.key === key) return;
 
     const serial = ++this.serial;
@@ -66,13 +67,16 @@ export class Stage {
     const image = picture.querySelector('img');
     const old = [...this.el.children];
 
-    if (!motionOff()) picture.style.opacity = '0';
+    if (instant) picture.style.opacity = '1';
+    else if (!motionOff()) picture.style.opacity = '0';
     this.el.append(picture);
 
     const reveal = () => {
       if (serial !== this.serial) return;
 
-      if (motionOff()) {
+      if (instant) {
+        picture.style.opacity = '1';
+      } else if (motionOff()) {
         picture.style.opacity = '1';
       } else if (old.length === 0) {
         picture.style.opacity = '1';
@@ -92,7 +96,7 @@ export class Stage {
           element.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
           element.remove();
         }
-      }, motionOff() ? 0 : FADE_MS + 20);
+      }, instant || motionOff() ? 0 : FADE_MS + 20);
     };
 
     const ready = image.decode ? image.decode() : Promise.resolve();

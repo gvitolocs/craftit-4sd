@@ -185,3 +185,76 @@ test('a webm source names its container, never one codec', async () => {
     assert.match(source, /['"]video\/webm['"]/, `${name} does not name the webm container alone`);
   }
 });
+
+test('the stage takes an instant landing, and the split-wipe stays for a change nobody films', async () => {
+  const stageSource = await readFile(new URL('../js/journey/stage.js', import.meta.url), 'utf8');
+  assert.match(
+    stageSource,
+    /async show\(key, \{ instant = false \} = \{\}\)/,
+    'show() takes an instant flag, and the page that never passes one keeps the default',
+  );
+  // An instant still is painted at once and its reveal runs no slide: a film landing on it must not move underneath.
+  assert.match(stageSource, /if \(instant\) picture\.style\.opacity = '1';/, 'an instant still is painted, not faded in');
+  assert.match(
+    stageSource,
+    /if \(instant\) \{\s*picture\.style\.opacity = '1';\s*\} else if \(motionOff\(\)\)/,
+    'the instant reveal is its own branch, ahead of the slide',
+  );
+  // The default is untouched: the new photo still rises from the bottom while the old one drifts up.
+  assert.match(stageSource, /translateY\(100%\)/, 'the split-wipe is still here for a change with no film');
+  assert.match(stageSource, /instant \|\| motionOff\(\) \? 0 : FADE_MS \+ 20/, 'only an instant or reduced reveal skips the wait');
+});
+
+test('a film lands on a still that is already there, and nothing is held back at opacity 0', async () => {
+  const filmSource = await readFile(new URL('../js/journey/film-stage.js', import.meta.url), 'utf8');
+  // The clip opens on the keyframe the stop it leaves was showing, so its poster and the still under it are the same
+  // pixels: the film can be visible from the moment it is appended, and the still never has to wait to be seen.
+  assert.match(
+    filmSource,
+    /video\.classList\.add\('journey-film'\);\s*video\.style\.opacity = '1';/,
+    'the film is visible from the moment it is appended',
+  );
+  const hidden = filmSource.split("video.style.opacity = '0'").length - 1;
+  assert.equal(hidden, 1, 'the one opacity 0 left is the last 0.32 s, where the film hands the still back');
+  assert.match(
+    filmSource,
+    /const playable = Boolean\(clip\) && !motionOff\(\) && !navigator\.connection\?\.saveData && introScreen;/,
+    'a backwards change, reduced motion or saveData is not a film at all',
+  );
+  // Only a landing a film covers is instant, so every other change keeps the split-wipe of the plain stage.
+  assert.match(filmSource, /const ready = super\.show\(key, \{ instant: playable \}\);/);
+  assert.equal(filmSource.includes('super.show(key)'), false, 'the film stage never lands a still by the plain rule');
+  // The lifecycle is unchanged: one owner, a timer cleared and reset on the first frame, and the last 0.32 s faded.
+  for (const pattern of [/this\.finishFilm !== finish\) return;/, /clearTimeout\(timer\);/, /classList\.add\('showing-film'\)/, /video\.duration - video\.currentTime < 0\.32/]) {
+    assert.match(filmSource, pattern);
+  }
+});
+
+test('the report opens on the keyframe the animated edition ends on', async () => {
+  const [reportSource, editionSource] = await Promise.all([
+    readFile(new URL('../js/journey/report.js', import.meta.url), 'utf8'),
+    readFile(new URL('../js/journey/edition.js', import.meta.url), 'utf8'),
+  ]);
+  assert.match(reportSource, /import \{ visitKey, videoEdition \} from '\.\/edition\.js';/, 'the edition flag is read where it lives');
+  assert.match(editionSource, /export const videoEdition/);
+  // The atelier tapestry of the results keyframe is the report hero of the animated edition; the tool keeps its photo.
+  assert.match(reportSource, /videoEdition\s*\?\s*'<img src="media\/videos\/results\.webp" alt="" decoding="async">'/, 'the report banner is the keyframe');
+  assert.match(reportSource, /'<source type="image\/avif" srcset="media\/results\.avif">'/, 'the tool keeps its photograph');
+  const { size } = await stat(new URL('../media/videos/results.webp', import.meta.url));
+  assert.ok(size > 0, 'the keyframe the report names is there');
+});
+
+test('the animated edition never fetches the picture story the keyframes have no place for', async () => {
+  const appSource = await readFile(new URL('../js/app.js', import.meta.url), 'utf8');
+  // A camera move and a callout are written against the photographs of the manifest. Over the keyframes they would aim
+  // at pixels that are not there, so the edition does not fetch the file at all.
+  assert.match(
+    appSource,
+    /const storyRequest = videoEdition\s*\?\s*Promise\.resolve\(null\)\s*:\s*fetch\('data\/story\.json'\)/,
+    'the story is gated on the edition, not left to answer with nothing',
+  );
+  assert.match(appSource, /data: storyData/, 'the story is still handed to the stage, null on the animated edition');
+  // Neither edition claims the other's credits.
+  assert.match(appSource, /videoEdition \? 'CRAFT-IT4SD · Animated edition' : 'Photos: CRAFT-IT4SD'/);
+  assert.match(appSource, /insertAdjacentHTML\(\s*'beforeend',\s*'<a href="\/self-assessment-video">Animated edition<\/a>',\s*\)/, 'the tool bar offers the switch');
+});

@@ -1,4 +1,4 @@
-import { visitKey } from './edition.js';
+import { visitKey, videoEdition } from './edition.js';
 /**
  * The results stage and the written report.
  *
@@ -370,8 +370,11 @@ function reportMarkup({ sharing, estimating = false, sizeStep = '', stops, bank,
     '<div class="report-inner">' +
     '<header class="report-hero">' +
     '<picture class="report-hero-pic" aria-hidden="true">' +
-    '<source type="image/avif" srcset="media/results.avif">' +
-    '<img src="media/results.webp" alt="" decoding="async">' +
+    // The animated edition ends on the same atelier keyframe the stage shows, so the report opens on it too.
+    (videoEdition
+      ? '<img src="media/videos/results.webp" alt="" decoding="async">'
+      : '<source type="image/avif" srcset="media/results.avif">' +
+        '<img src="media/results.webp" alt="" decoding="async">') +
     '</picture>' +
     '<div class="report-hero-glass">' +
     '<p class="jr-kicker">CRAFT IT 4SD · Your report</p>' +

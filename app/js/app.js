@@ -37,6 +37,12 @@ if (videoEdition) {
   document.title = 'CRAFT-IT4SD · Video self-assessment';
   const bar = document.querySelector('.pilot-bar');
   bar.innerHTML = '<strong>Video pilot</strong><a href="/self-assessment-tool">Original assessment</a><a href="/videos">Films</a>';
+} else {
+  // The animated edition is the same questionnaire over the keyframes, so the top bar offers the switch both ways.
+  document.querySelector('.pilot-bar')?.insertAdjacentHTML(
+    'beforeend',
+    '<a href="/self-assessment-video">Animated edition</a>',
+  );
 }
 installCursors(); // the pointer glove, before anything else is drawn
 
@@ -146,9 +152,13 @@ async function loadData() {
     .catch(() => null);
   // The picture story: where the camera goes and what is marked on each photograph. Optional: without it the
   // stage shows its photographs as they are, with no camera and no marks.
-  const storyRequest = fetch('data/story.json')
-    .then((response) => (response.ok ? response.json() : null))
-    .catch(() => null);
+  // The animated edition shows one keyframe per stop, so a camera move or a callout written for the photographs of a
+  // stop would point at pixels that are not there. It never fetches the story.
+  const storyRequest = videoEdition
+    ? Promise.resolve(null)
+    : fetch('data/story.json')
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null);
   const [bank, strands, resources, manifest, collectionConfig, images, estimates, vectors, , sizeModel, resourceSizes, storyData] =
     await Promise.all([
       ...requests,
@@ -444,7 +454,7 @@ async function init() {
       renderIntro();
       stage.show('intro');
       rail.el.hidden = true;
-      $('#stage-caption').textContent = 'Photos: CRAFT-IT4SD';
+      $('#stage-caption').textContent = videoEdition ? 'CRAFT-IT4SD · Animated edition' : 'Photos: CRAFT-IT4SD';
       focusScreen();
       return;
     }
